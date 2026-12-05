@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>这个地址不存在 · 书库总览</title>
+<meta http-equiv="refresh" content="6; url=./">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:28px 22px calc(28px + env(safe-area-inset-bottom));
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:#faf9f7;
+    color:#1c1c1e;
+    line-height:1.7;
+    font-size:17px;
+  }
+  main{width:100%;max-width:640px;margin:0 auto}
+  .code{font-size:44px;font-weight:700;letter-spacing:.04em;color:#c0392b;margin:0 0 6px}
+  h1{font-size:26px;line-height:1.35;margin:0 0 10px;font-weight:700}
+  .lead{margin:0 0 26px;color:#5b5b60;font-size:16px}
+  h2{font-size:15px;margin:0 0 12px;color:#8a8a8f;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+  ol{margin:0 0 30px;padding:0;list-style:none;counter-reset:reason}
+  ol li{
+    counter-increment:reason;
+    position:relative;
+    padding:14px 16px 14px 46px;
+    margin:0 0 10px;
+    background:#fff;
+    border:1px solid #e6e3dd;
+    border-radius:12px;
+    font-size:16px;
+  }
+  ol li::before{
+    content:counter(reason);
+    position:absolute;left:14px;top:13px;
+    width:22px;height:22px;line-height:22px;
+    text-align:center;border-radius:50%;
+    background:#f0ece4;color:#7a6a4f;
+    font-size:13px;font-weight:700;
+  }
+  ol li b{display:block;font-weight:600;margin-bottom:2px}
+  ol li span{color:#6b6b70;font-size:14.5px}
+  .btn{
+    display:block;
+    width:100%;
+    padding:20px 18px;
+    text-align:center;
+    font-size:19px;
+    font-weight:700;
+    color:#fff;
+    background:#0b5cad;
+    border-radius:14px;
+    text-decoration:none;
+    box-shadow:0 6px 18px rgba(11,92,173,.22);
+    min-height:60px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn:active{background:#0a4f95}
+  .count{margin:14px 0 0;text-align:center;color:#8a8a8f;font-size:14px}
+  .count b{color:#0b5cad}
+  footer{margin:22px 0 0;text-align:center;color:#a5a5aa;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <p class="code">404</p>
+  <h1>这个地址不存在</h1>
+  <p class="lead">你打开的页面没有找到，可能是下面几种情况之一。</p>
+
+  <h2>最可能的三个原因</h2>
+  <ol>
+    <li><b>地址敲错或大小写不符</b><span>网址区分大小写，字母大小写、多一个空格或符号都会打不开。</span></li>
+    <li><b>链接被截断</b><span>在聊天软件里点开时链接被折叠或换行，后半段丢了。</span></li>
+    <li><b>旧缓存</b><span>浏览器还留着旧地址的缓存，刷新后仍指向已不存在的页面。</span></li>
+  </ol>
+
+  <a class="btn" href="./">返回书库总览</a>
+  <p class="count"><b id="left">6</b> 秒后自动返回书库总览</p>
+
+  <footer>书库总览 · 45 本精读</footer>
+</main>
+<script>
+(function(){
+  var n = 6;
+  var el = document.getElementById('left');
+  var t = setInterval(function(){
+    n -= 1;
+    if (el) { el.textContent = n > 0 ? n : 0; }
+    if (n <= 0) {
+      clearInterval(t);
+      location.replace('./');
+    }
+  }, 1000);
+})();
+</script>
+</body>
+</html>
