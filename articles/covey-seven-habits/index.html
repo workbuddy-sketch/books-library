@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>《高效能人士的七个习惯》30 周年纪念版 · 阅读长文</title>
+<meta content="柯维《高效能人士的七个习惯》三十周年纪念版全景拆解：成熟模式图、金蛋与鹅的效能定义、七个习惯逐条精读、情感账户与移情聆听，附自查表与常见误读。" name="description">
+<style>
+:root{
+  --paper:#fbf9f4; --ink:#1d1c1a; --ink-soft:#4a4741; --rule:#d8d2c4;
+  --accent:#8c2f1f; --accent-soft:#f0e4dd; --card:#fffdf8; --muted:#847e72;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Source Han Serif SC","Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+  font-size:17px;line-height:1.95;letter-spacing:.01em}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:99;transition:width .1s linear}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px 120px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(140,47,31,.28)}
+a:hover{border-bottom-color:var(--accent)}
+.cover{padding:96px 0 54px;border-bottom:1px solid var(--rule);margin-bottom:56px;text-align:center}
+.cover .series{font-size:12.5px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase;margin-bottom:26px}
+.cover h1{font-size:44px;line-height:1.3;margin:0 0 14px;font-weight:600;letter-spacing:.02em}
+.cover .sub{font-size:19px;color:var(--ink-soft);margin:0 0 22px;font-weight:400}
+.cover .byline{font-size:14.5px;color:var(--muted);letter-spacing:.06em}
+.cover .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;
+  font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.lead{font-size:18.5px;line-height:2.05;color:var(--ink-soft)}
+.lead p{margin:0 0 20px}
+.lead p:first-child::first-letter{font-size:52px;float:left;line-height:.92;padding:6px 10px 0 0;color:var(--accent);font-weight:600}
+.toc{margin:56px 0 0;padding:30px 28px;background:var(--card);border:1px solid var(--rule)}
+.toc h2{font-size:13px;letter-spacing:.3em;color:var(--muted);margin:0 0 22px;font-weight:500}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc .part{margin:18px 0 6px;font-size:12px;letter-spacing:.22em;color:var(--accent);border-top:1px dotted var(--rule);padding-top:12px}
+.toc .part:first-child{border-top:0;padding-top:0;margin-top:0}
+.toc li.item{display:flex;gap:12px;font-size:15.5px;padding:3px 0}
+.toc li.item .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px;min-width:22px}
+.toc li.item a{border-bottom:0}
+.toc li.item a:hover{color:var(--accent);border-bottom:1px solid var(--accent)}
+.partist{margin:96px 0 40px;padding-top:34px;border-top:2px solid var(--ink)}
+.partist .pn{font-size:76px;line-height:1;color:var(--accent-soft);font-weight:600;letter-spacing:-.02em}
+.partist h2{font-size:29px;margin:6px 0 12px;font-weight:600}
+.partist .pd{font-size:15.5px;color:var(--ink-soft);line-height:1.9;margin:0;max-width:62ch}
+section.sec{margin:0 0 62px;scroll-margin-top:26px}
+.sec .kicker{font-size:11.5px;letter-spacing:.26em;color:var(--accent);margin-bottom:10px;text-transform:uppercase}
+.sec h3{font-size:25px;line-height:1.45;margin:0 0 8px;font-weight:600;letter-spacing:.01em}
+.sec .dek{font-size:15px;color:var(--muted);margin:0 0 26px;line-height:1.8}
+.sec p{margin:0 0 19px}
+.sec h4{font-size:17.5px;margin:34px 0 12px;font-weight:600;letter-spacing:.02em}
+.sec h4::before{content:"";display:inline-block;width:16px;height:2px;background:var(--accent);vertical-align:.32em;margin-right:9px}
+blockquote{margin:26px 0;padding:2px 0 2px 22px;border-left:3px solid var(--accent);
+  font-size:18px;line-height:1.95;color:#332f2a}
+blockquote cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:var(--muted);letter-spacing:.04em}
+.note{margin:26px 0;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink-soft)}
+.note .nt{font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:7px;font-weight:600}
+.note p{margin:0;font-size:15.5px;line-height:1.85;color:var(--ink-soft)}
+.note.warn{border-left-color:var(--accent);background:#fdf5f1}
+ul.pts{margin:0 0 20px;padding-left:0;list-style:none}
+ul.pts li{position:relative;padding-left:22px;margin-bottom:11px;font-size:16px}
+ul.pts li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+ol.pts{margin:0 0 20px;padding-left:22px}
+ol.pts li{margin-bottom:10px}
+.tbl{margin:30px 0;overflow-x:auto}
+.tbl .cap{font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin-bottom:9px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;background:var(--card)}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;color:#fff;background:#2f2b26;font-weight:500;white-space:nowrap}
+tbody tr:nth-child(even){background:#f7f4ec}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:30px 0}
+.stat{padding:18px 16px;background:var(--card);border:1px solid var(--rule);text-align:center}
+.stat .v{font-size:30px;font-weight:600;color:var(--accent);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:.05em}
+.books{display:grid;gap:14px;margin:28px 0}
+.bk{padding:18px 20px;background:var(--card);border:1px solid var(--rule)}
+.bk .t{font-size:17px;font-weight:600;margin-bottom:4px}
+.bk .m{font-size:13px;color:var(--muted);letter-spacing:.03em}
+.bk .d{font-size:14.5px;color:var(--ink-soft);margin-top:8px;line-height:1.8}
+.pull{margin:36px 0;padding:26px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  text-align:center;font-size:21px;line-height:1.8;color:#2b2823}
+.pull span{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.12em;margin-top:12px}
+figure{margin:34px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--rule)}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.04em;line-height:1.7}
+.notes-box{margin-top:80px;padding-top:28px;border-top:2px solid var(--ink);font-size:14px;color:var(--ink-soft)}
+.notes-box h2{font-size:13px;letter-spacing:.26em;color:var(--muted);font-weight:500;margin:0 0 16px}
+.notes-box p{margin:0 0 9px;line-height:1.8}
+.foot{margin:70px 0 0;padding-top:24px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.top{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border:1px solid var(--rule);
+  background:var(--card);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;
+  font-size:15px;cursor:pointer;border-radius:2px}
+.top:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:640px){
+  body{font-size:16px}
+  .cover{padding:64px 0 40px}.cover h1{font-size:31px}.cover .sub{font-size:16px}
+  .partist .pn{font-size:58px}.partist h2{font-size:23px}
+  .sec h3{font-size:21px}blockquote{font-size:16.5px}.pull{font-size:18px}
+  .wrap{padding:0 18px 96px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<header class="cover">
+  <div class="series"><!--pnid:wCTG0HDQbUUELhKyLgsz5H-->书籍长文 · 单文件阅读版</div>
+  <h1><!--pnid:BxhcmOk6cq019sqQiIYF4r-->高效能人士的七个习惯</h1>
+  <p class="sub"><!--pnid:c8e7BYAt9OnXdBYQiSWlq3-->30 周年纪念版 · 从依赖到独立，再到互赖</p>
+  <div class="byline"><!--pnid:ez6VlWfdklZAREAnQ7a5Ge-->史蒂芬·柯维 著　高新勇 王亦兵 葛雪蕾 译</div>
+  <div class="meta"><span><!--pnid:SnJ8ZxodmUjQILBe2JL5r9-->中国青年出版社 · 2018 年 5 月第 10 版</span><span><!--pnid:IwwDamYNMuJcSUvx9NOkE2-->源文约 220,000 字符</span><span><!--pnid:1HKJi1EvyGR5dQdMpgiSYC-->4 部分 · 11 章 + 2 附录</span><span><!--pnid:tImrNm3QvTD9rdIYGslALg-->整理于 2026-11-01</span></div>
+</header>
+<div class="lead">
+<p><!--pnid:EFgK1YA08vddg4aLtLxd5J-->《高效能人士的七个习惯》1989 年初版，此后三十年不断修订，中文版由高新勇、王亦兵、葛雪蕾翻译，中国青年出版社 2002 年 11 月第 1 版，2018 年 5 月出到第 10 版（30 周年纪念版）。柯维本人在 2012 年 7 月去世，这一版由他的子女肖恩·柯维等人补写追忆，并保留了吉姆·柯林斯为 25 周年版写的序。</p>
+<p><!--pnid:BZcwpmXmmjmr0BL1OH4PwX-->这本书最容易被误读的地方，是把它当成一本「时间管理 / 成功学」的书。实际上它的骨架是<strong><!--pnid:VwMK6a7qanKouKBE6byiCk-->一套成熟度模型</strong><!--pnid:RzMJtC3PAOKZQvxF346pvT-->：从依赖到独立，再到互赖；七个习惯分别是这三个阶段上的七个动作。柯维自己在序言访谈里说过，这些准则不是他发明的，而是早就广为人知的自然法则，他只是把它们「整合在一起」——这也是为什么全书几乎不依赖任何原创研究，而是大量引用他人故事。</p>
+<p><!--pnid:BQdoOA0cHpNNqewBA9bVw4-->下面十五节按书的原顺序走：先讲思维方式（第一、二章），再讲三个个人习惯（第三至五章），然后是人际关系与三个公众习惯（第六至九章），最后是习惯七与再论由内而外（第十、十一章）。每节尽量保留原文的比喻和句子，因为这本书的说服力大半在故事里，抽掉故事只剩结论就会退化成口号。</p>
+</div>
+<div class="toc"><h2><!--pnid:cRpvIJDD8mCH47SczafFxh-->目录</h2><ol>
+<li class="part"><!--pnid:rhUoTql4qetoqZiUGAjitA-->第 1 部分 思维方式与原则</li>
+<li class="item"><span class="n"><!--pnid:IA5135mkPtUUHm6RSY9DSX-->01</span><a href="#what"><!--pnid:jkOWZ7kTo7O0WQ9N3PMZAG-->三十五年：这本书的版本与结构</a></li>
+<li class="item"><span class="n"><!--pnid:NKsRckvgpePLjGGdhhifNG-->02</span><a href="#inside"><!--pnid:kazYfDFujrhwd7LJMGz7Fh-->由内而外：品德成功论与个人魅力论</a></li>
+<li class="item"><span class="n"><!--pnid:OqXUKeuoEHTFnqmqsm4jfz-->03</span><a href="#principle"><!--pnid:KRA1m03182uwrXP2F1pAba-->原则为什么可以当作锚</a></li>
+<li class="item"><span class="n"><!--pnid:sBtzEW0ndmRp9yw6L0JeoC-->04</span><a href="#maturity"><!--pnid:acv0AO57E9gCCYfE1E4vVh-->成熟模式图：依赖 → 独立 → 互赖</a></li>
+<li class="item"><span class="n"><!--pnid:nw8FHhF4VQVJEk36iuYtdR-->05</span><a href="#ppc"><!--pnid:6sUGPoKJMcxQzkZLf7Gb1y-->效能的定义：金蛋与下蛋的鹅</a></li>
+<li class="part"><!--pnid:0Lanxd763HR6hagqZj06IJ-->第 2 部分 个人领域的成功</li>
+<li class="item"><span class="n"><!--pnid:IU3dqIm6KuKYXsJ7IhVEf5-->06</span><a href="#h1"><!--pnid:fmXySuQ8EgXg3vZXvxqEnJ-->习惯一 积极主动：影响圈与「爱是动词」</a></li>
+<li class="item"><span class="n"><!--pnid:Rb1a54NyZwXK43NW3540l7-->07</span><a href="#h2"><!--pnid:J1oSAEkudFrmyDssDMFQKx-->习惯二 以终为始：两次创造与使命宣言</a></li>
+<li class="item"><span class="n"><!--pnid:RfCVnQrYRcLeKVmJC84gBh-->08</span><a href="#h3"><!--pnid:aRP9vTLawCU65Xm0LGVYfn-->习惯三 要事第一：四象限与周计划</a></li>
+<li class="part"><!--pnid:hH0WuExl7PA0DsfXszS3xj-->第 3 部分 公众领域的成功</li>
+<li class="item"><span class="n"><!--pnid:vPGHkmG6o8MhXJt1ljL9tl-->09</span><a href="#account"><!--pnid:lvcST38i0iUTcC7IGlCWqW-->第六章 情感账户：关系的六个存款动作</a></li>
+<li class="item"><span class="n"><!--pnid:ZyH8z3UDl9dU7Ehm8aheaD-->10</span><a href="#h4"><!--pnid:9wd00FL0OVrcoRT7i3zzXI-->习惯四 双赢思维：五种模式与五个要领</a></li>
+<li class="item"><span class="n"><!--pnid:DmG86zfEJYsaM2614e3VZJ-->11</span><a href="#h5"><!--pnid:4Pkv0dtkmI4b8eq2iyVzwc-->习惯五 知彼解己：移情聆听</a></li>
+<li class="item"><span class="n"><!--pnid:Jtfh8KbN9JFZ7AveX2Dm31-->12</span><a href="#h6"><!--pnid:4cBABNEjjhkHGJIhLLrrm4-->习惯六 统合综效：第三种选择</a></li>
+<li class="part"><!--pnid:rsgMNbiBVfXWJn2OLZk3Lu-->第 4 部分 自我提升和完善</li>
+<li class="item"><span class="n"><!--pnid:VGhzt8EA6BjGVlccKz3Y1H-->13</span><a href="#h7"><!--pnid:NePbTcxxnnflCZngmfcKrN-->习惯七 不断更新：四个层面</a></li>
+<li class="item"><span class="n"><!--pnid:5WXw4quV44CMxUAg1iI45U-->14</span><a href="#again"><!--pnid:qErjHxz6zIHYnSVO4d24s2-->第十一章 再论由内而外</a></li>
+<li class="item"><span class="n"><!--pnid:ay9nRBIGPQ2dfpOXGKxKa5-->15</span><a href="#check"><!--pnid:IanOp6F3DYtgwuu4XI4H1O-->自查表与三个常见误读</a></li>
+</ol></div>
+
+<div class="partist" id="part1"><div class="pn"><!--pnid:ye2m9vtkT4xwH7pytmlF2F-->01</div><h2><!--pnid:MznVkhfXxOuvw3jagfrHMW-->思维方式与原则</h2><p class="pd"><!--pnid:5tyKcnnCzxJjpZjD53sVrf-->在给方法之前，柯维先拆掉读者对「方法」的期待：改变发生在看法上，不在技巧上。</p></div>
+
+<section class="sec" id="what">
+<div class="kicker"><!--pnid:harZcJpVX1gVuRqkv7KqSr-->结构 · 01</div>
+<h3><!--pnid:eLcLv7omqUWKfVHYA06H56-->三十五年：这本书的版本与结构</h3>
+<p class="dek"><!--pnid:lUWGUtTWmSUu0hcr0VKYP8-->四个部分、十一章、两个附录——骨架是「成熟度」，不是「技巧清单」。</p>
+<p><!--pnid:oVGB1xgh1dC2DUmOv6MtKf-->30 周年纪念版正文四部分，结构如下：</p>
+<div class="tbl"><div class="cap"><!--pnid:tC3BgmjPTPzdH94uykHbUH-->表 1：四部分与十一章</div><table><thead><tr><th><!--pnid:rRmBsVAx56pfiYLluQREBK-->部分</th><th><!--pnid:Jidj1JE05D0jVH6p4doOqK-->章</th><th><!--pnid:HuYwaAwj01ffUYGQPH0kmZ-->内容</th></tr></thead><tbody>
+<tr><td><!--pnid:oL2nYmr4BxRXHML2aa8Oyb-->第 1 部分<br><!--pnid:F5fpJPxGxqMhYRQ2bABM0q-->思维方式与原则</td><td><!--pnid:RcfHAbBX8Htw7rNFVjDpgM-->1–2</td><td><!--pnid:50D8vmDwCx2A6vfnV9hNuu-->由内而外全面造就自己；七个习惯概论（含成熟模式图、效能定义）</td></tr>
+<tr><td><!--pnid:rBBjgjCC1ldKRfRpIfduCy-->第 2 部分<br><!--pnid:XOYTRiPoTaqeVSlDt48AS2-->个人领域的成功<br><!--pnid:LM2LdPNovacMTcKlzjXJ1e-->（从依赖到独立）</td><td><!--pnid:e2HWEzvVKOHk5CFHHwEy8a-->3–5</td><td><!--pnid:MPu5k2QMwhvrDZ7yHbnckG-->习惯一 积极主动（个人愿景的原则）；习惯二 以终为始（自我领导的原则）；习惯三 要事第一（自我管理的原则）</td></tr>
+<tr><td><!--pnid:lkZf51BW8KqRwVgy1r1VfH-->第 3 部分<br><!--pnid:C4g27xSRoMUB8WzyLy4cfR-->公众领域的成功<br><!--pnid:aAz257xLa3TSGPb57xZfdE-->（从独立到互赖）</td><td><!--pnid:SByUAEuQt76YUvwfsG7UL4-->6–9</td><td><!--pnid:BTb3HqgXO8o0snlX6bRQ4a-->人际关系的本质；习惯四 双赢思维（人际领导）；习惯五 知彼解己（移情沟通）；习惯六 统合综效（创造性合作）</td></tr>
+<tr><td><!--pnid:9ut1LwJV9cvC1L76vNK6pk-->第 4 部分<br><!--pnid:DKnJI2gHQfT5tOHYX2aFWB-->自我提升和完善</td><td><!--pnid:p5NaU8mBiW4Dy6n2caMF4I-->10–11</td><td><!--pnid:EpAueBRR0OtdDPHsgudhRg-->习惯七 不断更新（平衡的自我提升）；再论由内而外造就自己</td></tr>
+<tr><td><!--pnid:RpXBS4wnJECKjJJWbzKDG7-->附录</td><td><!--pnid:uUgaGLJHUUVApYw6NdMvAC-->—</td><td><!--pnid:8Up3LYXqMAWr3Uz1eL3HgR-->附录一 第四代时间管理：办公室的一天；附录二 你是哪种类型的人——生活中心面面观</td></tr>
+</tbody></table></div>
+<p><!--pnid:gpPUTUhuB4Sk6gLBnTkXXp-->每一章末尾都有「付诸行动」小节，这是这一版很实用的设计：正文负责讲道理，那一节负责给练习。如果只想动手不想读理论，直接从每章的「付诸行动」倒着往回读，效率最高。</p>
+<div class="note"><div class="nt"><!--pnid:gVXqt8FZyqtOdPzMDhuvMU-->版本提示</div><p><!--pnid:IrQ0JMFKFMkFO35jDNARJQ-->30 周年版正文前面新增了柯林斯的序（他讲这本书相当于个人效能的「操作系统」，类似图形界面之于电脑）和柯维子女的追忆。这两篇是评价性文字，不是方法本身，读的时候可以跳过，不影响使用。</p></div>
+</section>
+
+<section class="sec" id="inside">
+<div class="kicker"><!--pnid:mkL1ojX7uIgTAEKDnbomDR-->第一章 · 02</div>
+<h3><!--pnid:NobixSgJvo99gQjA1HdFIe-->由内而外：品德成功论与个人魅力论</h3>
+<p class="dek"><!--pnid:UbROW2EIpOWckZSw1jM6Xk-->柯维用「两种成功论」的对立开场，这是全书最锋利的一次切割。</p>
+<p><!--pnid:pIuR0M2r3HQsnpfmtj7i2W-->第一章梳理了美国近两百年的成功学文献，发现前 150 年的重心在<strong><!--pnid:WPjfwQ6ysyM7R3viitZ5OI-->品德</strong><!--pnid:5ntJsWRGaTaPgDPk9eugze-->（诚信、谦虚、忠诚、节欲、勇气、公正、耐心、勤勉、朴素），一战之后转向<strong><!--pnid:aDxa6NLNfUdsvMvUP8RyL5-->个人魅力</strong><!--pnid:NpeL4PVGdFdTHqCquCQsPI-->（人际关系技巧、公关、积极心态、推销术）。柯维的判断很直接：这个转向让成功变成了「表演」。</p>
+<blockquote><!--pnid:dy49Ek6vCmJL3FwKMwr2AF-->没有正确的生活，就没有真正卓越的人生。<cite><!--pnid:xo7LnweCwpROM6IDPvDs4O-->——戴维·斯塔·乔丹，转引自《七个习惯》第一章</cite></blockquote>
+<p><!--pnid:GXjpkTNBQIYMCMN07Do7i0-->「由内而外」这个说法，就是针对「由外而内」提出的：先改变环境、先改变别人、先换工作、先换伴侣——这些都是由外而内。柯维认为这种路径必然失败，因为它把因果顺序弄反了。</p>
+<h4><!--pnid:BOscEHY3JD9YrpnasSDFh0-->灯塔、丛林与地图</h4>
+<p><!--pnid:rfv6aL9F4eTgxZtrbHyHNV-->第一章用了几组比喻来解释「思维方式决定看到什么」：同一张地图，如果标错了位置，走得再快也没用；丛林里砍路，如果方向错了，效率越高死得越快。这些比喻的作用是让读者接受一个前提——<strong><!--pnid:w68ZexBCVESRiToUmB4gC0-->方法层面的努力，弥补不了看法层面的错误</strong><!--pnid:bmS6dSSsFxpfOu9PR8Gn2H-->。</p>
+<h4><!--pnid:gQOc9FT9UsGSfiqh6S2Xv0-->为什么这一章必须放最前面</h4>
+<p><!--pnid:1bQgQZZN92RXIpgl0qXslF-->因为它先把「速成」这条路堵死了。七个习惯本身是需要长期练的，如果读者还抱着「学两招马上见效」的期待，后面每一章都会被他读成技巧。这一章的功能就是先把期待调低到「这件事得慢慢来」。</p>
+</section>
+
+<section class="sec" id="principle">
+<div class="kicker"><!--pnid:FUxpNjv03hNbyfjgbu3nCP-->第一章 · 03</div>
+<h3><!--pnid:nPCOoBTAFA6CRfGBTiYkXN-->原则为什么可以当作锚</h3>
+<p class="dek"><!--pnid:Hl214iEh7mqyRNGO6dpgnu-->柯维的赌注是：存在不随时间改变的原则。这是全书最需要被质疑也最需要被理解的一点。</p>
+<p><!--pnid:vS9LdPypHTKptRfKQpQZ7E-->他说七个习惯不是他发明的，「这更像是自然法则。我只是把它们整合在一起」。这句话背后是一个强主张：<strong><!--pnid:IxMzhA2AnZJLD1r32Lyxch-->有些规律跨文化、跨时代成立</strong><!--pnid:0kdqdMPF8kXT5qFPScp1mh-->，比如公平、诚信、尊重、成长。他把这些称为「原则」，并认为它们是「地域」——不管你用什么「地图」（价值观）走，地形本身不变。</p>
+<p><!--pnid:Atw5VPGZuF578KxpG3Ewnq-->这个主张的好处是给了人一个稳定的参照点：当环境剧烈变化时，还有东西可依。它的问题也很明显——原则本身无法被证明，只能被信仰或经验验证。柯维的辩护方式是经验主义的：「常识并不见得能常用」。</p>
+<div class="note"><div class="nt"><!--pnid:buDh6L3zVY9gAX4woycnT7-->怎么用这一条</div><p><!--pnid:S4OgNeRcL0AnAHcUYNycFY-->不必接受「原则永恒」这个形而上学主张，也能用这本书。把它读成：<strong><!--pnid:M2K2fwuW6qw3ApeNR97hOp-->有一类判断标准，在你的时间尺度内足够稳定，值得拿来做长期决策的锚</strong><!--pnid:igNDqKq0fy2jNQ6za1tqV4-->。这个弱版本足够支撑后面所有内容。</p></div>
+</section>
+
+<section class="sec" id="maturity">
+<div class="kicker"><!--pnid:Y72eyGroWcBQ70A04mBTgH-->第二章 · 04</div>
+<h3><!--pnid:Q1NCL6zISkbZfHAW0lXNmD-->成熟模式图：依赖 → 独立 → 互赖</h3>
+<p class="dek"><!--pnid:zEyWmugk6HiehyLGoXhTsZ-->七个习惯不是并列的七条，而是三个成长阶段上的七个动作。</p>
+<p><!--pnid:SvV6JfTNAVIU8a33cjxGFJ-->这是全书最重要的结构图。柯维把人从幼年到成熟的路径分为三段：</p>
+<div class="tbl"><div class="cap"><!--pnid:1e7QHNt0V1GJm3zaigIAVJ-->表 2：三个阶段的核心句式</div><table><thead><tr><th><!--pnid:TUroScxqqQ9bRPdIgzmwNJ-->阶段</th><th><!--pnid:6jtrp44B5Y1KszrgIMkIYo-->核心</th><th><!--pnid:pI0BSjF0oL598De8YQxdUu-->典型表述</th><th><!--pnid:8WNAbcLH6jFWUXyYFclnsL-->对应习惯</th></tr></thead><tbody>
+<tr><td><!--pnid:qlWknlnMLimfIQ7SZrk9Dy-->依赖期</td><td><!--pnid:mdZe04qV4avfXkIV4k8qFG-->「你」</td><td><!--pnid:q0HycjdjDGNxIEvh9yZLXY-->你照顾我；你为我的得失成败负责</td><td><!--pnid:nTaSgBwmx97JfJCujIw4pn-->—（起点）</td></tr>
+<tr><td><!--pnid:aj9k3RXwNa9sgkDQG5zjCH-->独立期</td><td><!--pnid:WCizze4JdsuOJO6f6swp3X-->「我」</td><td><!--pnid:AnYkcEeyYubXEvSmMzpB2e-->我可以做到；我可以负责；我有权选择</td><td><!--pnid:FJsNSBX6KhTVmlakrkzuEA-->习惯一、二、三</td></tr>
+<tr><td><!--pnid:2880FN2cCjo7BpeCQeUk2l-->互赖期</td><td><!--pnid:VWz1q3yqdk7MlGu1MgbYbY-->「我们」</td><td><!--pnid:ZqCR90GBKKyNmVqsVrVR51-->我们可以做到；我们可以合作；我们融合彼此的智慧</td><td><!--pnid:f22JhtL7Te6O0W3KhkWiyt-->习惯四、五、六</td></tr>
+</tbody></table></div>
+<p><!--pnid:WaMaJOR7VfJ3HvEge6ySiz-->关键判断有两句：<strong><!--pnid:eaDdhusTBUd3xCo4fbXiiI-->「独立远比依赖要成熟，可谓人生的重大成就，但却不是最高成就。」</strong><!--pnid:ggL5W3wPLenWxH1RUU8QJB-->以及<strong><!--pnid:2X4CjyWGNOtvtjQZ2XvRgu-->「只有独立的人才能选择互赖。」</strong></p>
+<p><!--pnid:MHXtKdQBgOrPbvJg4GGYGw-->第一句是在纠正一种流行偏见：把「独立」当终点。柯维说很多励志书过度强调独立，其实是对依赖的矫枉过正。第二句是在设门槛：互赖不是依赖的美化说法，一个情感上还在靠别人评价活着的人，谈不上与人合作，只是在找人接盘。</p>
+<figure><svg aria-label="成熟模式图" role="img" viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fffdf8" height="240" width="720" x="0" y="0"/>
+<text fill="#847e72" font-family="serif" font-size="13" x="30" y="34"><!--pnid:e8jm9a2SQ3NqHvX9bGa7g9-->成熟模式（Maturity Continuum）</text>
+<line stroke="#d8d2c4" x1="60" x2="660" y1="180" y2="180"/>
+<polygon fill="#d8d2c4" points="660,180 646,174 646,186"/>
+<rect fill="none" height="86" stroke="#847e72" width="150" x="90" y="70"/>
+<text fill="#1d1c1a" font-family="serif" font-size="15" text-anchor="middle" x="165" y="102"><!--pnid:xbB65Q214PIR94NQzQ5Tg4-->依赖</text>
+<text fill="#847e72" font-family="serif" font-size="12" text-anchor="middle" x="165" y="126"><!--pnid:PL5VeNF9lWeFTi7pJL68JP-->以「你」为核心</text>
+<rect fill="#f0e4dd" height="110" stroke="#8c2f1f" width="150" x="285" y="46"/>
+<text fill="#1d1c1a" font-family="serif" font-size="15" text-anchor="middle" x="360" y="82"><!--pnid:N7uztMfyaUKqNVhdjMYd7y-->独立</text>
+<text fill="#847e72" font-family="serif" font-size="12" text-anchor="middle" x="360" y="106"><!--pnid:G7vA0woAzRKjpAQjQ99JIJ-->以「我」为核心</text>
+<text fill="#8c2f1f" font-family="serif" font-size="11.5" text-anchor="middle" x="360" y="130"><!--pnid:nUgAKfaBcYQqxmdVi42srZ-->习惯 1 2 3</text>
+<rect fill="#f0e4dd" height="130" stroke="#8c2f1f" width="160" x="480" y="26"/>
+<text fill="#1d1c1a" font-family="serif" font-size="15" text-anchor="middle" x="560" y="62"><!--pnid:h8U7aMMCKwXrtitaFWnXv1-->互赖</text>
+<text fill="#847e72" font-family="serif" font-size="12" text-anchor="middle" x="560" y="86"><!--pnid:dRe3hpspVe73Kkck14Ygor-->以「我们」为核心</text>
+<text fill="#8c2f1f" font-family="serif" font-size="11.5" text-anchor="middle" x="560" y="110"><!--pnid:LW8SWNdouC7DnB2fQ8By0N-->习惯 4 5 6</text>
+<text fill="#8c2f1f" font-family="serif" font-size="11.5" text-anchor="middle" x="560" y="134"><!--pnid:CAZSP5RJPbivJxiJ1GksrR-->习惯 7 环绕全程</text>
+</svg><figcaption><!--pnid:ypImtf0MiWlGShOu1n8cO7-->图 1：习惯七不属于任何单一阶段，它是维持另外六个习惯的「产能维护」。</figcaption></figure>
+</section>
+
+<section class="sec" id="ppc">
+<div class="kicker"><!--pnid:pto2N2UVc5DQ1sQxY5GGYO-->第二章 · 05</div>
+<h3><!--pnid:KRlDr8SxDRdVzLFQojkNA7-->效能的定义：金蛋与下蛋的鹅</h3>
+<p class="dek"><!--pnid:uIwh8xpqBMhdMjMh0QYbE4-->全书唯一一条「物理定律」，也是最容易被忽略的一条。</p>
+<p><!--pnid:C1NZWxGg5ZRaPDaXgDfYie-->第二章讲了那个农夫与鹅的寓言：农夫发现鹅每天下一个金蛋，贪心起来把鹅杀了想一次取完，结果鹅肚子里什么也没有。柯维由此给了效能的定义：</p>
+<blockquote><!--pnid:queaJbEC6VMwHw8SqyJZmc-->真正的效能应该包含两个要素：一是「产出」，即金蛋；二是「产能」——生产的资产或能力，即下金蛋的鹅。<cite><!--pnid:RSgWkDhAxX5XP1BPNqqkLh-->——《七个习惯》第二章</cite></blockquote>
+<p><!--pnid:DbC8iB0cFF3SbSrjbOqxos-->他把它压缩成两个字母：<strong><!--pnid:1iVqnsG0hUl7ia7PBUKWM4-->P（Production，产出）与 PC（Production Capability，产能）</strong><!--pnid:8RIdqtdCOZ3xicM7ZyDiHe-->，并说「效能在于产出与产能的平衡」。</p>
+<h4><!--pnid:wv8VlJPIJWvBLO5HwNvQgD-->三类资产</h4>
+<ul class="pts">
+<li><strong><!--pnid:egJmJ607jK2Qf9NkBJDqpp-->物质资产</strong><!--pnid:D6NTpEkjFBU4PI5tQ06yGD-->：割草机——只使用不保养，第三个季度就坏了。</li>
+<li><strong><!--pnid:dzdS3tlE4q6FFOzFBPbBlC-->金融资本</strong><!--pnid:GmN7fPpSYioYAO8sXQ1XPl-->：本金与利息就是 PC 与 P，动用本金换生活水平，收入终会缩水。</li>
+<li><strong><!--pnid:GXuuKBaLDwiwbxTMvvRUfB-->人力资本</strong><!--pnid:oEEVfBd7T2chiqp2NfB3rN-->：最要紧的一类，因为「正是人控制着物质资产与金融资本」。</li>
+</ul>
+<p><!--pnid:FNmT1lurcE1hcN880SwsYq-->人力资本那一段是全书最有痛感的例子：夫妻双方都只想拿金蛋（享受权益），不维护感情纽带（产能），一味操控对方、不断列举对方的错误，最后「爱情、热情、柔情都会渐渐消退——会下金蛋的鹅日益虚弱」。</p>
+<div class="note warn"><div class="nt"><!--pnid:CqvevBcPpvo0uptyOXngzn-->这条为什么值得反复回看</div><p><!--pnid:oxl10NRO6YFsqVvKAt0Lav-->因为它把所有「短期正确、长期错误」的行为一次性解释掉了：加班换业绩、吼孩子换听话、透支信用换订单，全是杀鹅取蛋。判断标准极简——<strong><!--pnid:2WwW7mqWqazstCiKOCfykG-->这笔收益，是不是在消耗产生它的能力</strong><!--pnid:Zcyi4FyNLK01244XGy6Lj0-->。</p></div>
+</section>
+
+<div class="partist" id="part2"><div class="pn"><!--pnid:X4wy0M3YJrIflJrCtbehSv-->02</div><h2><!--pnid:qohyms5QUrRmsqAYjcQ7iA-->个人领域的成功</h2><p class="pd"><!--pnid:fpawzkmID6QMfQQOrwEJnu-->自我约束的三个动作：主动、有方向、按优先级。</p></div>
+
+<section class="sec" id="h1">
+<div class="kicker"><!--pnid:DBjjRql8YrLL2gsaUexTFN-->第三章 · 06</div>
+<h3><!--pnid:wgCr9SeYJK7O803hpDbMX6-->习惯一 积极主动：影响圈与「爱是动词」</h3>
+<p class="dek"><!--pnid:5qQY3CFxuw8wjt5NJOSALm-->它讲的是归因方式，不是性格外向。</p>
+<p><!--pnid:8SJhBBwQfC7xo5kUAdliQi-->书里的定义很硬：「积极主动即采取主动，为自己过去、现在及未来的行为负责，并依据原则及价值观，而非情绪或外在环境来下决定。」并说人拥有四项独特禀赋——<strong><!--pnid:8dBz7LKtMCIU78y8qYaPV9-->自我意识、良知、想象力、独立意志</strong><!--pnid:QJ7C9PwtOk78MG3m1vpOVv-->。</p>
+<h4><!--pnid:5WQFlShXZuUMIpT5iJAZsS-->关注圈与影响圈</h4>
+<p><!--pnid:pYvXu3FoT2RS9twgA1XTVr-->这是这一章最实用的工具。关注圈是你关心但管不了的事（经济、舆论、别人的态度）；影响圈是你能实际使上力的事。柯维的观察是：</p>
+<ul class="pts">
+<li><!--pnid:ccM0yfyOMFAAVuHqupRlPy-->积极主动的人把精力放在影响圈，能量是积极的，<strong><!--pnid:pCLTWWyksyGqc5XZKm8e8G-->影响圈会扩大</strong><!--pnid:01khXlVvWIzqDmnMbQp7lp-->。</li>
+<li><!--pnid:Su6GhhMqCiw8uipjKk89s1-->消极被动的人紧盯关注圈，越来越怨天尤人，<strong><!--pnid:4vQXPv9h1Eh53pgTEsk6wb-->影响圈会缩小</strong><!--pnid:4VKDj4J2AJ1NgedD2WZvKz-->。</li>
+</ul>
+<p><!--pnid:tqon28hvpTsUi2puSezXdF-->「只要我们的焦点在关注圈，就等于是允许自己受制于外界条件。」这句话把「抱怨」从一个情绪问题变成了一个结构问题：抱怨不是心情不好，是把有限的行动力投进了没有回报的地方。</p>
+<h4><!--pnid:UBPAkxuZWzPc2m8N4fTrgW-->「爱是一个动词」</h4>
+<p><!--pnid:riI3Gm0tRbFWoLOMsipiqv-->这一章有一段对话，是全书流传最广的段落之一。一个人问柯维，他和太太已经没有感觉了怎么办。柯维说「去爱她」。对方说「我已经没有那种感觉了」。柯维答：</p>
+<blockquote><!--pnid:8tEs7DRw3mcDAoWIb7gujo-->就是因为你已经没有了爱的感觉，所以才要去爱她。……爱是一个动词，爱的感觉是爱的行动所带来的成果。<cite><!--pnid:UzYrqp6BBWusFaHk7oachQ-->——《七个习惯》第三章</cite></blockquote>
+<p><!--pnid:bIimxvhrqpnR2hwfUOySOO-->接着是一句判断：「在所有进步的社会中，爱都是代表动作，但消极被动的人却把爱当作一种感觉。」这一段之所以有力，是因为它把「感觉先行」的顺序反转成了「行动先行，感觉随后」——这也正好是习惯一与后面的情感账户接上的地方。</p>
+</section>
+
+<section class="sec" id="h2">
+<div class="kicker"><!--pnid:wG7qFnEOjORWOdyP4iV0f6-->第四章 · 07</div>
+<h3><!--pnid:iPwyup1MSgvDzKAQvsU9Od-->习惯二 以终为始：两次创造与使命宣言</h3>
+<p class="dek"><!--pnid:mqsRkUxdrGggyzNWxJPBKO-->先在心里建一遍，再在现实里建一遍。</p>
+<p><!--pnid:QmKV0xhKkYU20iWzye7Kzc-->「所有事物都经过两次的创造——先是在脑海里酝酿，其次才是实质的创造。」这是习惯二的全部前提。由此推出两个概念：</p>
+<h4><!--pnid:VRIlT1Kh4AWaUeyurmIcse-->领导与管理不是一回事</h4>
+<p><!--pnid:j2xmyvRye9bNvm0XvMQi61-->柯维的区分：<strong><!--pnid:EIHUJBtCMmwl7LfV8LuVzP-->管理是把事情做对，领导是做对的事情</strong><!--pnid:qg6QVj2YSuIKh1oEQUkTN7-->。他用的比喻是「梯子靠在墙上」——管理是爬梯子的效率，领导是确认梯子靠对了墙。爬得再快，靠错了墙也没意义。这也是为什么习惯二被他归为「自我领导的原则」，而习惯三才是「自我管理」。</p>
+<h4><!--pnid:5XWDoeHwqV9vV29MswEALb-->使命宣言：愿景的最高形式</h4>
+<p><!--pnid:5kz112eQ23wyQK1UwBhadW-->书里的表述：「使命宣言可以说是愿景的最高形式，它是根本的决策，主宰了所有其他决定。」</p>
+<p><!--pnid:xxdaUq3lhp8elwnoO56vNC-->这一章的练习是写一份个人使命宣言——不是写目标清单，而是写「我要成为一个什么样的人、依据什么原则活」。它要求写到能当决策依据的程度：遇到两难时，拿它一比就能定。</p>
+<div class="note"><div class="nt"><!--pnid:VnJxAOS3Q7LXJQ2AN6nszL-->实际写的时候</div><p><!--pnid:OQMA27HopJm7n06VLCN4Ts-->多数人的初稿会写成「我要成功、健康、家庭幸福」——这种宣言无法做决策，因为它什么都能装。判断标准是：<strong><!--pnid:bbUPCHLFuZi2mn2glMwnl7-->它能不能否掉一个你很想做的选项</strong><!--pnid:e5dFOiriY6K0pB59Ioc7p3-->。如果不能，说明还没写完。</p></div>
+</section>
+
+<section class="sec" id="h3">
+<div class="kicker"><!--pnid:8Vsyp0AkugOCiI9YRavTLY-->第五章 · 08</div>
+<h3><!--pnid:KrtkPWB3JxmqGdYD0Xwc8R-->习惯三 要事第一：四象限与周计划</h3>
+<p class="dek"><!--pnid:wyISMDZ9cgPnMmrshtSawk-->「次要的事不必摆在第一，要事也不能放在第二。」</p>
+<p><!--pnid:8EcDA6EWfgzFMxlD1MP2z6-->这句原话有点绕，意思是：不要给次要的事排第一，也不要让要事屈居第二——要事必须在第一位。</p>
+<h4><!--pnid:NlT7cGfdoR9DeexmtrMC4s-->时间管理矩阵</h4>
+<p><!--pnid:uhSl5Lcghg69tZEtGfmfJg-->这一章用「紧急 / 重要」两轴把事务分成四类。柯维的洞察是：<strong><!--pnid:r31iS699MC8rOrsMc2dG9l-->第一象限（紧急且重要）的事，很多是第二象限（重要不紧急）的事拖出来的</strong><!--pnid:TahKb1qkDsb2RC4tcu9c49-->。整天救火的人，问题不在能力，在于第二象限被长期挤压——锻炼、规划、关系维护、预防，全在第二象限。</p>
+<div class="tbl"><div class="cap"><!--pnid:opi3mn1HB0OERbtzHiHphb-->表 3：四象限与典型行为</div><table><thead><tr><th></th><th><!--pnid:cmcmvRcItE8Dc6CiYj4eum-->紧急</th><th><!--pnid:qx3nQamiWeOha1ZazmgVD6-->不紧急</th></tr></thead><tbody>
+<tr><td><strong><!--pnid:038wVrjsTpnGVM7WvI5X3a-->重要</strong></td><td><!--pnid:IjkWXcuwjFZgwDcWhrpvmT-->危机、截止期、突发问题（救火区）</td><td><!--pnid:sDcBxB5iNXkordREUHeNLP-->预防、规划、关系建设、锻炼、学习（效能区）</td></tr>
+<tr><td><strong><!--pnid:14NMNYzOJ35umuTKSazEhJ-->不重要</strong></td><td><!--pnid:hhFnZug2ltYfO6SA29VpCV-->多数电话、部分会议、被打断的事（假忙区）</td><td><!--pnid:EQp40LKMlPs1uGPGMnFOpP-->刷信息、无目的消遣（浪费区）</td></tr>
+</tbody></table></div>
+<h4><!--pnid:7WrocKJ7SpG4GqOIaEsC7l-->周计划，而不是日计划</h4>
+<p><!--pnid:iFk1NkVQ4xJP8uysyk1Wcw-->柯维主张以「周」为单位做计划，并给了步骤（原文）：先写下关键角色，再为每个角色选一到两件优先事务，然后以一周为背景安排进度，最后用 A/B/C 与 1/2/3 排优先级并逐日微调。</p>
+<p><!--pnid:E7qoKLUH4kQNRyDeEESwLk-->为什么是周：日计划的视野装不下角色平衡，容易变成任务清单的奴隶；周计划才有空间把「妻子 / 父亲 / 员工 / 自我」几个角色摆在一起看。</p>
+<p><!--pnid:wP62YsRZSwthvYcKX8TQe8-->附录一「第四代时间管理：办公室的一天」是这套方法的完整演示，也是全书最像「操作手册」的部分。</p>
+</section>
+
+<div class="partist" id="part3"><div class="pn"><!--pnid:8nHcPo0EHidcT8OAGYnl4b-->03</div><h2><!--pnid:yXY3DzQRzoTr0mNTgipekq-->公众领域的成功</h2><p class="pd"><!--pnid:2gYm1JlTPEQmDupKu71syE-->从「我」到「我们」：情感账户是本金，双赢是目标，聆听是通道，综效是结果。</p></div>
+
+<section class="sec" id="account">
+<div class="kicker"><!--pnid:4vyctAyQxzwntyICahbKaK-->第六章 · 09</div>
+<h3><!--pnid:t01AuUHQQXmhmWOFcoLTJh-->情感账户：关系的六个存款动作</h3>
+<p class="dek"><!--pnid:gXm9gG1VlVOI4CDwnIOL3n-->信任是可以计量的，至少可以感知。</p>
+<blockquote><!--pnid:eLppUcskBD8Y0BSiTpBFUZ-->所谓情感账户，储存的是增进人际关系不可或缺的「信赖」，也就是他人与你相处时的一份「安全感」。能够增加情感账户存款的，是礼貌、诚实、仁慈与信用。<cite><!--pnid:zBmTItd5iE1er3B4lmicTF-->——《七个习惯》第六章</cite></blockquote>
+<p><!--pnid:vsEM0fvDZ6jOGjI8wOcjai-->这个比喻的价值在于它给了「关系」一个可操作的模型：每一次互动都是存款或取款，透支了就要先补本金，再谈合作。书里列出的主要存款方式：</p>
+<ol class="pts">
+<li><strong><!--pnid:tnj04sgSrYYw6mfrNPEVyr-->理解他人</strong><!--pnid:8QQFyL9Lwiy0qfT4SIeXYT-->：先弄清对方真正在意什么，而不是给他你认为好的东西。</li>
+<li><strong><!--pnid:kA2n0D4sEZxiUr2STKrL4L-->注意小节</strong><!--pnid:5pyv9tTWKfn7pVaNdAm94H-->：小事上的失礼，杀伤力往往大于大事。</li>
+<li><strong><!--pnid:FnT9aYgMhdPobAHPHCGxrT-->信守承诺</strong><!--pnid:49X2C89wUPOxQi8f5oLaO8-->：一次失信，可能要用很多次守信来补。</li>
+<li><strong><!--pnid:pAueVk6NURqEsQ9a6Uu7PO-->明确期望</strong><!--pnid:tEY46dX4bwk5wZKUBRvn00-->：很多矛盾不来自恶意，来自「我以为你知道」。</li>
+<li><strong><!--pnid:k8m0OH9mPpgXlriOVZWpqg-->正直诚信</strong><!--pnid:c1bEi9FCKv1d2MTI9faKM1-->：当面一套背后一套，是最快的取款方式。</li>
+<li><strong><!--pnid:OnQ42pQxNlFE9F9aJQHA8G-->勇于致歉</strong><!--pnid:EsdefGDu6YcsVrPF3nHhXN-->：真诚道歉是存款，不是丢面子。</li>
+</ol>
+<p><!--pnid:bPHHswD1u4WdNkjWSkWy12-->这一章还提出一个反直觉的观点：<strong><!--pnid:sn4BXlAgCyCZ3u6JQ1u4q7-->无条件的爱</strong><!--pnid:qYYxnAbEc1gzFYYAoaHX4c-->（不因对方表现好坏而改变）才是不透支的账户。一旦关系变成「你做到我才爱你」，账户就变成了交易，随时可能清零。</p>
+</section>
+
+<section class="sec" id="h4">
+<div class="kicker"><!--pnid:X6KBKzvt41GP5Xg0EXGXj9-->第七章 · 10</div>
+<h3><!--pnid:HHiAyNHmJGddH3tmaBOkkb-->习惯四 双赢思维：五种模式与五个要领</h3>
+<p class="dek"><!--pnid:BfRgQdhdzEPJukULFMrhlH-->不是让步，也不是折中，是先把「交易不成」这个选项摆上桌。</p>
+<p><!--pnid:RcnBTny2iDDDKMTycqgGKL-->书里的定义强调互敬与互惠，并明确排除两种伪双赢：「双赢既非损人利己（赢输），亦非损己利人（输赢）。」</p>
+<div class="tbl"><div class="cap"><!--pnid:GyRiRwp5oDIRQBZNmG31Nr-->表 4：人际互动的六种模式</div><table><thead><tr><th><!--pnid:BZVIENCgLdRFmTtx3UMUSJ-->模式</th><th><!--pnid:72y2OAcGrWlllOEEdSUDFG-->含义</th><th><!--pnid:kuKd1aDMwlYeZbbX8wGklV-->典型心态</th></tr></thead><tbody>
+<tr><td><!--pnid:SWlF6MYIgzhXa4v6K1cxgb-->双赢</td><td><!--pnid:eoLtA5J3n6RLE584wX0v3X-->双方都获益</td><td><!--pnid:NUohH2UNlQyWK5WwZbHOxc-->「我们可以一起把饼做大」</td></tr>
+<tr><td><!--pnid:i7kULPOdCbO6T8yDbKgkSt-->赢输</td><td><!--pnid:wLtLNievfW4Nhc4QPNwYmx-->我赢你输</td><td><!--pnid:ZDiyAfyzw9kw5oVpFyN6eM-->竞争型，把关系当零和</td></tr>
+<tr><td><!--pnid:jlvGvMsx355FHXTv52Er3g-->输赢</td><td><!--pnid:bIwN9SYEYkMiwuhmCpZC2a-->我输你赢</td><td><!--pnid:QNc06Z0JPCdzVGfDzz7wCT-->讨好型，长期会积怨</td></tr>
+<tr><td><!--pnid:EvtwvtiY41nRFq740NxnYV-->双输</td><td><!--pnid:xgYHTYCX1cV7vvJ20COUBs-->谁都别想好</td><td><!--pnid:uHRSh0IFSW4UfYycWbQVIj-->报复型，常见于亲密关系</td></tr>
+<tr><td><!--pnid:01I6cJqz5mqmMCjcZSt1Iz-->独赢</td><td><!--pnid:ri89hRLl16wfgcxNJyS32k-->只顾自己拿到</td><td><!--pnid:jqCBZWLBRWBmiHEpS4nuYR-->「反正我拿到了」</td></tr>
+<tr><td><!--pnid:uVHBFzMmiBbUO7KMmdN6SJ-->无交易</td><td><!--pnid:tDpGd4kcFDuNMuGwIoAwkT-->谈不成就先不合作</td><td><!--pnid:iEJ83igFYnwQPfLEcQQVfI-->保留关系，避免被迫接受坏条件</td></tr>
+</tbody></table></div>
+<p><!--pnid:BVv27sMCONUlk7SqZvvz7f-->「无交易」是最容易被忽视、也最有用的一个：它让双赢变得可信——如果对方知道你真的可以不合作，谈判就不是勒索。</p>
+<h4><!--pnid:wUVoa6gArgZkM5wPYJinBR-->五个要领</h4>
+<p><!--pnid:CB42XgC05zKuUBr8prrslQ-->书里把双赢拆成五层，从内到外：<strong><!--pnid:Tyg0nQsUPplD8RFDP8R3sY-->双赢品德</strong><!--pnid:LBXUTw70aP5gFl7Hlxj4hG-->（诚信、成熟、富足心态）→ <strong><!--pnid:mfVcAFSXclpnd0sfc1YmRc-->双赢关系</strong><!--pnid:zzKm68D2SHz6v9UtlYPeXg-->（情感账户足够厚）→ <strong><!--pnid:SqIApg2p337PmgG1p7pzmv-->双赢协议</strong><!--pnid:k1T7tvxzCdoFyqMIKpWLY2-->（把预期写成明确的约定）→ <strong><!--pnid:PfEIIlJnphL2JdX0GWT7N7-->双赢体系</strong><!--pnid:SJCZBGy142UEHYgTjhPDBO-->（奖惩机制必须与双赢一致）→ <strong><!--pnid:Lz9KkoIFcs6upRuV940KJd-->双赢流程</strong><!--pnid:iOazTsk85CNGGQquwmCMs9-->。</p>
+<p><!--pnid:DHEgqzIoOKw0GbFV1KcU9I-->其中「富足心态」是根：相信资源够分，才可能真心希望对方赢。稀缺心态的人可以学会双赢的话术，但学不会双赢的行为——因为在他的账本里，对方多拿一分就等于自己少一分。</p>
+<div class="note warn"><div class="nt"><!--pnid:Jl9I0TFETMPzYGpzJ4Llht-->最常见的失败点</div><p><!--pnid:Of7jFK2SwpafGeLsmUpxzt-->不是品德不够，是<strong><!--pnid:By4QQaqYw5Gaz4cl6SDCIp-->体系与口号相反</strong><!--pnid:w6s5hCCYD5yi9eYOU0TmZR-->：嘴上讲双赢，考核却是排名淘汰。柯维说得很明白，体系不改，双赢只会停留在培训现场。</p></div>
+</section>
+
+<section class="sec" id="h5">
+<div class="kicker"><!--pnid:cqXXE2L34BqSmFDOMR4anh-->第八章 · 11</div>
+<h3><!--pnid:v3q7exOw51tAlYYsvDEtOV-->习惯五 知彼解己：移情聆听</h3>
+<p class="dek"><!--pnid:z31OAKZCgTikGSP6IaoxWR-->先诊断，再开方。这一章是全书最像临床技术的部分。</p>
+<p><!--pnid:1tnOwK5CrL9FW1fxG5fjKh-->柯维的观察：「大部分人在聆听时并不是想理解对方，而是为了做出回应。」他管这种叫「自传式回应」——用自己的经历过滤别人的话，然后给出「我也经历过，我的建议是……」。</p>
+<p><!--pnid:8eYysWoilJL8ZH0DXkLUi8-->书里把聆听分成层次：充耳不闻 → 装模作样 → 选择性接收 → 聚精会神 → <strong><!--pnid:ePMIyKv4AsCyHo4VCgenmb-->移情聆听</strong><!--pnid:5VUJXyCsKgIsKHyoaqmJoJ-->。只有最后一层是「以理解为目的」，其余四层的目的是回应。</p>
+<h4><!--pnid:1QaK0MOhBlFWIBFSyoLh0p-->移情聆听做什么</h4>
+<p><!--pnid:gk6PtxtTsUjDJxoCUSYyGB-->它不是复述对方的话，而是<strong><!--pnid:t03KraQwtd3qPeMXHyKzgf-->同时听事实与情绪</strong><!--pnid:33LWJ2HAKy8QtBm6sP82YA-->，并把理解说出来让对方确认。这一章举了一个父亲抱怨「儿子不愿意听我说话」的例子，柯维的反问是：「如果你想明白一个人，那就要听他说话。」——那位父亲恍然大悟后仍然补充「可是我是过来人，我很了解他的状况」，恰好证明他并没有在听。</p>
+<h4><!--pnid:ir9Zo65pUKBv4ddaw7kOHn-->知彼需要仁慈心，解己需要勇气</h4>
+<p><!--pnid:7VqeyXPjdMFKts2FNuCkXS-->这句原话点出了这一习惯的难度：听别人要放下自我（仁慈），说自己要承担被拒绝的风险（勇气）。多数人只做一半——要么只听不说，憋成委屈；要么只说不停，变成说教。</p>
+</section>
+
+<section class="sec" id="h6">
+<div class="kicker"><!--pnid:BzovJnas9LlZuwSSrHtq0T-->第九章 · 12</div>
+<h3><!--pnid:dJ6Um0fK0UWEBVeCmYNyRJ-->习惯六 统合综效：第三种选择</h3>
+<p class="dek"><!--pnid:xamyDypJ6wLSX4OMoujGU5-->1+1 可以等于 0.5、1.5、2，也可以大于 2。</p>
+<p><!--pnid:sR5Ct1lK2tlpL27272ChLl-->书里用四组数字把合作光谱画了出来：敌对是 1+1=0.5，妥协是 1+1=1.5，合作是 1+1=2，而统合综效要的是 <strong><!--pnid:5O030CckufwdZPpMVqyV1a-->1+1＞2</strong><!--pnid:gGMI0ob09AqPDNkVHqpkFg-->。</p>
+<blockquote><!--pnid:kD0bqZ61LGN2v0py4xUd7i-->统合综效谈的是创造第三种选择，即非按照我的方式，亦非遵循你的方式，而是创造第三种更好的办法。<cite><!--pnid:0tAebZL2KkaxEpKtBCxCLL-->——《七个习惯》第九章</cite></blockquote>
+<h4><!--pnid:S1u804HPtasbsuKQ6fViED-->它的前提是「尊重差异」</h4>
+<p><!--pnid:5Nto76noOEtK0eqkBcCOSC-->柯维的逻辑链是：差异 → 才能产生第三种方案 → 但要能看见差异的价值，先得放下「我的方式才对」。所以他强调「称赞彼此的差异，欣赏对方解决问题及把握机会的手法」——这不是客气话，是发现新方案的技术条件。</p>
+<p><!--pnid:0OvLwqN5yQ4HQcembxyKVl-->反过来说，统合综效最怕的不是冲突，是<strong><!--pnid:GJH2VmYdTFi7JIy4rM9Sk9-->表面和谐</strong><!--pnid:V4E2TZqa1IlVZsws1DNZ3X-->。一个不敢有分歧的团队，只能产出妥协（1.5），永远拿不到 1+1&gt;2。</p>
+</section>
+
+<div class="partist" id="part4"><div class="pn"><!--pnid:7vMysnJJoGrmr2e8uGD7aI-->04</div><h2><!--pnid:MPxpTQMjHNHdRDakkshnSR-->自我提升和完善</h2><p class="pd"><!--pnid:zcG3k6E7F7oF9KmHFddFz5-->习惯七是产能维护，第十一章回到起点：改变只能由内而外。</p></div>
+
+<section class="sec" id="h7">
+<div class="kicker"><!--pnid:QaGVdboyAEr4d1cxRYdFEP-->第十章 · 13</div>
+<h3><!--pnid:QZFIHaBLSTEPDNlYGxtwJn-->习惯七 不断更新：四个层面</h3>
+<p class="dek"><!--pnid:autDHKRQ4XWiBjZ8hR1uf7-->「我没空磨锯子」——全书最短的一个寓言。</p>
+<p><!--pnid:6pK0k8CyjNY9McOfZUqPkJ-->伐木工锯了五小时，筋疲力竭进展有限，别人建议他磨锯子，他答：「我没空，锯树都来不及，哪有时间磨锯子？」</p>
+<p><!--pnid:xwt4dypG9K8f5FdlvisFXL-->习惯七就是磨锯子。书里的定义：「习惯七就是个人产能。它保护并优化你所拥有的最重要的资产——你自己。」四个层面：</p>
+<div class="tbl"><div class="cap"><!--pnid:F1R1l3S1xmrshMbrQxijh2-->表 5：四个更新层面与对应动作</div><table><thead><tr><th><!--pnid:OnCU6r2JkDGDzmZLfaVTr3-->层面</th><th><!--pnid:bR1tMI8elo58kR2RQHd8rz-->内容</th><th><!--pnid:IBMN55AiGGd2jYSJ88wygd-->书中给的具体做法</th></tr></thead><tbody>
+<tr><td><!--pnid:mLewUsSEsccutpKatPz250-->身体</td><td><!--pnid:51pxI5e8gu6c4xYoJbbYq3-->健康饮食、充足休息、定期锻炼</td><td><!--pnid:KOjmVJm6U9v9c9mwHolbjN-->每周 3–6 小时、每天至少 30 分钟；耐力（有氧）、韧性（伸展）、力量（抗阻）</td></tr>
+<tr><td><!--pnid:jOwDChhmUKwkaOPB5v4MKo-->精神</td><td><!--pnid:jiajlXdNMQIH3av3fTvIa0-->价值体系、内在安宁</td><td><!--pnid:v80ezgK8MhWISK0MiHzm80-->阅读、冥想、亲近自然、反思</td></tr>
+<tr><td><!--pnid:YMJak1Aka7grO22Z5peQep-->智力</td><td><!--pnid:cDBqKmUPrL867BpSfDMyW8-->思考与学习</td><td><!--pnid:Bsn5szpi6B6qPfB9Ivj0Wx-->持续阅读与写作，避免思维僵化</td></tr>
+<tr><td><!--pnid:HmVgiKPlJRcFkcA3tHQrm2-->社会／情感</td><td><!--pnid:hofvY5n4GbSdZh76FFAPAl-->与他人连接</td><td><!--pnid:aaxeRHC7HwXR8GgUnZXYNS-->日常的真诚互动，而非危机时的补救</td></tr>
+</tbody></table></div>
+<p><!--pnid:5zwuLMd52knBOCOaQcbvT9-->身体那一段有个很具体的换算，值得抄下来：锻炼每周只要 3–6 小时，而对「一周当中余下 162–165 个小时」有巨大益处。这句话的作用是把「没时间」这个借口堵住——不是没时间，是没算过账。</p>
+<p><!--pnid:PIoA5g3y5169kWtPn4M34k-->还有一条判断标准：「锻炼属于第二象限事务，但是由于不具紧急性，因此很少人能坚持不懈，结果终有一天我们会发现自己陷入了第一象限事务」——不锻炼，最后变成看病。</p>
+</section>
+
+<section class="sec" id="again">
+<div class="kicker"><!--pnid:YgUk5f60v5zUPGejLaRTL8-->第十一章 · 14</div>
+<h3><!--pnid:8vGb6EJiNhRIMDUh9WSg3R-->再论由内而外</h3>
+<p class="dek"><!--pnid:4Vk8S83exXjGt9FpcNad7g-->最后一章不讲新方法，讲「为什么学了不做」。</p>
+<p><!--pnid:wQ18hCVPTvgaJpb0ftL7o5-->柯维在这一章回到了第一章的立场，并补上一层：改变是螺旋上升的——「为人改变观念，观念反过来改变为人，如此反复循环，螺旋式向上成长」。</p>
+<p><!--pnid:lS53gb01CZSyGbbEHw51tx-->他也承认这个过程痛苦：「改变习惯是一个痛苦的过程，因为有了更高的目标才能激发改变，面向未来牺牲当下的意愿才能促进改变。」紧接着给出解释：「但是这又是幸福的源泉……幸福就是我们经过一番努力与牺牲得到的果实。」</p>
+<blockquote><!--pnid:Ryh1TYclBYNAUFL8FMdxsm-->得之太易者必不受珍惜。唯有付出代价，万物始有价值。<cite><!--pnid:ET0ixH4SSrMtQ01WXjd4Zi-->——托马斯·佩因，转引自《七个习惯》序言</cite></blockquote>
+<p><!--pnid:IALeZznklUpsRVcEtlYXQd-->这一章真正的功能是<strong><!--pnid:EjcOtvWjA61pLWKcdC5y1R-->降低复发的挫败感</strong><!--pnid:Vyz4Cwx692Rt6hWhP4HcMT-->：改变不是一次到位，而是反复；退回去不代表失败，代表你正在爬一段坡。</p>
+</section>
+
+<section class="sec" id="check">
+<div class="kicker"><!--pnid:0loySzEll1MRjPaV3GcUrY-->自查 · 15</div>
+<h3><!--pnid:gMooKBovBrE3fgFo6lJMU0-->自查表与三个常见误读</h3>
+<p class="dek"><!--pnid:Px21vAkXyeN9mz7QcgPZJm-->把七个习惯变成七个能打勾的问题。</p>
+<div class="tbl"><div class="cap"><!--pnid:wnDQZriBs6k4LwZU2knsht-->表 6：七个习惯的自查问题</div><table><thead><tr><th><!--pnid:sazxGKbjpmC4cDRMzQsBzr-->习惯</th><th><!--pnid:3WxWzB34RIiWalonZTUYKF-->这周可以自查的一句话</th></tr></thead><tbody>
+<tr><td><!--pnid:71CeykXjGcp9CBmP4NFQmQ-->一 积极主动</td><td><!--pnid:TSxKPTj9NAeEFqBTdmxYy0-->这周我抱怨的事里，有几件其实在我的影响圈内？</td></tr>
+<tr><td><!--pnid:HfJbtV9dxml2Ohvh1Qqjv9-->二 以终为始</td><td><!--pnid:LIryn7ExbkxSHc5ZbGdYZH-->这周做的事，能不能对上我写下的使命宣言？</td></tr>
+<tr><td><!--pnid:BAbETv6XZu6afWbA4atYpV-->三 要事第一</td><td><!--pnid:zrg5h7ykSBrNyPw2mLUkcI-->这周我在第二象限（重要不紧急）投了多少小时？</td></tr>
+<tr><td><!--pnid:082vzacILy8nnSC93QC7Ne-->四 双赢思维</td><td><!--pnid:8r4xyhlxUopFNWac265Q5p-->这周有没有一次，我为了赢而让对方输了？</td></tr>
+<tr><td><!--pnid:Btqmm6zSkXAUFemAFjBOJI-->五 知彼解己</td><td><!--pnid:RIRMn8wIUwIK7o7E6BBWbs-->这周有没有一次，我完整听完对方说话才回应？</td></tr>
+<tr><td><!--pnid:RqdnReLW2kcbNhZ1Ow02gc-->六 统合综效</td><td><!--pnid:VOY0wWN2mlYIJ21jUiSiz3-->这周有没有产生过一个「不是我的方案也不是你的方案」的第三种方案？</td></tr>
+<tr><td><!--pnid:ACStHtHLxjHRp5lcW5LAeq-->七 不断更新</td><td><!--pnid:IZoWGpv2uGqWQrlHx8T3DV-->这周身体／精神／智力／社交，哪一项完全没投入？</td></tr>
+</tbody></table></div>
+<h4><!--pnid:5tekvpO7I7yrzSoNTQHQ4q-->三个常见误读</h4>
+<ol class="pts">
+<li><strong><!--pnid:uGRtVnYs4XqrqdeExrtrDH-->当成时间管理书</strong><!--pnid:pMIgwxKGliT6lTVaWMYYOa-->。它的核心是思维方式与关系，时间管理只是习惯三的一小块，附录一才讲技术细节。</li>
+<li><strong><!--pnid:Vk3tfPmUSiBm89057hgUqr-->把「积极主动」当成性格外向</strong><!--pnid:k6V066rFAEdt1XTIShwwgz-->。它讲的是归因：把责任收回到自己身上，与话多话少无关。</li>
+<li><strong><!--pnid:SsrMCop4EgBzxCx9cMrX2x-->跳过习惯一至三直接学四至六</strong><!--pnid:YYqMK6Cq4fWmPWp9Zcz7c1-->。柯维的体系是串联的——「只有独立的人才能选择互赖」，没有个人领域的成功，公众领域的技巧会退化成操纵术。</li>
+</ol>
+<div class="note"><div class="nt"><!--pnid:f63cUBXazUHJhQc50cjifC-->读法建议</div><p><!--pnid:uu7U5kxUv6A5FG6vMJkvRr-->如果只有一周时间：读第 2 章（成熟模式图 + 效能定义）建立骨架，再读第 3、5、6、8 章（积极主动、要事第一、情感账户、移情聆听）拿四个最实用的工具，最后用每章末尾的「付诸行动」做一次练习。</p></div>
+</section>
+
+<div class="notes-box"><h2><!--pnid:sIqa5wRUpkEVIO52wKz8h1-->说明</h2><p><!--pnid:Hzz3xo8xCatvpYeBlf99sN-->本页依据 EPUB 原文（源文约 220,000 字符）整理，章节结构、部分标题、习惯定义、金蛋／P-PC、成熟模式图、影响圈、情感账户、四层面更新等均核对原文；引文标注了所属章节。</p><p><!--pnid:wnlJmpshtdg7uLhTSz311g-->书中引用他人言论（亚里士多德、托马斯·佩因、塞缪尔·约翰逊、戴维·斯塔·乔丹等）本页按原文转引，不代表独立核实。</p><p><!--pnid:8OvKMEtCsVRfhKMujIMd9e-->「五个要领」「六种模式」「六个存款动作」等清单为书中内容的整理归纳，条目名称沿用通行译法，措辞可能与正文略有出入。</p></div>
+<div class="foot"><span><!--pnid:sl6WqaRKlNofCJeDtJarCs-->书库 · articles/covey-seven-habits/index.html</span><span><!--pnid:lIlOYd2QhxfX9ki5gf87g8-->单文件 HTML · 离线可读</span></div>
+</div>
+<div class="top" title="回到顶部"><!--pnid:LNTaUtycT92fbPHslUnSw7-->↑</div>
+
+<script>
+(function(){
+  var pg=document.getElementById('pg');
+  function up(){var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,
+    mx=h.scrollHeight-h.clientHeight;pg.style.width=(mx>0?sc/mx*100:0)+'%';}
+  window.addEventListener('scroll',up,{passive:true});up();
+})();
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.top'); if(t){window.scrollTo({top:0,behavior:'smooth'});}
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>书库总览 · 45 本精读</title>
+<meta name="description" content="按主题分类的书籍精读索引，数据源为同目录 books.json，离线可用、零外链。">
+<style>
+:root{
+  --bg:#fbfaf7;--paper:#fff;--ink:#1c1a17;--muted:#6d6659;--faint:#9a9284;
+  --line:#e4dfd5;--accent:#8a5a2b;--accent-soft:#f0e6d8;--shadow:0 1px 2px rgba(28,26,23,.05),0 8px 24px -12px rgba(28,26,23,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14130f;--paper:#1b1a16;--ink:#f0ece3;--muted:#a49b8b;--faint:#7d7566;
+  --line:#2e2b25;--accent:#d8a568;--accent-soft:#2a2419;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.65;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--accent-soft),transparent)}
+.top-inner{padding:56px 0 34px}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.22;margin:14px 0 12px;letter-spacing:-.01em;font-weight:650}
+.sub{max-width:62ch;color:var(--muted);font-size:15.5px;margin:0}
+.stats{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.stat b{display:block;font-size:24px;font-weight:650;letter-spacing:-.01em}
+.stat span{font-size:12px;color:var(--faint);letter-spacing:.14em;text-transform:uppercase}
+.toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(150%) blur(10px);-webkit-backdrop-filter:saturate(150%) blur(10px);
+  border-bottom:1px solid var(--line)}
+.toolbar-inner{display:flex;gap:12px;align-items:center;padding:14px 0;flex-wrap:wrap}
+.search{flex:1 1 260px;min-width:200px;position:relative}
+.search input{width:100%;padding:9px 14px 9px 34px;border:1px solid var(--line);border-radius:999px;
+  background:var(--paper);color:var(--ink);font-size:14px;font-family:inherit;outline:none}
+.search input:focus{border-color:var(--accent)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.45}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;
+  padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.chip.on{color:#1b1a16}}
+main{padding:44px 0 80px}
+section.cat{margin-bottom:52px;scroll-margin-top:78px}
+.cat-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.cat-head h2{font-size:20px;margin:0;font-weight:650;letter-spacing:-.005em}
+.cat-head em{font-style:normal;font-size:12.5px;color:var(--faint);letter-spacing:.1em}
+.cat-note{color:var(--faint);font-size:13px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--paper);border:1px solid var(--line);
+  border-radius:12px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:.18s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:0;transition:.18s}
+.card:hover::before{opacity:1}
+.card h3{margin:0;font-size:16.5px;font-weight:650;line-height:1.4;letter-spacing:-.005em}
+.card .by{font-size:12.5px;color:var(--faint);letter-spacing:.02em}
+.card .note{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.tag{font-size:11px;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:2px 7px;letter-spacing:.04em}
+.empty{display:none;text-align:center;color:var(--faint);padding:60px 0;font-size:14px}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--faint);font-size:12.5px;letter-spacing:.02em}
+footer code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--muted)}
+.backtop{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+  background:var(--paper);color:var(--muted);cursor:pointer;display:none;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);font-size:15px}
+.backtop.on{display:flex}
+@media (max-width:560px){
+  .top-inner{padding:38px 0 26px}
+  .grid{grid-template-columns:1fr}
+  main{padding:30px 0 60px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="kicker">Library / 书库总览</div>
+    <h1>书库总览</h1>
+    <p class="sub">这里按主题收录所有已完成的书籍精读长文。每本都是可离线打开的单文件页面，点开即读，不需要网络，也不依赖任何外部资源。</p>
+    <div class="stats">
+      <div class="stat"><b>45</b><span>Books</span></div>
+      <div class="stat"><b>7</b><span>Categories</span></div>
+      <div class="stat"><b id="shown">45</b><span>Shown</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap toolbar-inner">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input id="q" type="search" placeholder="搜索书名、作者、主题关键词…" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="chips"><button class="chip on" data-cat="all">全部</button><button class="chip" data-cat="投资与理财">投资与理财</button><button class="chip" data-cat="经济与社会">经济与社会</button><button class="chip" data-cat="商业与营销">商业与营销</button><button class="chip" data-cat="风险与不确定性">风险与不确定性</button><button class="chip" data-cat="心理与自我">心理与自我</button><button class="chip" data-cat="思维与学习">思维与学习</button><button class="chip" data-cat="哲学与人生">哲学与人生</button></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="empty" id="empty">没有匹配的书，换个关键词试试。</div>
+<section class="cat" data-cat="投资与理财" id="cat-0">
+<div class="cat-head"><h2>投资与理财</h2><em>10 本</em></div>
+<p class="cat-note">从估值方法到心理纪律：先建立判断框架，再谈具体标的。</p>
+<div class="grid">
+<a class="card" href="../graham-intelligent-investor/index.html" data-search="聪明的投资者 本杰明·格雷厄姆 投资与理财 安全边际与市场先生：价值投资的原始文本。 价值投资 安全边际">
+  <h3>聪明的投资者</h3>
+  <div class="by">本杰明·格雷厄姆</div>
+  <p class="note">安全边际与市场先生：价值投资的原始文本。</p>
+  <div class="tags"><span class="tag">价值投资</span><span class="tag">安全边际</span></div>
+</a>
+<a class="card" href="../fisher-common-stocks/index.html" data-search="怎样选择成长股 菲利普·费雪 投资与理财 十五要点与「闲聊法」：成长股研究的调研手册。 成长股 调研">
+  <h3>怎样选择成长股</h3>
+  <div class="by">菲利普·费雪</div>
+  <p class="note">十五要点与「闲聊法」：成长股研究的调研手册。</p>
+  <div class="tags"><span class="tag">成长股</span><span class="tag">调研</span></div>
+</a>
+<a class="card" href="../fisher-paths-to-wealth/index.html" data-search="费雪论成长股获利 菲利普·费雪 投资与理财 从选股到持有的完整链条，强调长期与集中。 成长股 长期持有">
+  <h3>费雪论成长股获利</h3>
+  <div class="by">菲利普·费雪</div>
+  <p class="note">从选股到持有的完整链条，强调长期与集中。</p>
+  <div class="tags"><span class="tag">成长股</span><span class="tag">长期持有</span></div>
+</a>
+<a class="card" href="../marks-most-important-thing/index.html" data-search="投资最重要的事 霍华德·马克斯 投资与理财 第二层思维、周期定位与风险的真实含义。 周期 风险">
+  <h3>投资最重要的事</h3>
+  <div class="by">霍华德·马克斯</div>
+  <p class="note">第二层思维、周期定位与风险的真实含义。</p>
+  <div class="tags"><span class="tag">周期</span><span class="tag">风险</span></div>
+</a>
+<a class="card" href="../marks-mastering-market-cycle/index.html" data-search="周期 霍华德·马克斯 投资与理财 把市场看作钟摆：识别位置比预测拐点更可行。 周期 钟摆">
+  <h3>周期</h3>
+  <div class="by">霍华德·马克斯</div>
+  <p class="note">把市场看作钟摆：识别位置比预测拐点更可行。</p>
+  <div class="tags"><span class="tag">周期</span><span class="tag">钟摆</span></div>
+</a>
+<a class="card" href="../soros-alchemy-of-finance/index.html" data-search="金融炼金术 乔治·索罗斯 投资与理财 反身性理论：认知与现实互相塑造的市场观。 反身性 宏观">
+  <h3>金融炼金术</h3>
+  <div class="by">乔治·索罗斯</div>
+  <p class="note">反身性理论：认知与现实互相塑造的市场观。</p>
+  <div class="tags"><span class="tag">反身性</span><span class="tag">宏观</span></div>
+</a>
+<a class="card" href="../mark-douglas-trading-in-the-zone/index.html" data-search="交易心理分析 马克·道格拉斯 投资与理财 把交易当作概率游戏：一致性与心理框架。 交易心理 概率思维">
+  <h3>交易心理分析</h3>
+  <div class="by">马克·道格拉斯</div>
+  <p class="note">把交易当作概率游戏：一致性与心理框架。</p>
+  <div class="tags"><span class="tag">交易心理</span><span class="tag">概率思维</span></div>
+</a>
+<a class="card" href="../kiyosaki-rich-dad-series/index.html" data-search="富爸爸穷爸爸系列 罗伯特·清崎 投资与理财 资产与负债的重新定义，现金流视角的入门读物。 财商 现金流">
+  <h3>富爸爸穷爸爸系列</h3>
+  <div class="by">罗伯特·清崎</div>
+  <p class="note">资产与负债的重新定义，现金流视角的入门读物。</p>
+  <div class="tags"><span class="tag">财商</span><span class="tag">现金流</span></div>
+</a>
+<a class="card" href="../luo-guoqing-index-fund/index.html" data-search="指数基金投资指南 银行螺丝钉（罗国庆） 投资与理财 估值定投的实操手册，适合建立纪律化配置习惯。 指数基金 定投">
+  <h3>指数基金投资指南</h3>
+  <div class="by">银行螺丝钉（罗国庆）</div>
+  <p class="note">估值定投的实操手册，适合建立纪律化配置习惯。</p>
+  <div class="tags"><span class="tag">指数基金</span><span class="tag">定投</span></div>
+</a>
+<a class="card" href="../money-psychology/index.html" data-search="金钱心理学 摩根·豪泽尔 投资与理财 用故事讲清：理财成功更多取决于行为而非知识。 行为金融 长期主义">
+  <h3>金钱心理学</h3>
+  <div class="by">摩根·豪泽尔</div>
+  <p class="note">用故事讲清：理财成功更多取决于行为而非知识。</p>
+  <div class="tags"><span class="tag">行为金融</span><span class="tag">长期主义</span></div>
+</a>
+</div>
+</section>
+<section class="cat" data-cat="经济与社会" id="cat-1">
+<div class="cat-head"><h2>经济与社会</h2><em>11 本</em></div>
+<p class="cat-note">读懂宏观与制度：财政、危机、增长与技术周期的因果链条。</p>
+<div class="grid">
+<a class="card" href="../lan-government-and-economy/index.html" data-search="置身事内 兰小欢 经济与社会 地方政府如何参与经济：土地财政、债务与增长逻辑。 中国经济 地方财政">
+  <h3>置身事内</h3>
+  <div class="by">兰小欢</div>
+  <p class="note">地方政府如何参与经济：土地财政、债务与增长逻辑。</p>
+  <div class="tags"><span class="tag">中国经济</span><span class="tag">地方财政</span></div>
+</a>
+<a class="card" href="../zhou-fiscal-relations/index.html" data-search="以利为利 周飞舟 经济与社会 财政关系如何塑造地方政府行为与社会结构。 财政社会学 地方政府">
+  <h3>以利为利</h3>
+  <div class="by">周飞舟</div>
+  <p class="note">财政关系如何塑造地方政府行为与社会结构。</p>
+  <div class="tags"><span class="tag">财政社会学</span><span class="tag">地方政府</span></div>
+</a>
+<a class="card" href="../wen-tiejun-eight-crises/index.html" data-search="八次危机 温铁军 经济与社会 以危机与成本转嫁为线索，重述新中国经济史。 经济史 危机">
+  <h3>八次危机</h3>
+  <div class="by">温铁军</div>
+  <p class="note">以危机与成本转嫁为线索，重述新中国经济史。</p>
+  <div class="tags"><span class="tag">经济史</span><span class="tag">危机</span></div>
+</a>
+<a class="card" href="../schiff-how-an-economy-grows/index.html" data-search="小岛经济学 彼得·希夫 / 安德鲁·希夫 经济与社会 用一座小岛的寓言讲储蓄、信贷与增长的因果。 通俗经济 寓言">
+  <h3>小岛经济学</h3>
+  <div class="by">彼得·希夫 / 安德鲁·希夫</div>
+  <p class="note">用一座小岛的寓言讲储蓄、信贷与增长的因果。</p>
+  <div class="tags"><span class="tag">通俗经济</span><span class="tag">寓言</span></div>
+</a>
+<a class="card" href="../levitt-freakonomics-series/index.html" data-search="魔鬼经济学系列 史蒂芬·列维特 / 史蒂芬·都伯纳 经济与社会 用数据追问激励与隐秘动机，训练反直觉的归因。 激励 数据分析">
+  <h3>魔鬼经济学系列</h3>
+  <div class="by">史蒂芬·列维特 / 史蒂芬·都伯纳</div>
+  <p class="note">用数据追问激励与隐秘动机，训练反直觉的归因。</p>
+  <div class="tags"><span class="tag">激励</span><span class="tag">数据分析</span></div>
+</a>
+<a class="card" href="../perez-technological-revolutions-financial-capital/index.html" data-search="技术革命与金融资本 卡萝塔·佩蕾丝 经济与社会 技术—金融的范式周期：泡沫为何总在安装期出现。 技术周期 金融资本">
+  <h3>技术革命与金融资本</h3>
+  <div class="by">卡萝塔·佩蕾丝</div>
+  <p class="note">技术—金融的范式周期：泡沫为何总在安装期出现。</p>
+  <div class="tags"><span class="tag">技术周期</span><span class="tag">金融资本</span></div>
+</a>
+<a class="card" href="../banerjee-duflo-poor-economics/index.html" data-search="贫穷的本质 阿比吉特·班纳吉 / 埃斯特·迪弗洛 经济与社会 用随机对照实验拆解贫困的真实约束与政策细节。 发展经济 rct">
+  <h3>贫穷的本质</h3>
+  <div class="by">阿比吉特·班纳吉 / 埃斯特·迪弗洛</div>
+  <p class="note">用随机对照实验拆解贫困的真实约束与政策细节。</p>
+  <div class="tags"><span class="tag">发展经济</span><span class="tag">RCT</span></div>
+</a>
+<a class="card" href="../mankiw-micro-7e/index.html" data-search="经济学原理（微观）第7版 n. 格里高利·曼昆 经济与社会 微观经济学主干：供求、弹性、市场结构与福利分析。 教材 微观经济学">
+  <h3>经济学原理（微观）第7版</h3>
+  <div class="by">N. 格里高利·曼昆</div>
+  <p class="note">微观经济学主干：供求、弹性、市场结构与福利分析。</p>
+  <div class="tags"><span class="tag">教材</span><span class="tag">微观经济学</span></div>
+</a>
+<a class="card" href="../mankiw-micro-5e-study-guide/index.html" data-search="曼昆《微观经济学》学习精要 曼昆 配套 经济与社会 教材配套精要：概念梳理与习题训练。 教材辅导 微观">
+  <h3>曼昆《微观经济学》学习精要</h3>
+  <div class="by">曼昆 配套</div>
+  <p class="note">教材配套精要：概念梳理与习题训练。</p>
+  <div class="tags"><span class="tag">教材辅导</span><span class="tag">微观</span></div>
+</a>
+<a class="card" href="../mankiw-macro-5e-study-guide/index.html" data-search="曼昆《宏观经济学》学习精要 曼昆 配套 经济与社会 教材配套精要：增长、通胀、财政与货币的框架。 教材辅导 宏观">
+  <h3>曼昆《宏观经济学》学习精要</h3>
+  <div class="by">曼昆 配套</div>
+  <p class="note">教材配套精要：增长、通胀、财政与货币的框架。</p>
+  <div class="tags"><span class="tag">教材辅导</span><span class="tag">宏观</span></div>
+</a>
+<a class="card" href="../milk-cola-economics-series/index.html" data-search="牛奶可乐经济学（全4册） 罗伯特·弗兰克 经济与社会 从生活现象问答到教科书，再到公共议题与达尔文式竞争的自我批判：四册一套成本收益尺子。 成本效益 机会成本 边际分析 套装精读">
+  <h3>牛奶可乐经济学（全4册）</h3>
+  <div class="by">罗伯特·弗兰克</div>
+  <p class="note">从生活现象问答到教科书，再到公共议题与达尔文式竞争的自我批判：四册一套成本收益尺子。</p>
+  <div class="tags"><span class="tag">成本效益</span><span class="tag">机会成本</span><span class="tag">边际分析</span><span class="tag">套装精读</span></div>
+</a>
+</div>
+</section>
+<section class="cat" data-cat="商业与营销" id="cat-2">
+<div class="cat-head"><h2>商业与营销</h2><em>4 本</em></div>
+<p class="cat-note">竞争与心智：如何在别人的认知里争到一个位置。</p>
+<div class="grid">
+<a class="card" href="../positioning/index.html" data-search="定位 艾·里斯 / 杰克·特劳特 商业与营销 在心智中占据一个词的竞争方法论。 营销 心智">
+  <h3>定位</h3>
+  <div class="by">艾·里斯 / 杰克·特劳特</div>
+  <p class="note">在心智中占据一个词的竞争方法论。</p>
+  <div class="tags"><span class="tag">营销</span><span class="tag">心智</span></div>
+</a>
+<a class="card" href="../zero-to-one/index.html" data-search="从0到1 彼得·蒂尔 商业与营销 垄断优于竞争：如何建立不可复制的优势。 创业 垄断">
+  <h3>从0到1</h3>
+  <div class="by">彼得·蒂尔</div>
+  <p class="note">垄断优于竞争：如何建立不可复制的优势。</p>
+  <div class="tags"><span class="tag">创业</span><span class="tag">垄断</span></div>
+</a>
+<a class="card" href="../mckinsey-strategy-collection/index.html" data-search="麦肯锡企业管理战略合集（全5册） 大前研一 等 商业与营销 五册一条经营主线：成熟期用差异化守住位置（五个革命、差异化四层、技术/销售/成本三条路），低成长期重新找增长（技术攻守、创造性商品、流通、外力、海外与组织活化），再用 pms/ppm/pip/ova/sfm/tpm 六套手法把判断变成工具，变革期按不连续与同时性从零重排组织，无边界时代在放松管制、欧洲重组、并购、金融、sis、r&amp;d 与行政效率上重新检验能力。 差异化 经营战略 投资组合 变革 无边界竞争">
+  <h3>麦肯锡企业管理战略合集（全5册）</h3>
+  <div class="by">大前研一 等</div>
+  <p class="note">五册一条经营主线：成熟期用差异化守住位置（五个革命、差异化四层、技术/销售/成本三条路），低成长期重新找增长（技术攻守、创造性商品、流通、外力、海外与组织活化），再用 PMS/PPM/PIP/OVA/SFM/TPM 六套手法把判断变成工具，变革期按不连续与同时性从零重排组织，无边界时代在放松管制、欧洲重组、并购、金融、SIS、R&amp;D 与行政效率上重新检验能力。</p>
+  <div class="tags"><span class="tag">差异化</span><span class="tag">经营战略</span><span class="tag">投资组合</span><span class="tag">变革</span><span class="tag">无边界竞争</span></div>
+</a>
+<a class="card" href="../mba-easy-read-series/index.html" data-search="mba轻松读（全6册） 顾彼思商学院（嶋田毅、青井博幸、佐藤刚、星野优） 商业与营销 六册不是六个学科，是同一家公司的六个镜头：市场营销造出让人持续愿意买的机制（问题解决型/心灵满足型价值、stp 与本田哈雷、4p 与品牌资产、abcd 与营销 3.0）；经营战略造出持续胜利的条件（pest/5f/3c、规模经济与规格标准、水平垂直差异化、蓝海六种创新、创造性组织）；逻辑思维给判断以形状（结论明确四原则、mece/逻辑树/矩阵/流程/关系图、框架陷阱、金字塔与逻辑三角形、问题解决四步）；组织管理把人当创造性个体（内在动力、技术与组织形态、经理是让人工作的人、总经理三件事与解冻变化再冻结、心理契约新动向）；管理会计给判断装仪表（kpi 从战略开始、固定变动与盈亏平衡、abc、产量会计与瓶颈、bsc 与 pdca、评价会改变行动）；金融学把一切换成同一时点的钱（pv/npv、贴现率即风险定价、资本成本、剩余价值三口径、营运资本与期限匹配、杠杆与投资组合、公司属于承担风险的所有人）。六册之间有四处正面张力：蓝海入口、差异化出路、人要不要被精细评价、要不要冒险。 市场营销 经营战略 逻辑思维 组织管理 管理会计 金融学 套装精读">
+  <h3>MBA轻松读（全6册）</h3>
+  <div class="by">顾彼思商学院（嶋田毅、青井博幸、佐藤刚、星野优）</div>
+  <p class="note">六册不是六个学科，是同一家公司的六个镜头：市场营销造出让人持续愿意买的机制（问题解决型/心灵满足型价值、STP 与本田哈雷、4P 与品牌资产、ABCD 与营销 3.0）；经营战略造出持续胜利的条件（PEST/5F/3C、规模经济与规格标准、水平垂直差异化、蓝海六种创新、创造性组织）；逻辑思维给判断以形状（结论明确四原则、MECE/逻辑树/矩阵/流程/关系图、框架陷阱、金字塔与逻辑三角形、问题解决四步）；组织管理把人当创造性个体（内在动力、技术与组织形态、经理是让人工作的人、总经理三件事与解冻变化再冻结、心理契约新动向）；管理会计给判断装仪表（KPI 从战略开始、固定变动与盈亏平衡、ABC、产量会计与瓶颈、BSC 与 PDCA、评价会改变行动）；金融学把一切换成同一时点的钱（PV/NPV、贴现率即风险定价、资本成本、剩余价值三口径、营运资本与期限匹配、杠杆与投资组合、公司属于承担风险的所有人）。六册之间有四处正面张力：蓝海入口、差异化出路、人要不要被精细评价、要不要冒险。</p>
+  <div class="tags"><span class="tag">市场营销</span><span class="tag">经营战略</span><span class="tag">逻辑思维</span><span class="tag">组织管理</span><span class="tag">管理会计</span><span class="tag">金融学</span><span class="tag">套装精读</span></div>
+</a>
+</div>
+</section>
+<section class="cat" data-cat="风险与不确定性" id="cat-3">
+<div class="cat-head"><h2>风险与不确定性</h2><em>1 本</em></div>
+<p class="cat-note">尾部风险与反脆弱：在无法预测的世界里保留选择权。</p>
+<div class="grid">
+<a class="card" href="../taleb-incerto-series/index.html" data-search="塔勒布「不确定性」五部曲 纳西姆·尼古拉斯·塔勒布 风险与不确定性 从黑天鹅到反脆弱：如何与未知共处并从中获益。 黑天鹅 反脆弱">
+  <h3>塔勒布「不确定性」五部曲</h3>
+  <div class="by">纳西姆·尼古拉斯·塔勒布</div>
+  <p class="note">从黑天鹅到反脆弱：如何与未知共处并从中获益。</p>
+  <div class="tags"><span class="tag">黑天鹅</span><span class="tag">反脆弱</span></div>
+</a>
+</div>
+</section>
+<section class="cat" data-cat="心理与自我" id="cat-4">
+<div class="cat-head"><h2>心理与自我</h2><em>9 本</em></div>
+<p class="cat-note">习惯、判断与关系：理解自己的行为机制，比要求自己更努力更有效。</p>
+<div class="grid">
+<a class="card" href="../peck-road-less-traveled/index.html" data-search="少有人走的路 m. 斯科特·派克 心理与自我 成熟始于面对痛苦：自律、爱与恩典的心理学。 心理学 成长">
+  <h3>少有人走的路</h3>
+  <div class="by">M. 斯科特·派克</div>
+  <p class="note">成熟始于面对痛苦：自律、爱与恩典的心理学。</p>
+  <div class="tags"><span class="tag">心理学</span><span class="tag">成长</span></div>
+</a>
+<a class="card" href="../covey-seven-habits/index.html" data-search="高效能人士的七个习惯 史蒂芬·柯维 心理与自我 从依赖到独立再到互赖的个人管理框架。 自我管理 领导力">
+  <h3>高效能人士的七个习惯</h3>
+  <div class="by">史蒂芬·柯维</div>
+  <p class="note">从依赖到独立再到互赖的个人管理框架。</p>
+  <div class="tags"><span class="tag">自我管理</span><span class="tag">领导力</span></div>
+</a>
+<a class="card" href="../atomic-habits/index.html" data-search="掌控习惯 詹姆斯·克利尔 心理与自我 身份驱动的微小改变：四定律与系统化习惯设计。 习惯 行为设计">
+  <h3>掌控习惯</h3>
+  <div class="by">詹姆斯·克利尔</div>
+  <p class="note">身份驱动的微小改变：四定律与系统化习惯设计。</p>
+  <div class="tags"><span class="tag">习惯</span><span class="tag">行为设计</span></div>
+</a>
+<a class="card" href="../scarcity/index.html" data-search="稀缺 塞德希尔·穆来纳森 / 埃尔德·沙菲尔 心理与自我 稀缺俘获注意力，导致带宽税与贫困的自我强化。 行为经济 带宽">
+  <h3>稀缺</h3>
+  <div class="by">塞德希尔·穆来纳森 / 埃尔德·沙菲尔</div>
+  <p class="note">稀缺俘获注意力，导致带宽税与贫困的自我强化。</p>
+  <div class="tags"><span class="tag">行为经济</span><span class="tag">带宽</span></div>
+</a>
+<a class="card" href="../dopamine-nation/index.html" data-search="贪婪的多巴胺 丹尼尔·利伯曼 / 迈克尔·e. 朗 心理与自我 想要与喜欢的分离：多巴胺如何驱动追求与永不满足。 神经科学 动机">
+  <h3>贪婪的多巴胺</h3>
+  <div class="by">丹尼尔·利伯曼 / 迈克尔·E. 朗</div>
+  <p class="note">想要与喜欢的分离：多巴胺如何驱动追求与永不满足。</p>
+  <div class="tags"><span class="tag">神经科学</span><span class="tag">动机</span></div>
+</a>
+<a class="card" href="../talking-to-strangers/index.html" data-search="陌生人效应 马尔科姆·格拉德威尔 心理与自我 默认信任、透明假设与耦合效应：我们为什么误判他人。 社会心理 判断">
+  <h3>陌生人效应</h3>
+  <div class="by">马尔科姆·格拉德威尔</div>
+  <p class="note">默认信任、透明假设与耦合效应：我们为什么误判他人。</p>
+  <div class="tags"><span class="tag">社会心理</span><span class="tag">判断</span></div>
+</a>
+<a class="card" href="../gaslight-effect/index.html" data-search="煤气灯效应 罗宾·斯特恩 心理与自我 识别情感控制：探戈结构、三阶段与退出路径。 关系心理 情感控制">
+  <h3>煤气灯效应</h3>
+  <div class="by">罗宾·斯特恩</div>
+  <p class="note">识别情感控制：探戈结构、三阶段与退出路径。</p>
+  <div class="tags"><span class="tag">关系心理</span><span class="tag">情感控制</span></div>
+</a>
+<a class="card" href="../nonviolent-communication/index.html" data-search="非暴力沟通 马歇尔·卢森堡 心理与自我 四要素与四组区分：把评判换成事实，把指责换成需要，并指出它的适用边界。 沟通 冲突 需要">
+  <h3>非暴力沟通</h3>
+  <div class="by">马歇尔·卢森堡</div>
+  <p class="note">四要素与四组区分：把评判换成事实，把指责换成需要，并指出它的适用边界。</p>
+  <div class="tags"><span class="tag">沟通</span><span class="tag">冲突</span><span class="tag">需要</span></div>
+</a>
+<a class="card" href="../flow-series/index.html" data-search="心流+发现心流（套装全2册） 米哈里·契克森米哈赖 心理与自我 精神熵与注意力：套装一篇读完两册——第一册讲心流为什么只在挑战与技巧的窄门里出现，第二册把同一套概念压成一天该怎么安排。 心流 注意力 体验品质">
+  <h3>心流+发现心流（套装全2册）</h3>
+  <div class="by">米哈里·契克森米哈赖</div>
+  <p class="note">精神熵与注意力：套装一篇读完两册——第一册讲心流为什么只在挑战与技巧的窄门里出现，第二册把同一套概念压成一天该怎么安排。</p>
+  <div class="tags"><span class="tag">心流</span><span class="tag">注意力</span><span class="tag">体验品质</span></div>
+</a>
+</div>
+</section>
+<section class="cat" data-cat="思维与学习" id="cat-5">
+<div class="cat-head"><h2>思维与学习</h2><em>7 本</em></div>
+<p class="cat-note">结构化、策略与输出：把模糊的问题变成可交付的结论。</p>
+<div class="grid">
+<a class="card" href="../jin-guantao-cybernetics-methodology/index.html" data-search="控制论与科学方法论 金观涛 / 华国凡 思维与学习 用控制论与系统视角重建科学方法论的基本框架。 方法论 系统论">
+  <h3>控制论与科学方法论</h3>
+  <div class="by">金观涛 / 华国凡</div>
+  <p class="note">用控制论与系统视角重建科学方法论的基本框架。</p>
+  <div class="tags"><span class="tag">方法论</span><span class="tag">系统论</span></div>
+</a>
+<a class="card" href="../feynman-learning/index.html" data-search="费曼学习法 尹红心 / 李伟 思维与学习 以输出倒逼输入：从选材到简化吸收的完整闭环。 学习方法 输出">
+  <h3>费曼学习法</h3>
+  <div class="by">尹红心 / 李伟</div>
+  <p class="note">以输出倒逼输入：从选材到简化吸收的完整闭环。</p>
+  <div class="tags"><span class="tag">学习方法</span><span class="tag">输出</span></div>
+</a>
+<a class="card" href="../mckinsey-structured-strategy/index.html" data-search="麦肯锡结构化战略思维 周国元 思维与学习 四大原则与五步法：把模糊问题变成可交付结论。 结构化 战略">
+  <h3>麦肯锡结构化战略思维</h3>
+  <div class="by">周国元</div>
+  <p class="note">四大原则与五步法：把模糊问题变成可交付结论。</p>
+  <div class="tags"><span class="tag">结构化</span><span class="tag">战略</span></div>
+</a>
+<a class="card" href="../thinking-strategically/index.html" data-search="策略思维 阿维纳什·迪克西特 / 巴里·奈尔伯夫 思维与学习 博弈论入门：优势策略、可信承诺、边缘政策与议价。 博弈论 决策">
+  <h3>策略思维</h3>
+  <div class="by">阿维纳什·迪克西特 / 巴里·奈尔伯夫</div>
+  <p class="note">博弈论入门：优势策略、可信承诺、边缘政策与议价。</p>
+  <div class="tags"><span class="tag">博弈论</span><span class="tag">决策</span></div>
+</a>
+<a class="card" href="../deliberate-practice/index.html" data-search="刻意练习 安德斯·艾利克森 / 罗伯特·普尔 思维与学习 把「练过」和「练对」分开：目标、专注、反馈与舒适区。 刻意练习 反馈 心理表征">
+  <h3>刻意练习</h3>
+  <div class="by">安德斯·艾利克森 / 罗伯特·普尔</div>
+  <p class="note">把「练过」和「练对」分开：目标、专注、反馈与舒适区。</p>
+  <div class="tags"><span class="tag">刻意练习</span><span class="tag">反馈</span><span class="tag">心理表征</span></div>
+</a>
+<a class="card" href="../behavior-design-series/index.html" data-search="行为设计学（全4册） 奇普·希思、丹·希思 思维与学习 四册一条流水线：让观点被记住（黏性六原则）、让时刻被记住（峰终与四类决定性时刻）、让改变真的发生（骑象人·大象·路径）、让选择少走弯路（wrap）。 黏性 峰值体验 行为改变 决策">
+  <h3>行为设计学（全4册）</h3>
+  <div class="by">奇普·希思、丹·希思</div>
+  <p class="note">四册一条流水线：让观点被记住（黏性六原则）、让时刻被记住（峰终与四类决定性时刻）、让改变真的发生（骑象人·大象·路径）、让选择少走弯路（WRAP）。</p>
+  <div class="tags"><span class="tag">黏性</span><span class="tag">峰值体验</span><span class="tag">行为改变</span><span class="tag">决策</span></div>
+</a>
+<a class="card" href="../critical-thinking-series/index.html" data-search="批判性思维套装（全6册） 斯科特·扬、尼尔·布朗、斯图尔特·基利、文森特·瑞安·拉吉罗、加里·西伊、苏珊娜·努切泰利、于尔根·沃尔夫、理查德·保罗、琳达·埃尔德 思维与学习 六册一条链：如何高效学习先把知识装成有结构、可调用的网络（结构/模型/高速公路、六步流程、五类信息、费曼技巧）；逻辑思维简易入门给论证的判据（重构论证、有效性=保真、真值表、谬误三病灶）；思考的艺术处理使用判据的人这一侧（思考是习惯、真理与因果、批判性阅读倾听观察、创新四阶段）；学会提问把判据压成可执行动作（海绵式 vs 淘金式、十个关键问题、证据强度、替代原因、数据欺骗、省略信息）；专注力解决落实不下去（80/20 减法、真正目标节点、删掉 80% 障碍、第二自我、3d 准则）；批判性思维工具回到品格与结构（公正思考者七个特质、八个元素 × 九个标准、自我中心/社会中心、熟练操纵者与公正批判者、策略性思维与道德推理）。并与《简单的逻辑学》《思辨与立场》等单本明确分工。 批判性思维 论证评估 谬误 提问清单 专注力 公正性">
+  <h3>批判性思维套装（全6册）</h3>
+  <div class="by">斯科特·扬、尼尔·布朗、斯图尔特·基利、文森特·瑞安·拉吉罗、加里·西伊、苏珊娜·努切泰利、于尔根·沃尔夫、理查德·保罗、琳达·埃尔德</div>
+  <p class="note">六册一条链：如何高效学习先把知识装成有结构、可调用的网络（结构/模型/高速公路、六步流程、五类信息、费曼技巧）；逻辑思维简易入门给论证的判据（重构论证、有效性=保真、真值表、谬误三病灶）；思考的艺术处理使用判据的人这一侧（思考是习惯、真理与因果、批判性阅读倾听观察、创新四阶段）；学会提问把判据压成可执行动作（海绵式 vs 淘金式、十个关键问题、证据强度、替代原因、数据欺骗、省略信息）；专注力解决落实不下去（80/20 减法、真正目标节点、删掉 80% 障碍、第二自我、3D 准则）；批判性思维工具回到品格与结构（公正思考者七个特质、八个元素 × 九个标准、自我中心/社会中心、熟练操纵者与公正批判者、策略性思维与道德推理）。并与《简单的逻辑学》《思辨与立场》等单本明确分工。</p>
+  <div class="tags"><span class="tag">批判性思维</span><span class="tag">论证评估</span><span class="tag">谬误</span><span class="tag">提问清单</span><span class="tag">专注力</span><span class="tag">公正性</span></div>
+</a>
+</div>
+</section>
+<section class="cat" data-cat="哲学与人生" id="cat-6">
+<div class="cat-head"><h2>哲学与人生</h2><em>3 本</em></div>
+<p class="cat-note">底层价值判断：什么值得追求，什么可以放下。</p>
+<div class="grid">
+<a class="card" href="../tao-te-ching/index.html" data-search="道德经 老子 哲学与人生 以无为与自然为轴的中国式思维原点。 中国哲学 老子">
+  <h3>道德经</h3>
+  <div class="by">老子</div>
+  <p class="note">以无为与自然为轴的中国式思维原点。</p>
+  <div class="tags"><span class="tag">中国哲学</span><span class="tag">老子</span></div>
+</a>
+<a class="card" href="../inamori-how-to-live/index.html" data-search="活法 稻盛和夫 哲学与人生 以心性与利他为核心的经营哲学与人生准则。 经营哲学 心性">
+  <h3>活法</h3>
+  <div class="by">稻盛和夫</div>
+  <p class="note">以心性与利他为核心的经营哲学与人生准则。</p>
+  <div class="tags"><span class="tag">经营哲学</span><span class="tag">心性</span></div>
+</a>
+<a class="card" href="../naval-almanack/index.html" data-search="纳瓦尔宝典 埃里克·乔根森（编） 哲学与人生 财富、判断力与幸福：把「睡觉时也在赚钱」讲成机制，而不是口号。 财富 幸福">
+  <h3>纳瓦尔宝典</h3>
+  <div class="by">埃里克·乔根森（编）</div>
+  <p class="note">财富、判断力与幸福：把「睡觉时也在赚钱」讲成机制，而不是口号。</p>
+  <div class="tags"><span class="tag">财富</span><span class="tag">幸福</span></div>
+</a>
+</div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    数据源：<code>library/books.json</code> · 页面由该数据源生成，增删书目只需改 JSON 后重新生成，无需手改本 HTML。<br>
+    全部精读均为单文件构建，离线可开、零外链。更新日期 2026-12-05。
+  </div>
+</footer>
+<button class="backtop" id="backtop" aria-label="回到顶部">↑</button>
+
+<script>window.__BOOKS__ = [{"slug":"graham-intelligent-investor","title":"聪明的投资者","author":"本杰明·格雷厄姆","category":"投资与理财","note":"安全边际与市场先生：价值投资的原始文本。","tags":["价值投资","安全边际"],"href":"../graham-intelligent-investor/index.html"},{"slug":"fisher-common-stocks","title":"怎样选择成长股","author":"菲利普·费雪","category":"投资与理财","note":"十五要点与「闲聊法」：成长股研究的调研手册。","tags":["成长股","调研"],"href":"../fisher-common-stocks/index.html"},{"slug":"fisher-paths-to-wealth","title":"费雪论成长股获利","author":"菲利普·费雪","category":"投资与理财","note":"从选股到持有的完整链条，强调长期与集中。","tags":["成长股","长期持有"],"href":"../fisher-paths-to-wealth/index.html"},{"slug":"marks-most-important-thing","title":"投资最重要的事","author":"霍华德·马克斯","category":"投资与理财","note":"第二层思维、周期定位与风险的真实含义。","tags":["周期","风险"],"href":"../marks-most-important-thing/index.html"},{"slug":"marks-mastering-market-cycle","title":"周期","author":"霍华德·马克斯","category":"投资与理财","note":"把市场看作钟摆：识别位置比预测拐点更可行。","tags":["周期","钟摆"],"href":"../marks-mastering-market-cycle/index.html"},{"slug":"soros-alchemy-of-finance","title":"金融炼金术","author":"乔治·索罗斯","category":"投资与理财","note":"反身性理论：认知与现实互相塑造的市场观。","tags":["反身性","宏观"],"href":"../soros-alchemy-of-finance/index.html"},{"slug":"mark-douglas-trading-in-the-zone","title":"交易心理分析","author":"马克·道格拉斯","category":"投资与理财","note":"把交易当作概率游戏：一致性与心理框架。","tags":["交易心理","概率思维"],"href":"../mark-douglas-trading-in-the-zone/index.html"},{"slug":"kiyosaki-rich-dad-series","title":"富爸爸穷爸爸系列","author":"罗伯特·清崎","category":"投资与理财","note":"资产与负债的重新定义，现金流视角的入门读物。","tags":["财商","现金流"],"href":"../kiyosaki-rich-dad-series/index.html"},{"slug":"luo-guoqing-index-fund","title":"指数基金投资指南","author":"银行螺丝钉（罗国庆）","category":"投资与理财","note":"估值定投的实操手册，适合建立纪律化配置习惯。","tags":["指数基金","定投"],"href":"../luo-guoqing-index-fund/index.html"},{"slug":"money-psychology","title":"金钱心理学","author":"摩根·豪泽尔","category":"投资与理财","note":"用故事讲清：理财成功更多取决于行为而非知识。","tags":["行为金融","长期主义"],"href":"../money-psychology/index.html"},{"slug":"lan-government-and-economy","title":"置身事内","author":"兰小欢","category":"经济与社会","note":"地方政府如何参与经济：土地财政、债务与增长逻辑。","tags":["中国经济","地方财政"],"href":"../lan-government-and-economy/index.html"},{"slug":"zhou-fiscal-relations","title":"以利为利","author":"周飞舟","category":"经济与社会","note":"财政关系如何塑造地方政府行为与社会结构。","tags":["财政社会学","地方政府"],"href":"../zhou-fiscal-relations/index.html"},{"slug":"wen-tiejun-eight-crises","title":"八次危机","author":"温铁军","category":"经济与社会","note":"以危机与成本转嫁为线索，重述新中国经济史。","tags":["经济史","危机"],"href":"../wen-tiejun-eight-crises/index.html"},{"slug":"schiff-how-an-economy-grows","title":"小岛经济学","author":"彼得·希夫 / 安德鲁·希夫","category":"经济与社会","note":"用一座小岛的寓言讲储蓄、信贷与增长的因果。","tags":["通俗经济","寓言"],"href":"../schiff-how-an-economy-grows/index.html"},{"slug":"levitt-freakonomics-series","title":"魔鬼经济学系列","author":"史蒂芬·列维特 / 史蒂芬·都伯纳","category":"经济与社会","note":"用数据追问激励与隐秘动机，训练反直觉的归因。","tags":["激励","数据分析"],"href":"../levitt-freakonomics-series/index.html"},{"slug":"perez-technological-revolutions-financial-capital","title":"技术革命与金融资本","author":"卡萝塔·佩蕾丝","category":"经济与社会","note":"技术—金融的范式周期：泡沫为何总在安装期出现。","tags":["技术周期","金融资本"],"href":"../perez-technological-revolutions-financial-capital/index.html"},{"slug":"banerjee-duflo-poor-economics","title":"贫穷的本质","author":"阿比吉特·班纳吉 / 埃斯特·迪弗洛","category":"经济与社会","note":"用随机对照实验拆解贫困的真实约束与政策细节。","tags":["发展经济","RCT"],"href":"../banerjee-duflo-poor-economics/index.html"},{"slug":"mankiw-micro-7e","title":"经济学原理（微观）第7版","author":"N. 格里高利·曼昆","category":"经济与社会","note":"微观经济学主干：供求、弹性、市场结构与福利分析。","tags":["教材","微观经济学"],"href":"../mankiw-micro-7e/index.html"},{"slug":"mankiw-micro-5e-study-guide","title":"曼昆《微观经济学》学习精要","author":"曼昆 配套","category":"经济与社会","note":"教材配套精要：概念梳理与习题训练。","tags":["教材辅导","微观"],"href":"../mankiw-micro-5e-study-guide/index.html"},{"slug":"mankiw-macro-5e-study-guide","title":"曼昆《宏观经济学》学习精要","author":"曼昆 配套","category":"经济与社会","note":"教材配套精要：增长、通胀、财政与货币的框架。","tags":["教材辅导","宏观"],"href":"../mankiw-macro-5e-study-guide/index.html"},{"slug":"milk-cola-economics-series","title":"牛奶可乐经济学（全4册）","author":"罗伯特·弗兰克","category":"经济与社会","note":"从生活现象问答到教科书，再到公共议题与达尔文式竞争的自我批判：四册一套成本收益尺子。","tags":["成本效益","机会成本","边际分析","套装精读"],"href":"../milk-cola-economics-series/index.html"},{"slug":"positioning","title":"定位","author":"艾·里斯 / 杰克·特劳特","category":"商业与营销","note":"在心智中占据一个词的竞争方法论。","tags":["营销","心智"],"href":"../positioning/index.html"},{"slug":"zero-to-one","title":"从0到1","author":"彼得·蒂尔","category":"商业与营销","note":"垄断优于竞争：如何建立不可复制的优势。","tags":["创业","垄断"],"href":"../zero-to-one/index.html"},{"slug":"taleb-incerto-series","title":"塔勒布「不确定性」五部曲","author":"纳西姆·尼古拉斯·塔勒布","category":"风险与不确定性","note":"从黑天鹅到反脆弱：如何与未知共处并从中获益。","tags":["黑天鹅","反脆弱"],"href":"../taleb-incerto-series/index.html"},{"slug":"peck-road-less-traveled","title":"少有人走的路","author":"M. 斯科特·派克","category":"心理与自我","note":"成熟始于面对痛苦：自律、爱与恩典的心理学。","tags":["心理学","成长"],"href":"../peck-road-less-traveled/index.html"},{"slug":"covey-seven-habits","title":"高效能人士的七个习惯","author":"史蒂芬·柯维","category":"心理与自我","note":"从依赖到独立再到互赖的个人管理框架。","tags":["自我管理","领导力"],"href":"../covey-seven-habits/index.html"},{"slug":"atomic-habits","title":"掌控习惯","author":"詹姆斯·克利尔","category":"心理与自我","note":"身份驱动的微小改变：四定律与系统化习惯设计。","tags":["习惯","行为设计"],"href":"../atomic-habits/index.html"},{"slug":"scarcity","title":"稀缺","author":"塞德希尔·穆来纳森 / 埃尔德·沙菲尔","category":"心理与自我","note":"稀缺俘获注意力，导致带宽税与贫困的自我强化。","tags":["行为经济","带宽"],"href":"../scarcity/index.html"},{"slug":"dopamine-nation","title":"贪婪的多巴胺","author":"丹尼尔·利伯曼 / 迈克尔·E. 朗","category":"心理与自我","note":"想要与喜欢的分离：多巴胺如何驱动追求与永不满足。","tags":["神经科学","动机"],"href":"../dopamine-nation/index.html"},{"slug":"talking-to-strangers","title":"陌生人效应","author":"马尔科姆·格拉德威尔","category":"心理与自我","note":"默认信任、透明假设与耦合效应：我们为什么误判他人。","tags":["社会心理","判断"],"href":"../talking-to-strangers/index.html"},{"slug":"gaslight-effect","title":"煤气灯效应","author":"罗宾·斯特恩","category":"心理与自我","note":"识别情感控制：探戈结构、三阶段与退出路径。","tags":["关系心理","情感控制"],"href":"../gaslight-effect/index.html"},{"slug":"jin-guantao-cybernetics-methodology","title":"控制论与科学方法论","author":"金观涛 / 华国凡","category":"思维与学习","note":"用控制论与系统视角重建科学方法论的基本框架。","tags":["方法论","系统论"],"href":"../jin-guantao-cybernetics-methodology/index.html"},{"slug":"feynman-learning","title":"费曼学习法","author":"尹红心 / 李伟","category":"思维与学习","note":"以输出倒逼输入：从选材到简化吸收的完整闭环。","tags":["学习方法","输出"],"href":"../feynman-learning/index.html"},{"slug":"mckinsey-structured-strategy","title":"麦肯锡结构化战略思维","author":"周国元","category":"思维与学习","note":"四大原则与五步法：把模糊问题变成可交付结论。","tags":["结构化","战略"],"href":"../mckinsey-structured-strategy/index.html"},{"slug":"thinking-strategically","title":"策略思维","author":"阿维纳什·迪克西特 / 巴里·奈尔伯夫","category":"思维与学习","note":"博弈论入门：优势策略、可信承诺、边缘政策与议价。","tags":["博弈论","决策"],"href":"../thinking-strategically/index.html"},{"slug":"deliberate-practice","title":"刻意练习","author":"安德斯·艾利克森 / 罗伯特·普尔","category":"思维与学习","note":"把「练过」和「练对」分开：目标、专注、反馈与舒适区。","tags":["刻意练习","反馈","心理表征"],"href":"../deliberate-practice/index.html"},{"slug":"tao-te-ching","title":"道德经","author":"老子","category":"哲学与人生","note":"以无为与自然为轴的中国式思维原点。","tags":["中国哲学","老子"],"href":"../tao-te-ching/index.html"},{"slug":"inamori-how-to-live","title":"活法","author":"稻盛和夫","category":"哲学与人生","note":"以心性与利他为核心的经营哲学与人生准则。","tags":["经营哲学","心性"],"href":"../inamori-how-to-live/index.html"},{"slug":"naval-almanack","title":"纳瓦尔宝典","author":"埃里克·乔根森（编）","category":"哲学与人生","note":"财富、判断力与幸福：把「睡觉时也在赚钱」讲成机制，而不是口号。","tags":["财富","幸福"],"href":"../naval-almanack/index.html"},{"slug":"nonviolent-communication","title":"非暴力沟通","author":"马歇尔·卢森堡","category":"心理与自我","note":"四要素与四组区分：把评判换成事实，把指责换成需要，并指出它的适用边界。","tags":["沟通","冲突","需要"],"href":"../nonviolent-communication/index.html"},{"slug":"flow-series","title":"心流+发现心流（套装全2册）","author":"米哈里·契克森米哈赖","category":"心理与自我","note":"精神熵与注意力：套装一篇读完两册——第一册讲心流为什么只在挑战与技巧的窄门里出现，第二册把同一套概念压成一天该怎么安排。","tags":["心流","注意力","体验品质"],"href":"../flow-series/index.html"},{"slug":"behavior-design-series","title":"行为设计学（全4册）","author":"奇普·希思、丹·希思","category":"思维与学习","note":"四册一条流水线：让观点被记住（黏性六原则）、让时刻被记住（峰终与四类决定性时刻）、让改变真的发生（骑象人·大象·路径）、让选择少走弯路（WRAP）。","tags":["黏性","峰值体验","行为改变","决策"],"href":"../behavior-design-series/index.html"},{"slug":"mckinsey-strategy-collection","title":"麦肯锡企业管理战略合集（全5册）","author":"大前研一 等","category":"商业与营销","note":"五册一条经营主线：成熟期用差异化守住位置（五个革命、差异化四层、技术/销售/成本三条路），低成长期重新找增长（技术攻守、创造性商品、流通、外力、海外与组织活化），再用 PMS/PPM/PIP/OVA/SFM/TPM 六套手法把判断变成工具，变革期按不连续与同时性从零重排组织，无边界时代在放松管制、欧洲重组、并购、金融、SIS、R&D 与行政效率上重新检验能力。","tags":["差异化","经营战略","投资组合","变革","无边界竞争"],"href":"../mckinsey-strategy-collection/index.html"},{"slug":"critical-thinking-series","title":"批判性思维套装（全6册）","author":"斯科特·扬、尼尔·布朗、斯图尔特·基利、文森特·瑞安·拉吉罗、加里·西伊、苏珊娜·努切泰利、于尔根·沃尔夫、理查德·保罗、琳达·埃尔德","category":"思维与学习","note":"六册一条链：如何高效学习先把知识装成有结构、可调用的网络（结构/模型/高速公路、六步流程、五类信息、费曼技巧）；逻辑思维简易入门给论证的判据（重构论证、有效性=保真、真值表、谬误三病灶）；思考的艺术处理使用判据的人这一侧（思考是习惯、真理与因果、批判性阅读倾听观察、创新四阶段）；学会提问把判据压成可执行动作（海绵式 vs 淘金式、十个关键问题、证据强度、替代原因、数据欺骗、省略信息）；专注力解决落实不下去（80/20 减法、真正目标节点、删掉 80% 障碍、第二自我、3D 准则）；批判性思维工具回到品格与结构（公正思考者七个特质、八个元素 × 九个标准、自我中心/社会中心、熟练操纵者与公正批判者、策略性思维与道德推理）。并与《简单的逻辑学》《思辨与立场》等单本明确分工。","tags":["批判性思维","论证评估","谬误","提问清单","专注力","公正性"],"href":"../critical-thinking-series/index.html"},{"slug":"mba-easy-read-series","title":"MBA轻松读（全6册）","author":"顾彼思商学院（嶋田毅、青井博幸、佐藤刚、星野优）","category":"商业与营销","note":"六册不是六个学科，是同一家公司的六个镜头：市场营销造出让人持续愿意买的机制（问题解决型/心灵满足型价值、STP 与本田哈雷、4P 与品牌资产、ABCD 与营销 3.0）；经营战略造出持续胜利的条件（PEST/5F/3C、规模经济与规格标准、水平垂直差异化、蓝海六种创新、创造性组织）；逻辑思维给判断以形状（结论明确四原则、MECE/逻辑树/矩阵/流程/关系图、框架陷阱、金字塔与逻辑三角形、问题解决四步）；组织管理把人当创造性个体（内在动力、技术与组织形态、经理是让人工作的人、总经理三件事与解冻变化再冻结、心理契约新动向）；管理会计给判断装仪表（KPI 从战略开始、固定变动与盈亏平衡、ABC、产量会计与瓶颈、BSC 与 PDCA、评价会改变行动）；金融学把一切换成同一时点的钱（PV/NPV、贴现率即风险定价、资本成本、剩余价值三口径、营运资本与期限匹配、杠杆与投资组合、公司属于承担风险的所有人）。六册之间有四处正面张力：蓝海入口、差异化出路、人要不要被精细评价、要不要冒险。","tags":["市场营销","经营战略","逻辑思维","组织管理","管理会计","金融学","套装精读"],"href":"../mba-easy-read-series/index.html"}];</script>
+<script>
+(function(){
+  var data = window.__BOOKS__;
+  var q = document.getElementById('q');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.cat'));
+  var empty = document.getElementById('empty');
+  var active = 'all';
+
+  function apply(){
+    var kw = (q.value || '').trim().toLowerCase();
+    var total = 0;
+    sections.forEach(function(sec){
+      var cat = sec.getAttribute('data-cat');
+      var catOk = (active === 'all' || active === cat);
+      var shown = 0;
+      Array.prototype.slice.call(sec.querySelectorAll('.card')).forEach(function(card){
+        var hay = card.getAttribute('data-search');
+        var hit = catOk && (!kw || hay.indexOf(kw) !== -1);
+        card.style.display = hit ? '' : 'none';
+        if (hit) shown++;
+      });
+      sec.style.display = (catOk && shown) ? '' : 'none';
+      var em = sec.querySelector('em');
+      if (em) em.textContent = shown + ' 本';
+      total += shown;
+    });
+    empty.style.display = total ? 'none' : 'block';
+    document.getElementById('shown').textContent = total;
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      active = c.getAttribute('data-cat');
+      apply();
+      window.scrollTo({top: document.querySelector('.toolbar').offsetTop, behavior:'smooth'});
+    });
+  });
+
+  q.addEventListener('input', apply);
+
+  var bt = document.getElementById('backtop');
+  window.addEventListener('scroll', function(){
+    bt.classList.toggle('on', window.scrollY > 600);
+  });
+  bt.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  apply();
+})();
+</script>
+</body>
+</html>

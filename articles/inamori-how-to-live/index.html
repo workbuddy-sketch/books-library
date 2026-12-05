@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>《活法》稻盛和夫 · 阅读长文</title>
+<meta content="稻盛和夫《活法》全书拆解：人生方程式（思维方式×热情×能力）、五章主线、六个精进日检表、利他与因果，以及这本书的适用边界。" name="description">
+<style>
+:root{
+  --paper:#fbf9f4; --ink:#1d1c1a; --ink-soft:#4a4741; --rule:#d8d2c4;
+  --accent:#8c2f1f; --accent-soft:#f0e4dd; --card:#fffdf8; --muted:#847e72;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Source Han Serif SC","Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+  font-size:17px;line-height:1.95;letter-spacing:.01em}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:99;transition:width .1s linear}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px 120px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(140,47,31,.28)}
+a:hover{border-bottom-color:var(--accent)}
+.cover{padding:96px 0 54px;border-bottom:1px solid var(--rule);margin-bottom:56px;text-align:center}
+.cover .series{font-size:12.5px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase;margin-bottom:26px}
+.cover h1{font-size:44px;line-height:1.3;margin:0 0 14px;font-weight:600;letter-spacing:.02em}
+.cover .sub{font-size:19px;color:var(--ink-soft);margin:0 0 22px;font-weight:400}
+.cover .byline{font-size:14.5px;color:var(--muted);letter-spacing:.06em}
+.cover .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;
+  font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.lead{font-size:18.5px;line-height:2.05;color:var(--ink-soft)}
+.lead p{margin:0 0 20px}
+.lead p:first-child::first-letter{font-size:52px;float:left;line-height:.92;padding:6px 10px 0 0;color:var(--accent);font-weight:600}
+.toc{margin:56px 0 0;padding:30px 28px;background:var(--card);border:1px solid var(--rule)}
+.toc h2{font-size:13px;letter-spacing:.3em;color:var(--muted);margin:0 0 22px;font-weight:500}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc .part{margin:18px 0 6px;font-size:12px;letter-spacing:.22em;color:var(--accent);border-top:1px dotted var(--rule);padding-top:12px}
+.toc .part:first-child{border-top:0;padding-top:0;margin-top:0}
+.toc li.item{display:flex;gap:12px;font-size:15.5px;padding:3px 0}
+.toc li.item .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px;min-width:22px}
+.toc li.item a{border-bottom:0}
+.toc li.item a:hover{color:var(--accent);border-bottom:1px solid var(--accent)}
+.partist{margin:96px 0 40px;padding-top:34px;border-top:2px solid var(--ink)}
+.partist .pn{font-size:76px;line-height:1;color:var(--accent-soft);font-weight:600;letter-spacing:-.02em}
+.partist h2{font-size:29px;margin:6px 0 12px;font-weight:600}
+.partist .pd{font-size:15.5px;color:var(--ink-soft);line-height:1.9;margin:0;max-width:62ch}
+section.sec{margin:0 0 62px;scroll-margin-top:26px}
+.sec .kicker{font-size:11.5px;letter-spacing:.26em;color:var(--accent);margin-bottom:10px;text-transform:uppercase}
+.sec h3{font-size:25px;line-height:1.45;margin:0 0 8px;font-weight:600;letter-spacing:.01em}
+.sec .dek{font-size:15px;color:var(--muted);margin:0 0 26px;line-height:1.8}
+.sec p{margin:0 0 19px}
+.sec h4{font-size:17.5px;margin:34px 0 12px;font-weight:600;letter-spacing:.02em}
+.sec h4::before{content:"";display:inline-block;width:16px;height:2px;background:var(--accent);vertical-align:.32em;margin-right:9px}
+blockquote{margin:26px 0;padding:2px 0 2px 22px;border-left:3px solid var(--accent);
+  font-size:18px;line-height:1.95;color:#332f2a}
+blockquote cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:var(--muted);letter-spacing:.04em}
+.note{margin:26px 0;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink-soft)}
+.note .nt{font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:7px;font-weight:600}
+.note p{margin:0;font-size:15.5px;line-height:1.85;color:var(--ink-soft)}
+.note.warn{border-left-color:var(--accent);background:#fdf5f1}
+ul.pts{margin:0 0 20px;padding-left:0;list-style:none}
+ul.pts li{position:relative;padding-left:22px;margin-bottom:11px;font-size:16px}
+ul.pts li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+ol.pts{margin:0 0 20px;padding-left:22px}
+ol.pts li{margin-bottom:10px}
+.tbl{margin:30px 0;overflow-x:auto}
+.tbl .cap{font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin-bottom:9px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;background:var(--card)}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;color:#fff;background:#2f2b26;font-weight:500;white-space:nowrap}
+tbody tr:nth-child(even){background:#f7f4ec}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:30px 0}
+.stat{padding:18px 16px;background:var(--card);border:1px solid var(--rule);text-align:center}
+.stat .v{font-size:30px;font-weight:600;color:var(--accent);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:.05em}
+.books{display:grid;gap:14px;margin:28px 0}
+.bk{padding:18px 20px;background:var(--card);border:1px solid var(--rule)}
+.bk .t{font-size:17px;font-weight:600;margin-bottom:4px}
+.bk .m{font-size:13px;color:var(--muted);letter-spacing:.03em}
+.bk .d{font-size:14.5px;color:var(--ink-soft);margin-top:8px;line-height:1.8}
+.pull{margin:36px 0;padding:26px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  text-align:center;font-size:21px;line-height:1.8;color:#2b2823}
+.pull span{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.12em;margin-top:12px}
+figure{margin:34px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--rule)}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.04em;line-height:1.7}
+.notes-box{margin-top:80px;padding-top:28px;border-top:2px solid var(--ink);font-size:14px;color:var(--ink-soft)}
+.notes-box h2{font-size:13px;letter-spacing:.26em;color:var(--muted);font-weight:500;margin:0 0 16px}
+.notes-box p{margin:0 0 9px;line-height:1.8}
+.foot{margin:70px 0 0;padding-top:24px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.top{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border:1px solid var(--rule);
+  background:var(--card);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;
+  font-size:15px;cursor:pointer;border-radius:2px}
+.top:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:640px){
+  body{font-size:16px}
+  .cover{padding:64px 0 40px}.cover h1{font-size:31px}.cover .sub{font-size:16px}
+  .partist .pn{font-size:58px}.partist h2{font-size:23px}
+  .sec h3{font-size:21px}blockquote{font-size:16.5px}.pull{font-size:18px}
+  .wrap{padding:0 18px 96px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<header class="cover">
+  <div class="series"><!--pnid:hoMBgRhUwRidLpYh5a46XY-->书籍长文 · 单文件阅读版</div>
+  <h1><!--pnid:X2zr3aIJAqECvN3nHZknD5-->活法</h1>
+  <p class="sub"><!--pnid:LYevjag07rQ4OwX5lQQ4n7-->稻盛和夫 · 人生方程式与六项精进</p>
+  <div class="byline"><!--pnid:CCvfCTn3UTrU9tuOXM1urt-->稻盛和夫 著</div>
+  <div class="meta"><span><!--pnid:yn7aB0JA3onXf6oYyOAPRj-->源文 77,838 字符 · 73 个文档单元</span><span><!--pnid:6R6Wld1vKMJ50MrbMhDwyZ-->5 章 + 前言</span><span><!--pnid:Yv1drPnYQ2aAZhPDWblmTw-->整理于 2026-11-01</span></div>
+</header>
+<div class="lead">
+<p><!--pnid:hbX07jceKXRm1THQKDR2VU-->《活法》不是一本管理学著作，而是一本讲「人该怎么活」的书。它的作者稻盛和夫 1932 年生于鹿儿岛，1959 年创办京都陶瓷（京瓷），1984 年创办第二电电（现 KDDI），两家企业都在他有生之年进入世界 500 强——在日本战后那一代经营者里，这是唯一一份这样的履历。</p>
+<p><!--pnid:ZvmwDMOgzA9C7CqAzeKcQH-->全书的结构非常朴素：前言 + 五章。第一章讲愿望，第二章讲判断事物的原理原则，第三章讲如何磨炼心智，第四章讲利他，第五章讲因果与宇宙。五章合起来其实是一句话：<strong><!--pnid:ZFFfYX5f8bV12BK8CKXg2R-->人生的结果由「思维方式」决定，而思维方式是可以被日复一日地磨出来的</strong><!--pnid:1gqtzsmpT07CLMUTC2mCGd-->。</p>
+<p><!--pnid:fRC9b1ycNtlAnkzCgSFZuV-->这本书在中国长期畅销，也长期被误读。它经常被当成「成功学鸡汤」摆在机场书店，但它真正的内容更接近一套<strong><!--pnid:6NkyXClizncBcKc86TnTIs-->经营者自用的判断基准</strong><!--pnid:xcd6CDWzBYmR9vsEJ7HLqE-->——遇到拿不准的事，用什么标准拍板；赚到钱之后，怎么解释这笔钱归谁。下面十二节按「方程式—原理原则—六项精进—利他—因果」的顺序拆开，最后两节说清它的适用边界。</p>
+</div>
+<div class="toc"><h2><!--pnid:dAus3ZMctz2gQwZka17e8S-->目录</h2><ol>
+<li class="part"><!--pnid:dhwuhm57hNIhZOND8lhSTH-->先看清这是一本什么书</li>
+<li class="item"><span class="n"><!--pnid:r8FxpRNVLWdBcl1I1YzJc1-->01</span><a href="#what"><!--pnid:wosx86ToPC3PvXkEPhW419-->一本讲「活法」的书，不是管理学</a></li>
+<li class="part"><!--pnid:0bjQsijiPyyPriCEDdfMAx-->内核：一条方程式</li>
+<li class="item"><span class="n"><!--pnid:fszHlDQYyJijGZSa2mnjNm-->02</span><a href="#preface"><!--pnid:Movoyi6Px4ByURrrMneiZS-->前言：乱世里为什么需要哲学</a></li>
+<li class="item"><span class="n"><!--pnid:ZNYywhksvDQp2Ob6s9XHgD-->03</span><a href="#equation"><!--pnid:OT7NiPQOu1uyL4aymH32VN-->人生·工作的结果＝思维方式×热情×能力</a></li>
+<li class="part"><!--pnid:GVCCYYVHltccsaAZKhPtS5-->五章逐章</li>
+<li class="item"><span class="n"><!--pnid:Ro1pMRS5vyYchxJyWsNsi0-->04</span><a href="#ch1"><!--pnid:XBNFxDQ3pCtjwKRDHrmc1I-->第一章 你的梦想一定能实现</a></li>
+<li class="item"><span class="n"><!--pnid:7kWcPWe8U7WBmOEHtW5ubt-->05</span><a href="#ch2"><!--pnid:rl0bbnBbPH42JzUJftcbuc-->第二章 用这样的原理原则去思考</a></li>
+<li class="item"><span class="n"><!--pnid:7xTuBU3YF6T8ccaKamufH3-->06</span><a href="#ch3"><!--pnid:MPCJoOP0hR86A9xf90uFz7-->第三章 磨炼心智，提升心性</a></li>
+<li class="item"><span class="n"><!--pnid:0XTLhooYY0oJgxbDmNUqYg-->07</span><a href="#ch4"><!--pnid:GIQFht4DsTmDWoYFiqYg7D-->第四章 以利他之心生活与工作</a></li>
+<li class="item"><span class="n"><!--pnid:So4PFcg94fUNbTYL4F6W9W-->08</span><a href="#ch5"><!--pnid:wWuOxsoUteAumOtaBUabSK-->第五章 与宇宙相和谐</a></li>
+<li class="part"><!--pnid:dLqYPFuuI7jb0EFamkEJia-->落地与边界</li>
+<li class="item"><span class="n"><!--pnid:UkvrcWC4MrUFn4Ll4rk3Ae-->09</span><a href="#daily"><!--pnid:G8DU40pTnZURBX7bx87FKP-->六个精进怎么落进日常：一张自查表</a></li>
+<li class="item"><span class="n"><!--pnid:1xblgJrUUIZeErSNJ2cDQE-->10</span><a href="#limits"><!--pnid:c68VYBiLSL6VEjEv5OFSfW-->这本书的适用边界与争议</a></li>
+<li class="item"><span class="n"><!--pnid:xQSHGVJKsIfUZEafDD5n8v-->11</span><a href="#onepage"><!--pnid:jQEBAxwsNbsz4J5VWIbPPq-->一页纸摘要</a></li>
+<li class="item"><span class="n"><!--pnid:ZvMgZKjwa38A3As56eHpiK-->12</span><a href="#cross"><!--pnid:zbD6eKq9EsD4e5Z92aJ7Jq-->与《七个习惯》《少有人走的路》的三角对照</a></li>
+</ol></div>
+
+<div class="partist" id="part1"><div class="pn"><!--pnid:pnjEmSCAvWHY8erSkFGhev-->01</div><h2><!--pnid:ayUDBWquIKgXxSxNOS0AOh-->先看清这是一本什么书</h2><p class="pd"><!--pnid:BI79AEt3OcNVzXrwSZAY8T-->它的体裁接近「自述式人生哲学」，不是操作手册。</p></div>
+
+<section class="sec" id="what">
+<div class="kicker"><!--pnid:SJg0WFA0GoqUfHRG2533uZ-->定位 · 01</div>
+<h3><!--pnid:OL7lWFa3neaz3A8VEDBHMh-->一本讲「活法」的书，不是管理学</h3>
+<p class="dek"><!--pnid:KH7dbU4mOAgA10McSpI8BJ-->写作动机在开篇就交了底：不是教人怎么赚钱，是回答「人为什么活着」。</p>
+<p><!--pnid:nxMJCwjcGwy8ZxGnsrokJf-->开篇的判断相当直接。稻盛认为当下的社会「富裕却不知足，丰衣足食却礼节不周，充分享受自由却倍感闭塞」，原因不是经济问题，而是<strong><!--pnid:3rQ2YZ3XES365GiImXL9hr-->很多人找不到活着的意义和价值，迷失了人生方向</strong><!--pnid:8r3a76Ko6F8QUz3nZvpI8l-->。他把这归因于「缺乏正确的人生观」。</p>
+<blockquote><!--pnid:rbNV1JYPsk46n9QSsD1D4z-->我想，对这个时代来说，最需要的就是从根本上质问「人为什么活着？」首先，人们要正视该问题，树立作为人生指南的「哲学」。<cite><!--pnid:5dHTE3g9KEHSJlwpvDYvyg-->——《活法》前言</cite></blockquote>
+<p><!--pnid:mEnH0t3JHC4B2sci7c5Eu1-->所以这本书里的「哲学」不是学院意义上的哲学，更接近<strong><!--pnid:YpQaJYU8vO70RcCliAw5xC-->一套判断基准（判断基准 = 做决定时先看什么）</strong><!--pnid:sEqZnbCyNdNkb2vT9C5DEs-->。它要解决的问题很具体：当一个经营者面对「这样做能多赚一笔，但不太对」的选择时，靠什么拍板。</p>
+<div class="tbl"><div class="cap"><!--pnid:ThonhjLMttltQu5cf8D5Eg-->表 1：这本书的五个部分各管什么</div><table><thead><tr><th><!--pnid:lgW2Cv4o0duSTdzm1Sxo5V-->章节</th><th><!--pnid:2L9YFfQArquKVoHojEcQjI-->主题</th><th><!--pnid:xUZ6lYKjE6nGC7p7U5Tchs-->承担的功能</th></tr></thead><tbody>
+<tr><td><!--pnid:HXKFjLMDPuOGQuXdwkJxfC-->前言</td><td><!--pnid:9I9Yr8GjHAtzMbDupel08O-->时代诊断</td><td><!--pnid:wQwTBnbY8g1nQHMNhRrBwW-->说明为什么需要一套人生观</td></tr>
+<tr><td><!--pnid:H9Y2ietweOmCEiaTDKHxiF-->第一章</td><td><!--pnid:NV5il2dLKtyxpWj8KXbNoW-->你的梦想一定能实现</td><td><!--pnid:W3RLCXszla4vez6xniMtuS-->谈愿望的强度与方法（动力系统）</td></tr>
+<tr><td><!--pnid:Mqkoa5eldPplYA124Pzadk-->第二章</td><td><!--pnid:boJoHV0bW0nzlpAnRx2xcP-->用这样的原理原则去思考</td><td><!--pnid:CFKojZhmZyKRgUIddnhxuB-->给出一套可复用的判断标准（操作系统）</td></tr>
+<tr><td><!--pnid:Hu7P7NsXy3Cdhjyoa2hKLz-->第三章</td><td><!--pnid:kGNMo52YnT7fVbYQnvMHe1-->磨炼心智，提升心性</td><td><!--pnid:fJNSa2uJsYhspItqWMqyH2-->回答「人往哪儿去」（目的论）</td></tr>
+<tr><td><!--pnid:ehPnNKFr2eKR1rQ2hRzMl4-->第四章</td><td><!--pnid:sgaIgqGzhezQZ10oHWf1XD-->以利他之心生活与工作</td><td><!--pnid:0gjBM4LUmD3Zk9K08BcllO-->把判断标准推到人际关系与经营（伦理）</td></tr>
+<tr><td><!--pnid:wSHRYHpODPP6DjyYrvauw1-->第五章</td><td><!--pnid:LYez4Mp31p78AIY1ufQ2ud-->与宇宙相和谐</td><td><!--pnid:fv9j4I8hPr7tJyX0QbSDc8-->给出因果与命运的终极解释（世界观）</td></tr>
+</tbody></table></div>
+<p><!--pnid:dYAdtaZppvM9puFYY9Cpjd-->值得注意的是它的写作姿态：全书几乎没有数据、没有案例研究、没有引用文献，通篇是第一人称的经验叙述。这决定了它的读法——<strong><!--pnid:uNWaigFiYYAslFulaXbA3X-->不能当论证读，要当「一个人的判断样本」读</strong><!--pnid:DR2aANHMAQte1qCmlGkRV6-->。它回答的不是「这是否普遍成立」，而是「一个做成过两家世界 500 强的人，实际是按什么标准在做决定」。</p>
+</section>
+
+<div class="partist" id="part2"><div class="pn"><!--pnid:qIk6FNtb6zw9XiN6lAN2dV-->02</div><h2><!--pnid:2Rirqfw0r2LfKyTkuw7UOJ-->内核：一条方程式</h2><p class="pd"><!--pnid:jyX7ANWbsr04w4dTx5GCDG-->整本书都可以压缩成一个乘法式，其余五章都是它的注解。</p></div>
+
+<section class="sec" id="preface">
+<div class="kicker"><!--pnid:y91JXDlKnrBS0cbZDv8bX1-->前言 · 02</div>
+<h3><!--pnid:c33hcQGg1K0F913igdXRBf-->前言：乱世里为什么需要哲学</h3>
+<p class="dek"><!--pnid:2VnDzcqgKnqzxsCIqLKrWQ-->三个前提：灵魂需要锻炼、原则要简单、工作就是修行。</p>
+<p><!--pnid:kpCsraqk3XTWOmMcv0Eoy9-->前言给出了全书的三个前提，后面每一章都建立在这三条上。</p>
+<h4><!--pnid:s96hNk4gDkGzhmhQ1OZbg4-->前提一：人生的目的是锻炼灵魂</h4>
+<p><!--pnid:SAWzv055n2kqZbM4xzNkcc-->他反复说的一句话是「所谓人生，就是提高我们人性的过程」。具体到什么程度算提高？他给了一个非常克制的标准——</p>
+<blockquote><!--pnid:efKnBkhvJTuepYr3N8yPJM-->不是指到达省悟的境界或者至高至善的境界那样困难的事，而是指当自己死亡时，心灵会比出生时变得哪怕更美一点。<cite><!--pnid:7PaQkMsJGF4K8LHaoa8kfN-->——《活法》第三章</cite></blockquote>
+<p><!--pnid:r7BRh7WlW3vEWivDdmx8cu-->这个标准的好处是它可执行：不需要成圣成佛，只需要「谢幕时的灵魂比开幕时高一点点」。它同时解释了为什么书里那些方法都那么朴素——因为它们服务于一个只要求「一点点进步」的目标。</p>
+<h4><!--pnid:pYjREOFCgLCqjb1h3uncup-->前提二：原理原则必须是简单的</h4>
+<p><!--pnid:NiMfWAvt8aBPMinbwEEzN8-->他认为越是被复杂局面困住的时候，越要回到最基本的道德常识：「不撒谎、正直、不骗人、不贪婪」。这些是童年就被教过的东西，他的判断是——<strong><!--pnid:Trsgp1DzeTXqkWWsuWsRxO-->不是这些原则过时了，是成年人自己没遵守</strong><!--pnid:eDDRJP4wLp2dGmRuVNTfB3-->。</p>
+<h4><!--pnid:BEbbfgWyGvzYtezD6G61tu-->前提三：在工作中悟得人生真理</h4>
+<p><!--pnid:NASr4iusxDoL4U53YBkNk1-->这一条是他与多数「心灵类」作者的分水岭：他不主张离开工作去修行，而是主张<strong><!--pnid:MugUigl87uvmCtKKdkbaCN-->工作本身就是修行</strong><!--pnid:LxvqEGJ3tcsJY6FEfGTHvV-->。每天认真干活，人格就在这个过程中被塑造。</p>
+<div class="note"><div class="nt"><!--pnid:MB9pTLoZ7J8pw3ydtBPnQX-->读法提示</div><p><!--pnid:PjlgYevaM4c3Znw9DGStbV-->如果你只打算读一章，读前言就够判断这本书是否对你有用：它把「人生有没有目的」「原则该复杂还是简单」「修行在庙里还是在工位上」三个立场都摆明了。</p></div>
+</section>
+
+<section class="sec" id="equation">
+<div class="kicker"><!--pnid:t9frTJbgRWfSp4j1y6KuHY-->内核 · 03</div>
+<h3><!--pnid:JjC65TQyEZboI69HlQkA3N-->人生·工作的结果＝思维方式×热情×能力</h3>
+<p class="dek"><!--pnid:jxs4eApMayIdJQYBkg49MB-->为什么是乘法而不是加法，这条式子决定了全书的气质。</p>
+<p><!--pnid:LW9XZdaXekmtH79h2WAkq8-->这是全书唯一一条「公式」，也是被引用最多的一条。原文说得很清楚：</p>
+<blockquote><!--pnid:Tm5IQhLw3BTEUukcyLCmxo-->人生·工作的结果＝思维方式×热情×能力<cite><!--pnid:5BxqUvcd0miH1HnGnvtyrg-->——《活法》第二章</cite></blockquote>
+<p><!--pnid:wfgb3Ahuk3KFDCTZLA1F8s-->紧接着一句是关键：「总之，人生或工作的结果是由这三个要素用『乘法』算出的乘积，绝不是『加法』。」</p>
+<figure><svg aria-label="人生方程式示意图" role="img" viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fffdf8" height="210" width="720" x="0" y="0"/>
+<text fill="#8c2f1f" font-family="serif" font-size="15" x="30" y="40"><!--pnid:SMAUDcbX8TgRZuB3cRz4uw-->结果 ＝</text>
+<rect fill="#f0e4dd" height="80" stroke="#8c2f1f" width="130" x="120" y="60"/>
+<text fill="#1d1c1a" font-family="serif" font-size="16" text-anchor="middle" x="185" y="95"><!--pnid:ZuZAn1lGjQ8p6XnPN2Me83-->思维方式</text>
+<text fill="#847e72" font-family="serif" font-size="12" text-anchor="middle" x="185" y="120"><!--pnid:kkmyE0F8PlVZs5hyxIgONC-->−100 ～ +100</text>
+<text fill="#8c2f1f" font-family="serif" font-size="26" x="268" y="108"><!--pnid:eQzMZvXWH90MgFX5A9OdAz-->×</text>
+<rect fill="#f0e4dd" height="80" stroke="#8c2f1f" width="130" x="300" y="60"/>
+<text fill="#1d1c1a" font-family="serif" font-size="16" text-anchor="middle" x="365" y="95"><!--pnid:UD2yY5jobbtYNBWYkcGqMF-->热情</text>
+<text fill="#847e72" font-family="serif" font-size="12" text-anchor="middle" x="365" y="120"><!--pnid:XTCLZnrljEHN4nKZwVt5FH-->0 ～ 100</text>
+<text fill="#8c2f1f" font-family="serif" font-size="26" x="448" y="108"><!--pnid:QJHCqQOtvWkpvndJc86boQ-->×</text>
+<rect fill="#f0e4dd" height="80" stroke="#8c2f1f" width="130" x="480" y="60"/>
+<text fill="#1d1c1a" font-family="serif" font-size="16" text-anchor="middle" x="545" y="95"><!--pnid:IgM8ZrBOxKO4gj0Ga7gRcO-->能力</text>
+<text fill="#847e72" font-family="serif" font-size="12" text-anchor="middle" x="545" y="120"><!--pnid:XC9FbV7PW72q0u0YOZ7IVz-->0 ～ 100</text>
+<text fill="#847e72" font-family="serif" font-size="18" x="640" y="108"><!--pnid:G55wfOYisU1KGmN0UjVE9M-->→ 可正可负</text>
+<text fill="#847e72" font-family="serif" font-size="12.5" x="120" y="180"><!--pnid:Mj09Q7niTncUnQZyIe2fPq-->关键是第一项带正负号：方向错了，另外两项越大，结果越糟。</text>
+</svg><figcaption><!--pnid:o2zYFnXBgWvpDBv6towcZI-->图 1：书的原式只有第一行；取值范围是读者普遍的解读方式，书中强调的是「乘法」与「思维方式可正可负」这两点。</figcaption></figure>
+<h4><!--pnid:hnqwTWPXey8YB1VdRLOLGG-->三项分别是什么</h4>
+<ul class="pts">
+<li><strong><!--pnid:qQhxK8Qx13Pb70PiljpRmS-->能力</strong><!--pnid:QIMwLfyxC5UvM4xCbsvfE0-->：才能、智力，更多指先天资质（健康体魄、运动神经也在此列）。</li>
+<li><strong><!--pnid:JTP4otO7HYuKJEGSZCiwKR-->热情</strong><!--pnid:OiqHOXmPoxHIugj1YrWM1R-->：对工作的激情与努力的态度，<em><!--pnid:jIsxI5YANbYwAupACdUVlA-->可以由自己的意愿决定</em><!--pnid:08ryvDlggm50CzWlMPSVfT-->——这是唯一一项完全自主的变量。</li>
+<li><strong><!--pnid:wa0op1afGWGRy5sG7FfJvU-->思维方式</strong><!--pnid:tjmr1gOGms3EAURT61WdGE-->：心态、人生态度、哲学。这是唯一一项能被「磨炼」改变方向的变量。</li>
+</ul>
+<p><!--pnid:gXdzr5OUQggitALIDGoeBt-->乘法的意义在于乘法效应和符号效应。能力 90 分、热情 30 分的人，结果是 2700；能力 60 分、热情 90 分的人，结果是 5400——<strong><!--pnid:rUttVcVEZvq4I9CoJbJGoJ-->努力的杠杆比天赋长</strong><!--pnid:QRhzij2NhMOKsVeNkcFcCo-->。而当「思维方式」为负时，能力与热情越高，破坏越大。这就是他为什么把第三章（磨炼心智）放在全书的心脏位置：在他这套体系里，能力与热情是油门，思维方式是方向盘。</p>
+<div class="note warn"><div class="nt"><!--pnid:Y178IHA14xcReBZ1FFI0ao-->容易漏掉的细节</div><p><!--pnid:vpZpCg9ThUlkW2jU0DgS5u-->这条式子常被截成「能力×努力×态度」讲成鸡汤。但书里的用法更冷：它是一个<strong><!--pnid:W4OEaUsfB5o2f5w7fngbvo-->筛人标准</strong><!--pnid:NvHTEvZXnPJUUx7b3hfQMg-->。稻盛明确说，选人时宁可要「能力中等但思维方式正」的，因为前者可靠、可教，后者会把组织带偏。</p></div>
+</section>
+
+<div class="partist" id="part3"><div class="pn"><!--pnid:ix3EgHLL66UWzgihZoaJMv-->03</div><h2><!--pnid:xRARnd2yRjvI3WxRdI8g56-->五章逐章</h2><p class="pd"><!--pnid:LthcOHvxt5FamNdhXoUDCj-->从愿望，到原则，到心性，到利他，最后到因果。</p></div>
+
+<section class="sec" id="ch1">
+<div class="kicker"><!--pnid:w1YHp46KoH9OsGfVhfjb3r-->第一章 · 04</div>
+<h3><!--pnid:pgrVNhXZO2E526uKDKtvoR-->你的梦想一定能实现</h3>
+<p class="dek"><!--pnid:uxbcG3f6lFBc9NE1EZhhsj-->这一章谈的全是「愿望的强度」——不是方法论，是火候。</p>
+<p><!--pnid:QtswyGl7YYjeytcwwB1i4a-->第一章的假设是：多数人实现不了目标，不是方法不够，而是<strong><!--pnid:3GYuaqEbt3oZUC3MURSAU3-->愿望不够烫</strong><!--pnid:pCbiGIjwiYBrkUYQA8IW2W-->。原书用了大量比喻来校准这个「烫」的刻度。</p>
+<h4><!--pnid:0QCoPmymaYEKVsabmZLq7r-->愿望要强烈到渗透进潜意识</h4>
+<blockquote><!--pnid:KdAGvs25Wnkola3szsvWRy-->不是漠然地想「如果能够那样就好了」，这是不够成熟的想法，而应该是抱有强烈的愿望，废寝食地渴望着、思考着。全身上下从头顶到脚尖都充溢着这个愿望，就好比是身上划破后流出来的是「愿望」而不是血。<cite><!--pnid:odxu0FFnLj7Qh6DjSGMlWi-->——《活法》第一章</cite></blockquote>
+<p><!--pnid:SqZ1h4Ta0guNqSazJkjmLS-->他给的操作标准是「废寝忘食地渴望、思考」，并且强调要「不知不觉地把它渗透到潜意识里去」。这一段经常被当成文学修辞，其实是这一章唯一的方法论：<strong><!--pnid:Lr73pILaHQf7TXH2zv1oQB-->把目标从「意识层」压到「潜意识层」，让它在你没主动想的时候也在工作</strong><!--pnid:E6NosaSK8GESWZdxASWw9N-->。</p>
+<h4><!--pnid:BqVC17He2kVeI8PDb5Y5QO-->想象的画面必须是「彩色」的</h4>
+<p><!--pnid:neo6sKcWzP62paoFMtPTnI-->他要求把结果在脑中预演到「能看见」的程度——不是模糊的「我会成功」，而是细节齐全的画面：什么产品、什么场景、什么人、什么表情。他把这个标准压缩成一句话：<strong><!--pnid:bmMm6r7Jo8T3TZsrlFMP5f-->「看得到的就办得到」</strong><!--pnid:hIOGG6TZmtVl14xhXGB6sj-->。</p>
+<h4><!--pnid:8QigH5Y1d56XqyIAveAnzb-->大胆思考，小心准备</h4>
+<p><!--pnid:0jZAqBoxvOmq42oz4UCC4J-->这一章讲愿望讲到最后，给了一个制衡：构想阶段要「大胆」，具体到执行计划必须「小心」。他反对两种人——只想不做的空想家，和一开始就自我否决的「现实主义者」。</p>
+<blockquote><!--pnid:WyLj9IoatQE0AT2gWxYNfl-->如果一味地顺从这个「常识性」判断，那么原本可以做的也变得不能做了。如果真正想新做一件事情，那么首先要树立坚定的信念。<cite><!--pnid:251D50jP8uMcW3wK3o754y-->——《活法》第一章</cite></blockquote>
+<h4><!--pnid:YSb2Rj05sxlJz4Suo3Uxp9-->持续：把平凡化为非凡</h4>
+<p><!--pnid:Iu1ANolGhrop8pqtY7j9gg-->「人生就是每一个『今天』的累积」「把平凡化为非凡的是『持续』」——这两句是这一章真正的落点。他的意思不是「坚持就会赢」，而是<strong><!--pnid:m70sisGzrN9I3O8fVTts2Z-->复利式的积累要靠不中断</strong><!--pnid:ouyKjhXyN3dC4nf2UrEAGs-->：今天的量不必大，但断一天就要重来。</p>
+<blockquote><!--pnid:yxXDLCdjy28evm0ipJXV5i-->如果有闲工夫抱怨不满，还不如努力前进、提高，即使只是一厘米。<cite><!--pnid:jun2AnJUYAowKHQPQWAppH-->——《活法》第三章「六个精进」之一</cite></blockquote>
+<h4><!--pnid:sa6gYt1UkJU8eSgrBWm55r-->「有意注意」</h4>
+<p><!--pnid:puTkNrT50UiHsYPTcGtXK9-->书里借这个词说明一种状态：不是被动地被事情刺激，而是主动把注意力钉在目标上。他把这看作「能不能听到老天爷的话」的前提——只有在高度专注的状态下，才会注意到别人漏掉的线索。</p>
+</section>
+
+<section class="sec" id="ch2">
+<div class="kicker"><!--pnid:KpOmJ8WERNrCEo5QDTlNc7-->第二章 · 05</div>
+<h3><!--pnid:zO81vw8Bh6sDCkcxx90ntF-->用这样的原理原则去思考</h3>
+<p class="dek"><!--pnid:eYQpMeFZrjtj3pZ2q8GwwC-->这一章是全书的「操作系统」：简单、坚守、执行到底、回到本质。</p>
+<p><!--pnid:RnbjaydBhsQbGD8Z6Soy2H-->如果说第一章是油门，第二章就是方向盘的具体规格。四个要点。</p>
+<h4><!--pnid:FC18UM6ykNKg2Lq3tAvFia-->一、简单是原理原则</h4>
+<p><!--pnid:QmrKGAMbmCVMCV5UP7JbNl-->他的核心主张：越是复杂的局面，越要用最简单的是非判断。这一条在书里有个很漂亮的注脚——借数学家广中平佑谈城市立交：</p>
+<blockquote><!--pnid:PCtudTB9fPxkYVKpqCQmWe-->看似复杂的现象，多数不过是简单的结构的投影。所以，改变视点，或者把视点提高一个观察角度重新来看待问题，其实答案就简单明快地出来了。<cite><!--pnid:eSsCxpLuGAZwrL3FI91maH-->——《活法》第二章</cite></blockquote>
+<p><!--pnid:89nArMEQ5aLcp7bQxJq4KS-->他还补了一句条件：要有「高远视野」，前提是<strong><!--pnid:yVbcEMoi1nn6iZHRWgtK76-->远离自私利己的狭隘心胸</strong><!--pnid:ktmSyAbEv2rgoMKWako10V-->。这一句把「简单」和「利他」接上了——在他看来，看问题看不简单，往往是因为立场里掺了自己的利益。</p>
+<h4><!--pnid:ZEJfMxm1u0ABuWhiYtingW-->二、宁可损失也要坚守</h4>
+<p><!--pnid:cq4Gv9wzfGaSTA3OgBAevY-->书里设问：「能否做到『宁可损失也要坚守到底』？」他的答案是可以，而且认为这是区分「真信」与「口头信」的唯一标准。原则如果用起来要挑成本低的场合，那它就不是原则，是偏好。</p>
+<h4><!--pnid:3g8rK05zn429yzgAr4SvI7-->三、要能执行到底才有意义</h4>
+<p><!--pnid:WNc2E6F9SjGDHQI5Rbndc7-->他把「知道」和「做到」的距离说得毫不客气：不能执行的哲学等于没有。这也是他反复强调「身体力行是最好的学习方法」的由来。</p>
+<h4><!--pnid:kLeNDgE38fUYuRb9QYtcge-->四、回归问题的本质</h4>
+<p><!--pnid:HjynghZIuIsriSd99JE5At-->面对国际摩擦、商业纠纷这类难题，他的处理方式是<strong><!--pnid:KukC9P96vD8jj4sLaBtn6A-->把问题还原成「道理」而不是「常识」</strong><!--pnid:REgYmxur5EjTPNCevKYt5M-->：「与外国人往来，『道理』重于常识。」常识是本地化的、会变的；道理是跨语境的、不太变的。用道理谈，才有共同语言。</p>
+<div class="note"><div class="nt"><!--pnid:LJlDZaPSrMBNuUWWrVo9LT-->这四点的共同结构</div><p><!--pnid:gP0TlpUb059vug0KL9tnJ0-->简化 → 坚守 → 执行 → 还原。它其实是一套<strong><!--pnid:tlNBB37vgscS6pWnjyuHJO-->降低决策成本</strong><!--pnid:qmjgCW5EURznyPWXhVvjnB-->的流程：先用简单原则把选项砍掉大半，再用「执行到底」防止反复，最后用「回到本质」处理剩下那些简单原则覆盖不到的例外。</p></div>
+</section>
+
+<section class="sec" id="ch3">
+<div class="kicker"><!--pnid:iJp4odcDkoB8SNKzrDIoX6-->第三章 · 06</div>
+<h3><!--pnid:OJrVdYQ4rLAR2pJbQllOvB-->磨炼心智，提升心性</h3>
+<p class="dek"><!--pnid:zcNWy2Qdzjr8vASIrAb5hC-->全书的心脏：先定义「什么叫变好」，再给六个可执行的抓手。</p>
+<p><!--pnid:hpLwX8vrD5VDd7FIzyVTza-->这一章开头先把「提高心智」去神秘化：不需要开悟，只需要「谢幕时比开幕时好一点点」。接着他给了一个判断变化方向的描述——<strong><!--pnid:DgzCjfpShTpXUu1n0cjPeb-->抑制自私、冲动的自我，心态更加平和与包容，利他之心开始萌生</strong><!--pnid:8dZHC7Xm4IvheWh56aXxzQ-->。</p>
+<h4><!--pnid:UREJAm0X6nHDVIwpuhZXZ4-->六个精进（原文六条）</h4>
+<div class="tbl"><div class="cap"><!--pnid:uxmvJPl6hBjJy5lO0asw1L-->表 2：砥砺心灵的六条指针</div><table><thead><tr><th><!--pnid:pIHNNfmaiH5SP6gBMI5iT9-->#</th><th><!--pnid:jZr6bQHqaCdgJBluOhjf6z-->条目</th><th><!--pnid:rGx3s6m1O7YvExR8hCsY7T-->书中释义（节录）</th></tr></thead><tbody>
+<tr><td><!--pnid:Qmfdq7Evnl9XndbF0mbpBw-->1</td><td><!--pnid:2HoL3c9fpPFztcVcQCyjW6-->付出不亚于任何人的努力</td><td><!--pnid:OrmF0iIS6ubH5JuFtL5jbQ-->比任何人更多钻研，而且一心一意保持下去；有闲工夫抱怨，不如努力前进，即使只是一厘米</td></tr>
+<tr><td><!--pnid:anmmMrNIRxcXxtglyrrQ59-->2</td><td><!--pnid:xv9B0THyFnKvDQtzRiQjPX-->戒骄戒躁</td><td><!--pnid:Z9G5gZL2VRLHHzrYnu0ogF-->「谦受益」是中国的古语，谦虚之心能召来幸福、净化灵魂</td></tr>
+<tr><td><!--pnid:HLK10rBps6aVdBeA4B3nuw-->3</td><td><!--pnid:7NPxCLt0QOkziwRCH9rTu5-->每天自我反省</td><td><!--pnid:lZQv4TpLrbveomaE6BlJB4-->每日检查自己的行动和心理状态，是否只考虑了自己的利益，是否有卑怯的举止</td></tr>
+<tr><td><!--pnid:W9XT4zSlnIcVcOcJfR1WDy-->4</td><td><!--pnid:htRQPlaWSIaAmRmvPdGcuL-->感谢生命</td><td><!--pnid:wAUf8TbRNZeH6Xe3FWFWIQ-->只要活着就是幸福，培养对任何细小的事情都心怀感激的心性</td></tr>
+<tr><td><!--pnid:BWgQZawnhs85xlZrLDL3ay-->5</td><td><!--pnid:0eHRvfblAiwzOVyPrbafiA-->行善积德</td><td><!--pnid:xWP4x9CquAsO6VYIKQQ4jE-->「积善之家有余庆」，提倡行善、积德，特别注意要有同情心</td></tr>
+<tr><td><!--pnid:tDRT4UUSmbMV7eLjnqwprJ-->6</td><td><!--pnid:7xz2HQEOLgIEH47vgN7imB-->摒弃掉感性所带来的烦恼</td><td><!--pnid:NHn3nGHTtFnjt31FcDiK77-->不要总是忿忿不平、杞人忧天、自寻烦恼；为了不致事后后悔，更应全身心地投入</td></tr>
+</tbody></table></div>
+<p><!--pnid:I43JOxSPcxeNxojMtvPEBZ-->六条本身非常朴素，真正值得注意的是他对「朴素」的辩护：</p>
+<blockquote><!--pnid:4wbhIb94l3oyPLgdIvXY6J-->重要的不是把名家名训装裱镜框之中，高悬于家壁之上，而是落实到日常的生活当中去。<cite><!--pnid:BbTgYR10tn5nH5anX5r8yZ-->——《活法》第三章</cite></blockquote>
+<h4><!--pnid:mmv1Og9avqNURmGE6ofOBt-->感恩：从一句童谣式的口诀开始</h4>
+<p><!--pnid:OhyAHxuQ4qjFyny0yUqMi8-->这一章里最具体的一段，是他四、五岁时被父亲带去参拜「隐藏的念佛」的经历。和尚对他说：以后每天默念「南无、南无，谢谢」就可以了。这句话成了他后来的口头禅——「即使今天，每临大事，『南无、南无，谢谢』这样感激的话语无意识中脱口而出」。</p>
+<p><!--pnid:LNkwTL9Ob6QnzUKzubfbSR-->他对感恩的处理方式很值得注意：<strong><!--pnid:jsCpsYwoHDzL8zvPOqpoHw-->不要求先有感受，而是先建立一个动作</strong><!--pnid:Z5tEJBSOztpvNDQUKhIk5S-->。顺境逆境都说「谢谢」，说久了心态会跟着变。这也解释了为什么他的方法都不依赖意志力——它们靠的是重复。</p>
+<blockquote><!--pnid:1GvsldpNMxrTcnaTJxBvEA-->福祸像捻搓在一起的两股麻绳——好事、坏事交织在一起就是人生。<cite><!--pnid:ghJprYSNR28T3Yp1f6Obkx-->——《活法》第三章</cite></blockquote>
+<h4><!--pnid:AChmUbkjWMB1iJlOa41LQu-->劳动的价值</h4>
+<p><!--pnid:uIGEoPjoX0hURGJVl6htR4-->这一章后半段反复讲劳动：「能带来真正喜悦的是劳动」「工作是值得尊崇的行为」。他要反驳的是「工作是为了换取生活」这种工具化理解——在他的框架里，工作场所是最好的道场，因为<strong><!--pnid:rwtxcnvtdpHPVHvia6yle8-->它每天都逼你面对不想面对的人和事</strong><!--pnid:akEeWH8uhqZbyuXtDLUhPR-->。</p>
+</section>
+
+<section class="sec" id="ch4">
+<div class="kicker"><!--pnid:DsllzGbD1x2WO78BROhHVK-->第四章 · 07</div>
+<h3><!--pnid:DBJbeRov0UXB2L960PnNjM-->以利他之心生活与工作</h3>
+<p class="dek"><!--pnid:HuFh6xpQOZ3JIOHgsXn7ik-->从个人修养转到经营伦理：利他不是道德姿态，是长期理性的算法。</p>
+<p><!--pnid:iE65BkCdnodlgTDMXv99SU-->第四章把前面三章的「自我修炼」推到人与人的界面。开篇是他在寺庙托钵化缘的经历——一位素不相识的老妇人给了他硬币，让他第一次体会到「人心的温暖」。这段叙述的功能是给「利他」一个非理论的起点：<strong><!--pnid:qkeN9QMPNTkKAWjQ5b22zc-->利他不是推导出来的，是被一件小事击中的</strong><!--pnid:VYaIWZWcACQKssAXs44OS6-->。</p>
+<h4><!--pnid:hgBhcpKLDTf4Pb5czOLDA1-->善心能把地狱变天堂</h4>
+<p><!--pnid:0hVTloe6xNdHUdgD4IDlS6-->他借用「地狱与天堂都是一锅面、一双一米长的筷子」的寓言：地狱里的人饿死，是因为只会往自己嘴里送；天堂里的人吃饱，是因为互相喂。这个寓言的落点不在道德，而在<strong><!--pnid:goCwDvtxnStebAhnP6Tq5F-->合作结构</strong><!--pnid:TQV7AIVbvhiIfvPus9nVe2-->——同样的规则、同样的工具，结果差异全部来自是否愿意先照顾对方。</p>
+<h4><!--pnid:Z4gr7GnoeuGXON6ogi4z31-->「利他」是企业经营的起点</h4>
+<p><!--pnid:zYq8DeEAP67XiloFgF8E6T-->他给了一个很硬的标准：做新事业之前，每天扪心自问动机里有没有「让人也获利」这一条；如果动机良善，就别怕损失、尽管挺身而出。</p>
+<blockquote><!--pnid:3F6og34ulQIO2DG9mFNyOm-->只要动机良善，别怕损失尽管挺身而出。<cite><!--pnid:VTnOH8OM3gOEPCDAn0EUl6-->——《活法》第四章</cite></blockquote>
+<h4><!--pnid:PisYn1gnKo7ls4OefMJxyZ-->利润只是暂时托管物</h4>
+<p><!--pnid:XW39E89gcRoD4VtwmJOvo0-->这是全书最「反商业直觉」的一句：利润不归个人，只是社会暂时托你保管，终究要「取之于社会，用之于社会」。它把「赚多少」的问题换成了「替谁管、管多久」。</p>
+<p><!--pnid:avptQrp8ZsscwuS9QESoLy-->由此延伸出他对国家的期待——「富国有德」。他认为一个国家的富有如果缺德，繁荣不会长久。这一层已经超出经营者视角，属于文明论，读的时候可以当作作者的价值宣言而非实证结论。</p>
+<div class="note"><div class="nt"><!--pnid:0V4j0JqWOOicNokCOgKs8w-->常被忽略的一点</div><p><!--pnid:fXVc1LLJA59IyAozlV6EeT-->他的利他并不是「不要赚钱」。书里明确主张「要让他人也有利可图」——这是双赢条件的表述，而非让利式的道德表演。区别在于：前者要求你先算清对方的账，后者只要求你少收钱。</p></div>
+</section>
+
+<section class="sec" id="ch5">
+<div class="kicker"><!--pnid:5MVEPBjbQE1KOQf9CJUpXf-->第五章 · 08</div>
+<h3><!--pnid:oIl4ArDK15Vj20P4kjRCsi-->与宇宙相和谐</h3>
+<p class="dek"><!--pnid:658AYpO9GVc4KNZMcynq15-->最后一章是世界观：命运与因果两股力量，以及「真我」这个概念。</p>
+<p><!--pnid:J4fuGn5kJWmxThwYm0Sv9K-->第五章的论证方式与前面几章明显不同——它进入形而上领域，用「宇宙意志」「因果法则」「真我」「业障」这些词。</p>
+<h4><!--pnid:fbx3zS9XVrX0kwKj7ycgrO-->支配人生的两股力量：命运与因果</h4>
+<p><!--pnid:XyTtwVYYO5SRw4DrKbGvCc-->他认为人生同时受两股力量牵引：一是既定的命运，二是自己造作的因果。命运不是宿命，因为<strong><!--pnid:DyI46qaPh4z3RhtVgckMJd-->因果可以改写命运的走向</strong><!--pnid:D1gpnne7UFMHBxdd99u5BV-->；但他同时提醒因果不是即时结算的——</p>
+<blockquote><!--pnid:Mo3peKlXhbEuVpviB1YaI6-->别急着看结果，因果的账总有一天会结清。<cite><!--pnid:88J2aqXCWAoX1WlNfPaTQX-->——《活法》第五章</cite></blockquote>
+<p><!--pnid:5wi2mBSgo9nHKh44AWzgiG-->这句话在实践上有明确的用途：它是给「做好事没马上得好报」的人一个解释框架，防止行善者因为短期无反馈而退出。</p>
+<h4><!--pnid:VjVzlqaD2Z3DMa1ROlAXBr-->灾难会把依附在灵魂上的业障带走</h4>
+<p><!--pnid:rh3V9ta2mcRUG6swAbTsyO-->这类说法属于信仰层面的解释，超出可验证范围。它的心理功能很清楚——把不可控的苦难重新赋义，让人不至于陷入「为什么是我」的循环。评估这类内容时，宜按<strong><!--pnid:zRUs9EPQSnmFtaSQMvo0qF-->「它能否让人在困境中保持行动力」</strong><!--pnid:SWzPkBSwZbYsilhTflk2P6-->来判断，而不是按「是否科学」来判断。</p>
+<h4><!--pnid:A8SdxHZMNHI0WbqJoPFJmM-->真我、使命与「成为一个比降临人世之初更好的人」</h4>
+<p><!--pnid:9rwXf2DXB8jaCfKMsDMu9J-->书的结尾落在「真我存在于内心最深处」「把心磨炼到只剩下真我」「再微不足道的东西，都有造物主赋予的任务」。最后一个标题几乎就是全书的一句话总结：<strong><!--pnid:R7blq1IYCFwvfeR4nHFJAs-->成为一个比降临人世之初更好的人</strong><!--pnid:RCqZ6ynniAeSFbcscyfhVZ-->。</p>
+<div class="pull"><!--pnid:QKBubkhxGf5xyPjQsqFM1H-->成为一个比降临人世之初更好的人。<span><!--pnid:h52dxRPzyegbODMpwa3Mkk-->《活法》第五章标题</span></div>
+</section>
+
+<div class="partist" id="part4"><div class="pn"><!--pnid:18qChmfQ632BdCVUIBFI92-->04</div><h2><!--pnid:m8FMwaV4fFz9TyBmw5nMNo-->落地与边界</h2><p class="pd"><!--pnid:IGITyimWE4kLTMvwWqMGqT-->六条怎么变成每天可查的表；这套哲学在什么条件下成立。</p></div>
+
+<section class="sec" id="daily">
+<div class="kicker"><!--pnid:JtgUgKtJpAq98JIS6syDQc-->落地 · 09</div>
+<h3><!--pnid:mOzVqqfpEAJripGKprGwkZ-->六个精进怎么落进日常：一张自查表</h3>
+<p class="dek"><!--pnid:4poR6O3eKiDt2JqbzCGrNT-->把「哲学」翻译成「今天做了什么」，是这本书能不能用起来的分水岭。</p>
+<p><!--pnid:sXhKecEywDxsY3Z2tRbkJX-->书里对「怎么练」只给了原则，没给表格。下面这张表是按原书六条改写的行为化版本——每条给一个<strong><!--pnid:4LtmdIuNw33qGtqycoxJ8l-->当天可验证的动作</strong><!--pnid:ZNmYPJNVsvehnFIZvSjCYM-->，避免落到「我要更努力」这种无法打分的自评上。</p>
+<div class="tbl"><div class="cap"><!--pnid:8sOwB3dPa4tl4aDalwHHUo-->表 3：六项精进的日检表（行为化改写）</div><table><thead><tr><th><!--pnid:qqLBEFsJbZwBpWLrcOB9dx-->精进</th><th><!--pnid:qANrmRBHh56RkShSdh7lim-->当天可验证的动作</th><th><!--pnid:54vjfDAa6RkvjXYncFf6yR-->不合格的样子</th></tr></thead><tbody>
+<tr><td><!--pnid:60WllekpwYGHg4pTjJBtX8-->付出不亚于任何人的努力</td><td><!--pnid:uTAfwxri3r0sQl7iPrL7w4-->今天有没有一件事，比昨天多做/做深了一厘米</td><td><!--pnid:nlXIiLClVw9LVmrvugCVQr-->忙了一整天，但没有任何具体推进</td></tr>
+<tr><td><!--pnid:PcXweewHRdOdX5pbRbk0OX-->戒骄戒躁</td><td><!--pnid:uFn187MZXJYMcPoDETbFFh-->今天有没有一次，把「我早就说过」咽回去</td><td><!--pnid:4R5gpqUm4lrzQZrLPUE5LW-->讨论里赢了口舌，输了合作</td></tr>
+<tr><td><!--pnid:8uxb8r3X4BvyhAl99pEJJD-->每天自我反省</td><td><!--pnid:ueX8sk4Lc1OusHzSLeB1Rs-->睡前记录一件「今天做得不体面」的事</td><td><!--pnid:E7mZkRpmyeLDcHUcnP6KWu-->回忆全是别人的问题</td></tr>
+<tr><td><!--pnid:UtW8BX7TcZsLEyL5rDtqNI-->感谢生命</td><td><!--pnid:8ok6npIsTWivmH3WNPi5o1-->对一个人具体地说了「谢谢 + 原因」</td><td><!--pnid:FWWTwC3lyXfuUOLCyjeoIC-->只在心里觉得感激</td></tr>
+<tr><td><!--pnid:EVfuNYAe7Rsx7R83b3kRqw-->行善积德</td><td><!--pnid:6tuxvcjr6zG8QQt764Rqrd-->做一件不图回报、且对方不知道是你做的小事</td><td><!--pnid:YsGVRhhWKN7GV0lz5XogSM-->帮忙之后要了人情</td></tr>
+<tr><td><!--pnid:NMpZau733XMwvhw1YnWohA-->摒弃感性烦恼</td><td><!--pnid:jnqsRkyxLX7vdw4zKuy0fo-->把担心的事写成「能做的下一步」或干脆划掉</td><td><!--pnid:CL2mvZArew1envdWlySxR3-->反复想同一件改变不了的事</td></tr>
+</tbody></table></div>
+<div class="note warn"><div class="nt"><!--pnid:ANPBWjcAizn6ING6hI2IAn-->使用提醒</div><p><!--pnid:eovFKT8x6EB5LHIStjh4Ov-->六条一起上，一周就会全废。可行的做法是<strong><!--pnid:mETllFwsE3X85x6NI7Xfnk-->一次只练一条，练两周</strong><!--pnid:n7EMVVRQHeNAQ9J5EeUvFl-->，挑那条「不合格的样子」与你最像的先练。稻盛自己也说，这些「看似平凡、理所当然的东西，一点点坚持实践下去，直到融入日常生活」。</p></div>
+</section>
+
+<section class="sec" id="limits">
+<div class="kicker"><!--pnid:X429PtKQQjSRUGwLSGFseK-->边界 · 10</div>
+<h3><!--pnid:5FplBHA4Z5cnHh2PfvJ3y6-->这本书的适用边界与争议</h3>
+<p class="dek"><!--pnid:M6V888jmmapYKEq1bDCBAI-->它是某一种组织形态、某一个时代的产物；照搬到今天需要做减法。</p>
+<p><!--pnid:TH6VUwcjtgdQrP4PHIA8DN-->读这本书最容易犯的错，是把「一个人的经验」当「普遍规律」。四个需要注意的边界。</p>
+<h4><!--pnid:hQlUhJZn7mznmPD4RZawtK-->一、它是「经营者视角」，不是「员工视角」</h4>
+<p><!--pnid:OXLjfKxdnfEdjocAMOPJem-->全书默认的叙述位置是企业主／领导者。「付出不亚于任何人的努力」「利润是社会托管物」这些话，由掌握分配权的人说出来，和由被分配的人说出来，含义完全不同。用它自我要求是一回事，用它要求别人是另一回事。</p>
+<h4><!--pnid:FVUKIgQ3TWBvyTOWQ2Vn3a-->二、它成书的组织土壤已经变了</h4>
+<p><!--pnid:ItEKJacSd1ItnxRLKCJjVP-->终身雇佣、内部培养、长期雇佣关系，是「把公司当道场」这套逻辑的现实前提。在人员高流动、项目制、平台化的今天，「工作即修行」的落点需要重新找——否则容易退化成「用情怀替代报酬」。</p>
+<h4><!--pnid:KzvfRcaA3z89ENiUvFvk0G-->三、因果叙事不可证伪</h4>
+<p><!--pnid:O6K5tjYfxnJWpVQuc9XX3V-->「因果的账总有一天会结清」在心理上是有用的，在逻辑上是不可证伪的：无论结果好坏，都能被解释成因果。<strong><!--pnid:9ag7eSHTHVjPJlrK0yPLPF-->把它当行为准则可以，当预测工具不行。</strong></p>
+<h4><!--pnid:JWTeVl3lmuGRbdZtVlCdnq-->四、它的成功叙事带幸存者偏差</h4>
+<p><!--pnid:xRoO6nARGeePscacgFzyfC-->书里给出的都是「按这个做，然后成功了」的样本。同一套做法在失败者身上是什么样子，书里看不到。这不是作者的恶意，是自传体写作的固有结构。</p>
+<div class="note"><div class="nt"><!--pnid:KlYKKBAVTxLhTjWgVw8U8g-->怎么读最划算</div><p><!--pnid:5ivkVJRjAjpunqxtDok3d0-->把它当<strong><!--pnid:Nqsie27vHxVjX9jKZdoG5w-->「一套可借用的判断基准」</strong><!--pnid:Pg69s9xCwWmIQkeBVL21t4-->而不是「一套真理」：借它的简单原则砍选项、借它的六项精进做日检、借它的利他视角校准利益分配。凡是涉及因果与宇宙意志的部分，按个人信仰处理即可。</p></div>
+</section>
+
+<section class="sec" id="onepage">
+<div class="kicker"><!--pnid:2Ht9M6CA058VDo4VGQGrLS-->压缩 · 11</div>
+<h3><!--pnid:0NszA7sYzsRKc1Q2E9fuMd-->一页纸摘要</h3>
+<p class="dek"><!--pnid:yHGK75GVyC9LFvZSzGxA7r-->如果只剩一页，留这些。</p>
+<div class="stats">
+<div class="stat"><div class="v"><!--pnid:ipQxy1Rpw2xBbz8JIrk5td-->1</div><div class="l"><!--pnid:iy4n1A1u5t2a8SGSMyp8H1-->条方程式</div></div>
+<div class="stat"><div class="v"><!--pnid:MdET3BZ88LumvHBbKscJ5Q-->5</div><div class="l"><!--pnid:wJSmRKGdL1J9YT5DN8BIVL-->章主线</div></div>
+<div class="stat"><div class="v"><!--pnid:CLa60ImBBRYfFYaGCSVx1X-->6</div><div class="l"><!--pnid:4NK6RG7PqVwim9smowHvbO-->项精进</div></div>
+<div class="stat"><div class="v"><!--pnid:X63f6PvYXgkLjVhfGEhawS-->3</div><div class="l"><!--pnid:xONIaRsbbshek71Il0kS6w-->个变量</div></div>
+</div>
+<ul class="pts">
+<li><strong><!--pnid:Sf8CEiJdlDUCVgcsAR4u6s-->结果＝思维方式×热情×能力</strong><!--pnid:2Wr5lZgpXy3UAdvCCA9c6E-->：努力可自主、能力半自主、思维方式的符号决定一切。</li>
+<li><strong><!--pnid:gf5dQ8IZojKxLDEFEWqDJp-->判断标准要简单</strong><!--pnid:ralIqEQyNL1tXYRKd0LsrS-->：不撒谎、不骗人、不贪婪；复杂局面用高视角还原成道理。</li>
+<li><strong><!--pnid:sNIdzr49EWx437TRtNCbbn-->简单必须能执行到底</strong><!--pnid:IIiJX9fxMJWerJE4cQc1yE-->：不能落地的哲学不算哲学。</li>
+<li><strong><!--pnid:6XSSL5UqfZwhu5KflrQwvJ-->人生的目的是把灵魂磨好一点点</strong><!--pnid:MXjd8VwAL1eibaCHstjHey-->：不以开悟为标准，以「谢幕好于开幕」为标准。</li>
+<li><strong><!--pnid:UQSowLtYi9tZ1gUK8lpKgp-->利他是长期理性的算法</strong><!--pnid:RSVS2PGNGVhw66sLnGSyqo-->：先算清对方的账，而不是先少收自己的钱。</li>
+<li><strong><!--pnid:didHtfc4kbQsz21OcKlrhu-->因果不是即时结算</strong><!--pnid:A9bP9eIgAF5ECTSXVKc6Gb-->：它给的是坚持下去的理由，不是预测未来的工具。</li>
+</ul>
+</section>
+
+<section class="sec" id="cross">
+<div class="kicker"><!--pnid:GmuvZY2ctxWHsAhPqsLmcB-->对照 · 12</div>
+<h3><!--pnid:VvO0HGfsAxTDhOT426VIFn-->与《七个习惯》《少有人走的路》的三角对照</h3>
+<p class="dek"><!--pnid:z1DY3DSfz0uda5kxkVLEi5-->三本书都在讲「人怎么变好」，但出发点完全不同。</p>
+<p><!--pnid:SFuZ4m8CSS3ohU4plTs6WU-->这三本恰好构成了三种不同的入口：东方的修养论、西方的效能论、临床心理学的发展论。</p>
+<div class="tbl"><div class="cap"><!--pnid:LlbV5goBEmjrUCUKUshgha-->表 4：三本书的立场对照</div><table><thead><tr><th><!--pnid:RyKb5HFIUjmCdTrx809Myo-->维度</th><th><!--pnid:XnCaSsZjT17eAnW1vTkQBA-->《活法》</th><th><!--pnid:lfe3uYasMGfrv74wtyEdab-->《七个习惯》</th><th><!--pnid:yi1PTPhk8CENJW8pNf9jqv-->《少有人走的路》</th></tr></thead><tbody>
+<tr><td><!--pnid:1RbWgSSIBeONYgGnwuBdSo-->核心问题</td><td><!--pnid:5vxDxNzaeQpFgONEc85Vk3-->人该怎么活</td><td><!--pnid:tViU3JyiqiuhTOq5tQoSFs-->如何持续高效能</td><td><!--pnid:tsKsGZSxFH69KVmpvxivbH-->心智如何成熟</td></tr>
+<tr><td><!--pnid:aPyNHqbpMVxdUI4E12nZE7-->出发点</td><td><!--pnid:T48oPHbe56SKIXErqjc3Pb-->心性／判断基准</td><td><!--pnid:aMBFUpVCgNzrTMsb6xax69-->品格／原则</td><td><!--pnid:rbrs9qsDKY1k0G0JvPHfnU-->痛苦／自律</td></tr>
+<tr><td><!--pnid:Vv96Tk8xw8cFeHcLtSoYvF-->方法</td><td><!--pnid:ZsNwyeGzUNJHSu4O4n3lng-->六项精进、日复一日</td><td><!--pnid:DGxtaErR5BmXzlqun5tan3-->七个习惯、由内而外</td><td><!--pnid:en1vtCnMw6B7647y1ik14k-->自律四原则、爱</td></tr>
+<tr><td><!--pnid:6kSyL2FbxpNarwrdd6r8SY-->对「努力」的看法</td><td><!--pnid:nvxNvQr3umYQCOUk2n6XlC-->努力的量本身就是修行</td><td><!--pnid:lFe2Gt5UIJzNuVoGAeHImb-->努力要落在「要事」上</td><td><!--pnid:rIdwhZuzPApMlYgx1wQRL4-->努力要用于面对痛苦</td></tr>
+<tr><td><!--pnid:4Rcf9iaDA3DiLEePacRJtu-->对「他人」的看法</td><td><!--pnid:o602IZKiMABPveNP82Gevf-->利他即自利</td><td><!--pnid:7JCUoe9sCS0eTanOVtY1mc-->双赢、统合综效</td><td><!--pnid:v2fdyhjnZSs7uPl0he4j9F-->爱是拓展自我界限</td></tr>
+<tr><td><!--pnid:EjjiO5UqDWYthM0lcHWkjc-->薄弱处</td><td><!--pnid:RsrEje0XCQmpsBNuNWFuep-->缺可验证的机制</td><td><!--pnid:16NJHbahAO9jze9kBWkA1w-->偏重方法，情感深度有限</td><td><!--pnid:4cajbDFniy7oPBPuFJZ0QO-->临床案例为主，缺组织层面</td></tr>
+</tbody></table></div>
+<p><!--pnid:oaVriOYWtPSLNGCCieaO3C-->一个实用的组合方式：<strong><!--pnid:rtse6syqPFt2DCZmORZkkT-->用《少有人走的路》处理「为什么我总是回避」</strong><!--pnid:W3oOsYVS6WEnaMReoFpa2n-->（自律与爱），<strong><!--pnid:340aC9ZBxQyPwvy8A6hBd6-->用《七个习惯》安排「精力放在哪儿」</strong><!--pnid:kFcId5BKj0W1OBxEsE9AtG-->（要事第一、影响圈），<strong><!--pnid:6hgxDSbtXKWHeIfA83HcUd-->用《活法》决定「什么不做」</strong><!--pnid:IcsfUR7nCXmGxCIKnHh4E1-->（原理原则与利他边界）。三者不冲突，因为它们分别管情绪、管时间、管取舍。</p>
+</section>
+
+<div class="notes-box"><h2><!--pnid:Pp7cWYZrHgxZ82dyBu1P5g-->说明</h2><p><!--pnid:REzTL5OHAtw8qtmmvbjDlh-->本页依据 EPUB 原文（源文约 77,838 字符，73 个文档单元）整理，引文均标注所属章节；未标注的表述为整理者的归纳与读法建议，不代表作者原意。</p><p><!--pnid:Kwr3fOV5S4KrhRXZa9DFDi-->书中「六个精进」原文条目、人生方程式、前言标题、各章小节标题均已核对原文；涉及因果、宇宙意志等信仰性内容，本页只做结构性说明，不作真假判断。</p><p><!--pnid:Wrzi5a0I2ork8Z7mJAUahy-->《活法》为自传体写作，案例均为作者个人经验，不具备统计意义上的普适性；引用时建议保留这一限定。</p></div>
+<div class="foot"><span><!--pnid:uczfzA10ToOcrn65E0pjrY-->书库 · articles/inamori-how-to-live/index.html</span><span><!--pnid:7GnWpq4VDikAunouCRLKpb-->单文件 HTML · 离线可读</span></div>
+</div>
+<div class="top" title="回到顶部"><!--pnid:T9mADXnou47IaBeqXjuc34-->↑</div>
+
+<script>
+(function(){
+  var pg=document.getElementById('pg');
+  function up(){var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,
+    mx=h.scrollHeight-h.clientHeight;pg.style.width=(mx>0?sc/mx*100:0)+'%';}
+  window.addEventListener('scroll',up,{passive:true});up();
+})();
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.top'); if(t){window.scrollTo({top:0,behavior:'smooth'});}
+});
+</script>
+
+</body>
+</html>

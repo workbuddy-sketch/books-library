@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>曼昆《经济学原理》宏观分册·学习精要 · 长文</title>
+<meta content="曼昆《经济学原理：宏观经济学分册》（第5版）配套辅导书。本地 EPUB 仅存目录、前言与第23章，其余 13 章正文缺失，本文保留全书骨架并逐章标注「源文缺失」。" name="description">
+<style>
+:root{
+  --paper:#fbf9f4; --ink:#1d1c1a; --ink-soft:#4a4741; --rule:#d8d2c4;
+  --accent:#8c2f1f; --accent-soft:#f0e4dd; --card:#fffdf8; --muted:#847e72;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Source Han Serif SC","Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+  font-size:17px;line-height:1.95;letter-spacing:.01em}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:99;transition:width .1s linear}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px 120px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(140,47,31,.28)}
+a:hover{border-bottom-color:var(--accent)}
+/* 封面 */
+.cover{padding:96px 0 54px;border-bottom:1px solid var(--rule);margin-bottom:56px;text-align:center}
+.cover .series{font-size:12.5px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase;margin-bottom:26px}
+.cover h1{font-size:44px;line-height:1.3;margin:0 0 14px;font-weight:600;letter-spacing:.02em}
+.cover .sub{font-size:19px;color:var(--ink-soft);margin:0 0 22px;font-weight:400}
+.cover .byline{font-size:14.5px;color:var(--muted);letter-spacing:.06em}
+.cover .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;
+  font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+/* 前言 */
+.lead{font-size:18.5px;line-height:2.05;color:var(--ink-soft)}
+.lead p{margin:0 0 20px}
+.lead p:first-child::first-letter{font-size:52px;float:left;line-height:.92;padding:6px 10px 0 0;color:var(--accent);font-weight:600}
+/* 目录 */
+.toc{margin:56px 0 0;padding:30px 28px;background:var(--card);border:1px solid var(--rule)}
+.toc h2{font-size:13px;letter-spacing:.3em;color:var(--muted);margin:0 0 22px;font-weight:500}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:none}
+.toc .part{margin:18px 0 6px;font-size:12px;letter-spacing:.22em;color:var(--accent);border-top:1px dotted var(--rule);padding-top:12px}
+.toc .part:first-child{border-top:0;padding-top:0;margin-top:0}
+.toc li.item{display:flex;gap:12px;font-size:15.5px;padding:3px 0}
+.toc li.item .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px;min-width:22px}
+.toc li.item a{border-bottom:0}
+.toc li.item a:hover{color:var(--accent);border-bottom:1px solid var(--accent)}
+/* 部分扉页 */
+.partist{margin:96px 0 40px;padding-top:34px;border-top:2px solid var(--ink)}
+.partist .pn{font-size:76px;line-height:1;color:var(--accent-soft);font-weight:600;letter-spacing:-.02em}
+.partist h2{font-size:29px;margin:6px 0 12px;font-weight:600}
+.partist .pd{font-size:15.5px;color:var(--ink-soft);line-height:1.9;margin:0;max-width:62ch}
+/* 章节 */
+section.sec{margin:0 0 62px;scroll-margin-top:26px}
+.sec .kicker{font-size:11.5px;letter-spacing:.26em;color:var(--accent);margin-bottom:10px;text-transform:uppercase}
+.sec h3{font-size:25px;line-height:1.45;margin:0 0 8px;font-weight:600;letter-spacing:.01em}
+.sec .dek{font-size:15px;color:var(--muted);margin:0 0 26px;line-height:1.8}
+.sec p{margin:0 0 19px}
+.sec h4{font-size:17.5px;margin:34px 0 12px;font-weight:600;letter-spacing:.02em}
+.sec h4::before{content:"";display:inline-block;width:16px;height:2px;background:var(--accent);vertical-align:.32em;margin-right:9px}
+/* 引用 */
+blockquote{margin:26px 0;padding:2px 0 2px 22px;border-left:3px solid var(--accent);
+  font-size:18px;line-height:1.95;color:#332f2a}
+blockquote cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:var(--muted);letter-spacing:.04em}
+/* 提示块 */
+.note{margin:26px 0;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink-soft)}
+.note .nt{font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:7px;font-weight:600}
+.note p{margin:0;font-size:15.5px;line-height:1.85;color:var(--ink-soft)}
+.note.warn{border-left-color:var(--accent);background:#fdf5f1}
+/* 列表 */
+ul.pts{margin:0 0 20px;padding-left:0;list-style:none}
+ul.pts li{position:relative;padding-left:22px;margin-bottom:11px;font-size:16px}
+ul.pts li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+ol.pts{margin:0 0 20px;padding-left:22px}
+ol.pts li{margin-bottom:10px}
+/* 表格 */
+.tbl{margin:30px 0;overflow-x:auto}
+.tbl .cap{font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin-bottom:9px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;background:var(--card)}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;color:#fff;background:#2f2b26;font-weight:500;white-space:nowrap}
+tbody tr:nth-child(even){background:#f7f4ec}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 数字卡 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:30px 0}
+.stat{padding:18px 16px;background:var(--card);border:1px solid var(--rule);text-align:center}
+.stat .v{font-size:30px;font-weight:600;color:var(--accent);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:.05em}
+/* 图书卡 */
+.books{display:grid;gap:14px;margin:28px 0}
+.bk{padding:18px 20px;background:var(--card);border:1px solid var(--rule)}
+.bk .t{font-size:17px;font-weight:600;margin-bottom:4px}
+.bk .m{font-size:13px;color:var(--muted);letter-spacing:.03em}
+.bk .d{font-size:14.5px;color:var(--ink-soft);margin-top:8px;line-height:1.8}
+/* 引语条 */
+.pull{margin:36px 0;padding:26px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  text-align:center;font-size:21px;line-height:1.8;color:#2b2823}
+.pull span{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.12em;margin-top:12px}
+/* 图 */
+figure{margin:34px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--rule)}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.04em;line-height:1.7}
+/* 脚注 */
+.notes-box{margin-top:80px;padding-top:28px;border-top:2px solid var(--ink);font-size:14px;color:var(--ink-soft)}
+.notes-box h2{font-size:13px;letter-spacing:.26em;color:var(--muted);font-weight:500;margin:0 0 16px}
+.notes-box p{margin:0 0 9px;line-height:1.8}
+.foot{margin:70px 0 0;padding-top:24px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.top{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border:1px solid var(--rule);
+  background:var(--card);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;
+  font-size:15px;cursor:pointer;border-radius:2px}
+.top:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:640px){
+  body{font-size:16px}
+  .cover{padding:64px 0 40px}.cover h1{font-size:31px}.cover .sub{font-size:16px}
+  .partist .pn{font-size:58px}.partist h2{font-size:23px}
+  .sec h3{font-size:21px}blockquote{font-size:16.5px}.pull{font-size:18px}
+  .wrap{padding:0 18px 96px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<header class="cover">
+  <div class="series"><!--pnid:dJXFQpUXlT5XZH1zKDBOQt-->书籍长文 · 单文件阅读版</div>
+  <h1><!--pnid:cMT3YzzruXGVxUCjUgmprc-->曼昆《经济学原理》宏观分册·学习精要</h1>
+  <p class="sub"><!--pnid:VmtDahIW9tMsPGv8MTSTwU-->第 5 版 学习精要·习题解析·补充训练（骨架版·源文残缺）</p>
+  <div class="byline"><!--pnid:hpzsK32oASu6NVUcQjBsaN-->翔高教育经济学教学研究中心 编</div>
+  <div class="meta"><span><!--pnid:FRf3vp6nPWskUzt4zbF2JG-->上海财经大学出版社 · 2010 年 7 月第 1 版</span><span><!--pnid:LhN8dg2JFSJ5jQrMmCjCNc-->源文 6,399 字符（残缺）</span><span><!--pnid:ss5Y3kNBOULt9AyvdT9tkr-->14 章（第23–36章）+ 附录</span><span><!--pnid:ZOtimvq2itZSLiz84qVgYt-->生成于 2026-10-30</span></div>
+</header>
+<div class="lead">
+<p><strong><!--pnid:6ULZqiLvBRBgYnn9S18Tty-->这份文档必须从一个坏消息开始：本地 EPUB 是残缺的。</strong><!--pnid:e897qpRvqeWKpvRenCaQlL-->从 mankiw-macro-5e-study-guide.epub 抽取出的正文只有 6,399 字符，实际内容仅包括——目录、版权页、前言、第 23 章「一国收入的衡量」的学习精要与部分习题解析（到「问题与应用」第 6 题处中断），以及一句「附录知识点列表」的标题。第 24 至 36 章、以及附录的具体条目，在源文件中没有正文。</p>
+<p><!--pnid:iEEcsceFJddtTJoAJXqooo-->所以本文不做两件事：不假装读过缺失的章节，不替它们编造学习精要、页码或习题。你要在这份 HTML 里找第 29 章「货币制度」的知识点，是找不到的，因为源文件里本来就没有。</p>
+<p><!--pnid:8BRQhsGuGar43eHs0cEJiQ-->本文能做的是三件事：第一，把目录给出的 14 章结构与全书的三段式模板完整保留下来，作为一份可用的骨架；第二，把第 23 章这块<strong><!--pnid:GrvlpAdIn7qlz3dK3SvDN9-->唯一完整的内容</strong><!--pnid:eJJxcESgkeYDEp5ggPkPKS-->讲透，它是整本宏观分册的方法起点；第三，明确标出每一处缺口的位置与规模，方便你判断哪些需要回纸质书补、哪些可以从其他版本补齐。</p>
+</div>
+<div class="toc"><h2><!--pnid:s7saC4nYoqUSvxOxyFb7ej-->目录</h2><ol>
+<li class="part"><!--pnid:kuFMReXMbgAVDN9KY4QbHy-->状态说明</li>
+<li class="item"><span class="n"><!--pnid:D7Z0hwgtBd9paLriS62ml7-->01</span><a href="#gap"><!--pnid:jhxlsqZnQBz2zmKL26mUq8-->6,399 字符能装下什么</a></li>
+<li class="item"><span class="n"><!--pnid:8LjS40ghdKPUHJh4yEKXrF-->02</span><a href="#design"><!--pnid:jw2uzNQS3Z72rbJHe3vUui-->编者交代的三件事</a></li>
+<li class="part"><!--pnid:BCfyHUNGGWHLICg1NwmMzH-->第23章</li>
+<li class="item"><span class="n"><!--pnid:1zZrGdOtNJZuJzecylm3MV-->03</span><a href="#gdp"><!--pnid:NfVmwLEomOBuVQr2JyHoTc-->五个知识点与一条链</a></li>
+<li class="part"><!--pnid:CmtLDGjl6NlGtmSfnBxZuc-->骨架</li>
+<li class="item"><span class="n"><!--pnid:adKhvjfYqLpqAbRgVIMVTG-->04</span><a href="#ch24to28"><!--pnid:pixEwOjT1g1mLucHs7SmAs-->价格、增长、金融与失业</a></li>
+<li class="item"><span class="n"><!--pnid:PucgjZMUqKLeJDB354OrAZ-->05</span><a href="#ch29to32"><!--pnid:bxj9EsdyLruBrRowA30cOG-->货币、通胀与开放经济</a></li>
+<li class="item"><span class="n"><!--pnid:zSK6UAj8QACAcQlVFDJuxE-->06</span><a href="#ch33to36"><!--pnid:EorgxusbfsUo9A1GFKuOeX-->总供需、政策与五个争论</a></li>
+<li class="part"><!--pnid:ga2iJCFLoTZzgIR9mc6Acb-->使用建议</li>
+<li class="item"><span class="n"><!--pnid:g5MfgQe1kZdIvXA09rUBcx-->07</span><a href="#howto"><!--pnid:v6BALUmN6mWr2yXiNWysHe-->缺口清单与三条补全路径</a></li>
+<li class="item"><span class="n"><!--pnid:Nxdh0iPXmjnCKKtHIHa14E-->08</span><a href="#template"><!--pnid:tXinyPdrdzRLKsb9XyyVEb-->把第 23 章当模板，复制到缺失的十三章</a></li>
+</ol></div>
+<div class="partist" id="part1"><div class="pn"><!--pnid:mlVmqPolJ47tNBcgT6jlkr-->01</div><h2><!--pnid:wBtYtOyNOqp3P1DOMmea0C-->这份文本残缺到什么程度</h2><p class="pd"><!--pnid:Dxie77ttqQ7jVMX4L1zbXb-->先把缺口量出来，再谈内容。任何导读如果不先说清这一点，后面都是无效的。</p></div>
+<section class="sec" id="gap">
+<div class="kicker"><!--pnid:YspiSRrlLwKpcfiJxM3vFP-->状态 · 01</div>
+<h3><!--pnid:5scxeLY38AllWOixu4vbzZ-->6,399 字符能装下什么</h3>
+<p class="dek"><!--pnid:In0J5PK4TGhPTpRQaZg24o-->一本书的目录、一段前言、一章正文——依次递减的可靠度。</p>
+<p><!--pnid:9eGZVJHKPmlKP2NHLZiiKY-->把抽取文本按内容性质切成三块，可靠度完全不同：</p>
+<div class="tbl"><div class="cap"><!--pnid:DmWwjFN6aPBNFVbOWaLWan-->表 1：源文件内容完整度清点</div><table><thead><tr><th><!--pnid:hyK11udCjMpO8g7m08eRpW-->区块</th><th><!--pnid:naGm0OQ3ixhyzSUpctj183-->内容</th><th><!--pnid:x0FWPhnG6qPTgLNC0JzOws-->完整度</th><th><!--pnid:DxrzhDuijiD5A008k8rRUR-->可否引用</th></tr></thead><tbody><tr><td><!--pnid:3DnkeYjH7Sl6aQ4aJ7Za1F-->目录</td><td><!--pnid:Jq9Dlxd3LQSmbetE5DKWIP-->前言 + 第23–36章（每章含【学习精要】【习题解析】【补充训练】三节）+ 附录知识点列表</td><td><!--pnid:LB8RmcUpMsLgVliP2Na1nw-->完整</td><td><!--pnid:qFNF76jzeZqnUCxXSVcoHY-->可（仅章名与小节名）</td></tr><tr><td><!--pnid:2gGhf6WX4jPaHrQPiyUVZM-->版权与前言</td><td><!--pnid:s6q6iAmZIe2MNMuGXgOBIo-->出版社、版次、ISBN、编者说明、三段式结构与星级规则</td><td><!--pnid:kjl7ytRFzJsfLAV1o9Ht7F-->完整</td><td><!--pnid:2sxyhLEF7LxRYWcC4B2kvj-->可</td></tr><tr><td><!--pnid:xno414hQqaPaak0pBiwe9s-->第 23 章</td><td><!--pnid:cpZxLdELFm8ddYnEFKVRdl-->学习精要完整（5 个知识点）；习题解析含「复习题」8 题、「问题与应用」前 6 题</td><td><!--pnid:pXUyKYIsxlCTeb5ruobKTJ-->部分（章内约六成）</td><td><!--pnid:TthpG6jkGTDvsLS5ykJwme-->可</td></tr><tr><td><!--pnid:syBMpRNu2g9Hy21MLwWuNE-->第 24–36 章</td><td><!--pnid:QomCYo8by6RFQN7INEa59u-->无正文</td><td><!--pnid:co2WoYFEbNjaZn5t7FkUB5-->缺失</td><td><!--pnid:0ssO0TdaIh75jctp4EbON5-->不可</td></tr><tr><td><!--pnid:K4jDNrjkIwFOzaKqT9Vlc4-->附录知识点列表</td><td><!--pnid:uRP13DXeYzYv8KJZAq5tot-->仅标题</td><td><!--pnid:sjq76N5JbGxqTzWnSckH3N-->缺失</td><td><!--pnid:ZZTqOemjzPeeWjCIXsWJk2-->不可</td></tr></tbody></table></div>
+<p><!--pnid:coB3bin0J7SaLptkXOlybc-->按目录页给出的规模，本书覆盖的是曼昆《经济学原理：宏观经济学分册》（第 5 版）的第 23 至 36 章，共 14 章，另加一个附录。这个编号不是从 1 开始，因为它是整套《经济学原理》的后半部分——微观分册对应的是第 1 至 22 章。两本辅导书加起来才是完整的 36 章。</p>
+<p><!--pnid:eWJPGMBgo9CBfbo4Ov7GqJ-->这一点很重要：<strong><!--pnid:e88riTn2LnpxdtcVYvPXVr-->宏观分册的章号从 23 起，不是排版错误，而是合订本拆分的结果</strong><!--pnid:GKIs2iHlRxkgTYCPKU2Fqv-->。所以看到「第 23 章 一国收入的衡量」时不必疑惑前面 22 章去哪了。</p>
+<div class="note warn"><div class="nt"><!--pnid:MnCTxBfG9OjWlviz7ULGRT-->重要</div><p><!--pnid:E05HUYO05ld75xL0Sn9MbE-->本文档中所有【源文缺失】标记均为实际缺口，不代表该章在原书中不存在。缺失原因是本地 EPUB 抽取不出正文（EPUB 文件仅约 159 KB，疑似删减版或损坏版），与书籍本身内容无关。</p></div>
+</section>
+<section class="sec" id="design">
+<div class="kicker"><!--pnid:GMJO8t1RsgGqRnhBkyZN0P-->前言 · 02</div>
+<h3><!--pnid:wemFKeDF2si1r5wkhWpCKZ-->编者交代的三件事</h3>
+<p class="dek"><!--pnid:fBqFso343mwW3ZxFXxqprr-->前言是全书唯一完整的「方法论」段落，它解释了三段式与两套星级。</p>
+<p><!--pnid:wY68MueZ0mJMnhlG2lKMNv-->前言提出的问题很朴素：课堂之外的自学很重要，但「如果只是反复看教材，常常会产生『边际效率递减』的情况」。解法是用多种形式的归纳总结与习题训练来打破递减。这就是每章三段式的由来：</p>
+<ol class="pts"><li><strong><!--pnid:nLqOVSMsYMsXWf1j613gR8-->学习精要</strong><!--pnid:gjdlPA3YtKavr7I6fKTbWn-->：提炼本章要点，给出知识框架与重难点，「协助读者做到提纲挈领，以便提高复习效率」。</li><li><strong><!--pnid:f91PWlQAP0d2wt1JokfAep-->习题解析</strong><!--pnid:ufmVrVJ3JKmxLFOksFkYPc-->：针对教材书后练习题提供答案和解析，「力求精炼」。</li><li><strong><!--pnid:63TxrbWZRWQ514yVMSekGV-->补充训练</strong><!--pnid:CrTFYzIFYSDOYkhPzvHXHd-->：针对课后习题未能覆盖到或覆盖密度不足的重难点，提供补充练习。</li></ol>
+<p><!--pnid:Of7N1VZlwM0VKzO9gyUm4a-->第二件事是星级规则。重要级别由两个因素判断：<strong><!--pnid:WAsJVI0UeI8BnlKszYS1Rh-->历年考研试题中该知识点出现的频率</strong><!--pnid:u5Z6dO9FNXlMkx8UVdOief-->，以及<strong><!--pnid:ESQtbpHez7GMdY1HlQUB8R-->该知识点对理解其他重要知识点的协助价值</strong><!--pnid:h7Dey7QKnW0mlosMKFYvqt-->。难度分三级：☆ 考查对课本内容的记忆，☆☆ 考查运用课本知识进行思考的能力，☆☆☆ 考查结合较复杂的社会问题或融会贯通前后知识点进行分析的能力。</p>
+<p><!--pnid:tuskFGd5xxDZuWRSZemxIx-->第三件事是定位声明，原话值得完整保留：</p>
+<blockquote><!--pnid:UHMyDreXS36ym8syXbqBlJ-->本书不仅是配合曼昆教授《经济学原理：宏观经济学分册》(第5版)的一本辅导书，因本书所有习题和解析本身都是完整的，因此本书又是一本宏观经济学学习精要与习题集。<cite><!--pnid:BtTIvVZICzKSzsLMpaJhOI-->该书【前言】</cite></blockquote>
+<p><!--pnid:FoaNrLZ0pWOEUq97SIF2j5-->这句自我定位有一个直接后果：<strong><!--pnid:vo1c0WtiaE2nXFCfSgtsX9-->即使教材不在手边，这本书的习题部分也是自足的</strong><!--pnid:sJHftnTov5uQPLaXzuSNui-->。这恰好解释了为什么它残缺成 6,399 字符仍然有使用价值——第 23 章那部分题是完整可做的。</p>
+</section>
+<div class="partist" id="part2"><div class="pn"><!--pnid:tYvYMM3CWmitZpVYA0oFKf-->02</div><h2><!--pnid:8fbbr3pTKu1XDZCOyucAN8-->唯一完整的章节：一国收入的衡量</h2><p class="pd"><!--pnid:RikiNPdy7gNRbNoNG9BwLb-->GDP 的定义、组成、名义与真实、平减指数、与福利的关系——五个知识点，一条完整的推理链。</p></div>
+<section class="sec" id="gdp">
+<div class="kicker"><!--pnid:O1EerxhNWPTualfhAVLE4d-->第 23 章 · 03</div>
+<h3><!--pnid:fGNpmmpISid589ZpyS9p8V-->五个知识点与一条链</h3>
+<p class="dek"><!--pnid:JKsMSzenXFF5BAw2TVtVK2-->从「什么是 GDP」到「GDP 能不能代表幸福」，这一章的结构本身就是宏观经济学的方法示范。</p>
+<p><!--pnid:NaMtN07UFzUGiJLYunI4mb-->第 23 章的【学习精要】列出了四个学习重点（GDP 的定义及组成、名义 GDP 与真实 GDP 的区别、GDP 平减指数的含义及计算、GDP 与经济福利之间的关系），并展开为五个知识点。原文定义极其紧凑，逐条照录如下。</p>
+<blockquote><!--pnid:pqVmDEfFIvq7R4KqRwc11h-->GDP 指在某一既定时期一个国家内生产的所有最终物品与劳务的市场价值。<cite><!--pnid:WJDyq5NasgXEIB1laTuySC-->第 23 章 知识点一</cite></blockquote>
+<p><!--pnid:6TpdDIFh3eVO72f72kpRmw-->这个定义里的每一个限定词都在排除某类东西：<strong><!--pnid:MMP4oMmH1StBtUsIrquhmr-->「既定时期」</strong><!--pnid:cylPOWAczBSVwkpMkIHft0-->排除存量，「<strong><!--pnid:yqeftCqqyg5ldhUSGoiH3U-->一国之内</strong><!--pnid:OdWtkKuGAFwkqXciR1TyMT-->」按地理边界而非国籍，「<strong><!--pnid:cOxWurBJL2iBWfjd6UIlxf-->所有</strong><!--pnid:Kxg8swN9VjOJeZDKiUM9kt-->」指市场上合法销售的全部生产，「<strong><!--pnid:pOgIde0CgcafNSEYIRjY7t-->最终</strong><!--pnid:lOhpqxZqndIFYMwCohuLjf-->」排除中间品（避免重复计算），「<strong><!--pnid:EP9CTWhYIxcybRacJp0T2n-->物品与劳务</strong><!--pnid:H7rnZZ8Hha1pThvEaM5Gu1-->」同时含无形服务，「<strong><!--pnid:fQnqaauDZ2fVZ5hBlz5JIv-->生产的</strong><!--pnid:Dy2JSOvqJ5p9tHssBe9Hdk-->」排除二手货转售，「<strong><!--pnid:v02izlFgVsT0h02FSypVz6-->市场价值</strong><!--pnid:rpdkcgy7o4goK9BKAhl5qH-->」按支付价格评价。书中后面的习题几乎全部围绕这几个词设卡。</p>
+<h4><!--pnid:THKHBpWrOEieD5XoGTxBqf-->知识点二：四个组成部分</h4>
+<p><!--pnid:7zgyYtIXd6XvA07sHqfuSc-->GDP 由消费、投资、政府购买、净出口组成。四者的边界有两处最易错：投资包括<strong><!--pnid:YhxDPhfwSBWS0tzZm8TKDS-->企业用于资本设备、存货和建筑物的支出，以及家庭购买新住房的支出</strong><!--pnid:jzJFjwSyKChI8M3rcY3hU9-->（买房算投资，不算消费）；政府购买<strong><!--pnid:tRHFrKSoulNpDiLNVtEwRm-->不包括转移支付</strong><!--pnid:3IVFQPNX6IhE7jbZuFste6-->（社会保障这类支出没有创造最终产品）。</p>
+<p><!--pnid:yJErEiD2GiNiVUqpfUj8l9-->书中对此给了一道专门的题：为什么转移支付不算政府购买？参考答案的逻辑是「GDP 衡量的是一国在特定时间内所生产的最终产品的市场价值，而社会保障之类的转移支付并没有创造任何最终产品」。这句话把定义与核算规则接上了。</p>
+<h4><!--pnid:KXMxnVOiOu2I9bsKAXYTq4-->知识点三、四：名义、真实与平减指数</h4>
+<p><!--pnid:ojGKBZYHZGRMzkIWtbKa2q-->名义 GDP 按现期价格评价，真实 GDP 按不变价格评价，两者之比乘以 100 就是 GDP 平减指数。三者构成一个恒等式，因此任何一年只要知道两个，第三个就能算出来。书中的例题是最好的示范：</p>
+<div class="tbl"><div class="cap"><!--pnid:toNN4MJBWJc9s9a4FqtBDw-->表 2：第 23 章「复习题」第 7 题的参考答案（面包经济，2010 年为基年）</div><table><thead><tr><th><!--pnid:rbL06t25dnDfeeyCKO4i1p-->年份</th><th><!--pnid:5GVCGmOD1TyOpYcWBpOwuX-->名义 GDP（美元）</th><th><!--pnid:LHp3NbUwTKN90Q1SLnBNCz-->真实 GDP（美元）</th><th><!--pnid:okMhKDJuuEeIS62sgeWhBw-->GDP 平减指数</th></tr></thead><tbody><tr><td><!--pnid:F9VfbwZKsMI1F7ylAamrDD-->2010</td><td><!--pnid:oei1qa5QrEUxNzIcQCDeUQ-->100×2 = 200</td><td><!--pnid:wiBS9tgw8eFgOynLUEgkUx-->100×2 = 200</td><td><!--pnid:uuzOvculUEn8mtan6sLTE3-->(200/200)×100 = 100</td></tr><tr><td><!--pnid:fQtSXi979mEO2i7CTgW9Ik-->2011</td><td><!--pnid:ExeVkAlSWGMHkaAHeCBlKM-->200×3 = 600</td><td><!--pnid:xGspZdTqPoX9ymAffaKIfr-->200×2 = 400</td><td><!--pnid:bYLqDqZyqXVuEZvz8MrKSa-->(600/400)×100 = 150</td></tr></tbody></table></div>
+<p><!--pnid:IAIhpynLqq4gMkVFPJd1hI-->这道题的价值在于它同时演示了三件事：产量翻倍、价格上涨 50%，结果是<strong><!--pnid:Yfgxyws1aoV9Oh0ItqQF0h-->名义 GDP 涨 200%、真实 GDP 涨 100%、平减指数涨 50%</strong><!--pnid:FRiwCxsclNC6o0joboExIp-->。三个百分比各不相同，而只有真实 GDP 反映生产能力的变化。这正回答了「为什么判断经济福利要用真实 GDP 而不是名义 GDP」。</p>
+<h4><!--pnid:g9MgbpBbN0ofvVSALYwZwi-->知识点五：GDP 与福利</h4>
+<p><!--pnid:XLutfEBrKh54MKJKxn43ss-->书中的表述是平衡的：GDP 是经济福利的一个良好的衡量指标，因为人们偏好高收入；但它不是完美指标，<strong><!--pnid:iKqc9CLOcEBafLhgldLMiJ-->没有衡量清洁环境的价值、社会的公平、收入分配状况等</strong><!--pnid:UWPAXYL4gd7r0RUCQRMb4u-->。习题里还追问「举出一个增加了 GDP 但并不合意的例子」，参考答案是「为了增加 GDP 而造成环境污染」。</p>
+<p><!--pnid:af8YFbxVKLagmz8aVvWf6T-->这一问一答看似简单，实际上划定了整本宏观分册的态度：<strong><!--pnid:dCR26FXimjDpxKyUN8QYSJ-->GDP 是手段的度量，不是目的的度量</strong><!--pnid:JXHZ4Yi0SNpzN5dXPLmrsB-->。后面第 24 章要处理「生活费用的衡量」，第 28 章要处理失业，第 36 章要处理政策争论——都在同一个问题域里：用什么指标判断一个经济好不好。</p>
+<div class="note warn"><div class="nt"><!--pnid:5Tq8RIVN20eypoaIjkIsac-->残缺提示</div><p><!--pnid:y01QtCJnWZAXwHl8LHa38M-->第 23 章的【习题解析】在本文件中止于「问题与应用」第 6 题（美国 GDP 数据表题），其后的题目与整节【补充训练】均未包含在源文件中。【学习精要】部分是完整的。</p></div>
+</section>
+<div class="partist" id="part3"><div class="pn"><!--pnid:MGTxRjSJdDD8xcOhJRzlP5-->03</div><h2><!--pnid:pY6o3swqd8LaDKttcXgEe6-->第 24–36 章：仅有目录的十三章</h2><p class="pd"><!--pnid:7MXGz6U6iaeVe466dHYei3-->下面三节按原书目录顺序列出全部章名与三段式小节，逐项标注【源文缺失】。这里没有任何知识点被补写。</p></div>
+<section class="sec" id="ch24to28">
+<div class="kicker"><!--pnid:lOnWEY8WytlUtySSCskNDx-->第 24–28 章 · 04</div>
+<h3><!--pnid:M79ATGbTklKP4g3dkY7RCK-->价格、增长、金融与失业</h3>
+<p class="dek"><!--pnid:xjZKaYaTDgoxgAqkYHQwmf-->从「怎么算物价」到「为什么有人找不到工作」，五章的标题构成一条清晰的递进。</p>
+<p><!--pnid:CG4gH7fMnkUEUNNfjsXbQh-->原书目录在第 23 章之后依次列出五章。每一章在三段式模板下都包含【学习精要】【习题解析】【补充训练】三节，这一点从目录的重复结构中可以直接确认：</p>
+<div class="tbl"><div class="cap"><!--pnid:G8AYqnDf2tM9TDwFnnOAPN-->表 3：第 24–28 章目录与状态</div><table><thead><tr><th><!--pnid:qQowCVAf2BQXtkLoUIHdXr-->章</th><th><!--pnid:MRfYzmBnYktIMnnlJzEO8w-->章名（据目录）</th><th><!--pnid:k7EQarwdMH3JpQik5eK0U4-->正文状态</th></tr></thead><tbody><tr><td><!--pnid:32ALYyu0vuwOxMsDBrDicx-->第 24 章</td><td><!--pnid:KG5DBJ8kTCHVG3SPc83OJt-->生活费用的衡量</td><td><!--pnid:7Bw6voSCtUKPrtw99tSMwY-->【源文缺失】</td></tr><tr><td><!--pnid:e55w1fDeyj0KiJboVkdOgI-->第 25 章</td><td><!--pnid:Oc7BPdwZmJTUzaPlCQofZq-->生产与增长</td><td><!--pnid:OkwO7T8nRkEcQ7si2BxOkB-->【源文缺失】</td></tr><tr><td><!--pnid:VOP0Pa1T8pYfCH86bixgyi-->第 26 章</td><td><!--pnid:5ReJYNM1ZSf8XA5b9cEPSi-->储蓄、投资和金融体系</td><td><!--pnid:O5lrGkmgW4TVzi02jmfOlP-->【源文缺失】</td></tr><tr><td><!--pnid:F59Cr48Oj7xG2NC6u8XGMI-->第 27 章</td><td><!--pnid:EnZjMR62pyaGCJLWQ1FLpP-->基本金融工具</td><td><!--pnid:arCB4IN1mWwhuc1u4WedlI-->【源文缺失】</td></tr><tr><td><!--pnid:XO6vayT8iXTIDHgbQFvkwB-->第 28 章</td><td><!--pnid:k07Sxykl72xORByDTO7PNB-->失　业</td><td><!--pnid:CyUYiIf0ZKsouM0c0xTtEA-->【源文缺失】</td></tr></tbody></table></div>
+<p><!--pnid:cDuNF8HE0BlaAw1p8KTsRL-->这五章的章名本身构成一个可读的顺序：先解决「价格怎么变」（生活费用的衡量），再谈「产出怎么长」（生产与增长），然后进入「钱从哪来」（储蓄、投资和金融体系、基本金融工具），最后落到「人往哪去」（失业）。</p>
+<p><!--pnid:a0jkhI9DgMdcyEyk0iq4k4-->上述推断仅基于章名的字面含义，<strong><!--pnid:qeU3Nj1ybStfh83f2Ci3Dv-->不构成对各章具体内容的描述</strong><!--pnid:85wEnRnnx5EaXVOc49fqlh-->。各章的【学习精要】知识点、习题与补充训练在原书中存在，但在本地文件中缺失。需要使用时请查阅纸质版或其他完整电子版。</p>
+<div class="note warn"><div class="nt"><!--pnid:xw7GERYKbKzecNhYHfpS82-->缺口</div><p><!--pnid:D5K0xBfmHiDuCKwJu55GpK-->第 24–28 章共 5 章正文缺失，按全书三段式结构估算，缺失量约占本书正文的大部分。</p></div>
+</section>
+<section class="sec" id="ch29to32">
+<div class="kicker"><!--pnid:ni1znL22lQhwMe9lu2Ljro-->第 29–32 章 · 05</div>
+<h3><!--pnid:ApyNVVmAJrSQJZJFtxG92c-->货币、通胀与开放经济</h3>
+<p class="dek"><!--pnid:b5q9xJHs1sveEF2HQbDtOZ-->四章，两个主题：钱是什么，以及一国如何与外部世界打交道。</p>
+<div class="tbl"><div class="cap"><!--pnid:lXOF6o62cfxTwuog8m2YLN-->表 4：第 29–32 章目录与状态</div><table><thead><tr><th><!--pnid:vT8hGIafuw9GY54GD0Bt7F-->章</th><th><!--pnid:S3ffHHsSp7q6wZqZ6wlElx-->章名（据目录）</th><th><!--pnid:Hl5tjZHAteuJhCNWiGDk6I-->正文状态</th></tr></thead><tbody><tr><td><!--pnid:Zmub6IwgHl0lWHlBOQsaSb-->第 29 章</td><td><!--pnid:8nPm8AWigujlbBNxbeXf29-->货币制度</td><td><!--pnid:DmiOybIQSjVrGnVxae9P8t-->【源文缺失】</td></tr><tr><td><!--pnid:xuYGnpVs6XyhV1ULva6vzy-->第 30 章</td><td><!--pnid:JAMXDsGew8jRBfjhzzhXUK-->货币增长与通货膨胀</td><td><!--pnid:7GNCbxwb4ply5ha9WstN3f-->【源文缺失】</td></tr><tr><td><!--pnid:xVGqUD3wkDdndjC4Kavxnw-->第 31 章</td><td><!--pnid:sKuHm0p063JyRr8zL6fgIZ-->开放经济的宏观经济学：基本概念</td><td><!--pnid:G3BrphZZtYuIj5QFRQXMW6-->【源文缺失】</td></tr><tr><td><!--pnid:XjlhDtN9SCqHf5H2VL5YGA-->第 32 章</td><td><!--pnid:PuiWZ0BCOuXePmzFEV8HRd-->开放经济的宏观经济理论</td><td><!--pnid:zRHfShuiAP4QC1Q6MOjCgW-->【源文缺失】</td></tr></tbody></table></div>
+<p><!--pnid:nToypvwFIlb0DrRUeawHSB-->这四章的排列有一处值得注意的结构信号：第 31 与第 32 章用了「基本概念」与「宏观经济理论」的区分。这种命名方式通常意味着前一章建立术语与恒等式，后一章才展开模型——<strong><!--pnid:x4SJpZHx5zO4isoW3Oaev2-->先定义，再建模</strong><!--pnid:GWIH8h817Zu2oT3ee0G8Rv-->，与第 23 章先给 GDP 定义再给平减指数计算是同一种教法。</p>
+<p><!--pnid:QoaEjcIoX0CGTfaV7eNnde-->同样，上述只是对章名命名方式的结构观察，不涉及任何具体知识点。四章的正文、知识点、习题与补充训练在本地文件中全部缺失。</p>
+</section>
+<section class="sec" id="ch33to36">
+<div class="kicker"><!--pnid:AKxeMJEvK9fL13KTi8ni3k-->第 33–36 章 · 06</div>
+<h3><!--pnid:SGDS9fRfxVe8wYmkEMRIHf-->总供需、政策与五个争论</h3>
+<p class="dek"><!--pnid:ws2y7xkK9tMB2XstVAC9Lb-->全书收尾：先给模型，再给政策工具，最后承认分歧。</p>
+<div class="tbl"><div class="cap"><!--pnid:8hM6aJO6l0Kw40UfDyVUlV-->表 5：第 33–36 章目录与状态</div><table><thead><tr><th><!--pnid:gjuilPODFEYgT2R4DJRYrC-->章</th><th><!--pnid:y2iEbNaibBmvsBUPFEELAy-->章名（据目录）</th><th><!--pnid:juEQoSembGwlbVK9h21L2p-->正文状态</th></tr></thead><tbody><tr><td><!--pnid:IjTN81Im9gQj6PhSaypeEZ-->第 33 章</td><td><!--pnid:izvVd4X1flQNLvfAlDhx80-->总需求与总供给</td><td><!--pnid:GdVmcPg1dtE3t5b00bxj7L-->【源文缺失】</td></tr><tr><td><!--pnid:HRhZfZbcKZpG21KuvhOTtO-->第 34 章</td><td><!--pnid:cozTohp0WFvqTkaK2Oh1aP-->货币政策和财政政策对总需求的影响</td><td><!--pnid:ZKb5GdvuSaUFOoIQ2ABppM-->【源文缺失】</td></tr><tr><td><!--pnid:4LKel7My7jUJDa4i1lBzId-->第 35 章</td><td><!--pnid:X1YAHgkiFvVMnTOE0wKunR-->通货膨胀与失业之间的短期权衡取舍</td><td><!--pnid:E9dpLdqRvSBt5NmyAUcRK9-->【源文缺失】</td></tr><tr><td><!--pnid:ypMVgZ8AwkeFBKBerOFe98-->第 36 章</td><td><!--pnid:cECMam3NXYmmPO4d0JSROq-->宏观经济政策的五个争论问题</td><td><!--pnid:zVuyGa99GEH2gW3MXp9tuF-->【源文缺失】</td></tr></tbody></table></div>
+<p><!--pnid:wcsbQhN63ZM29q7vBzoLXu-->这四章的次序与微观分册第 22 章「微观经济学前沿」的处理方式相似：先给完整的分析框架（总需求与总供给），再给两类政策工具（货币与财政），再处理一个短期权衡（通胀与失业），最后以「五个争论问题」收束。</p>
+<p><strong><!--pnid:qH4Ewdzwi7gVOmZWBn7aQk-->以「争论问题」作为全书最后一章，这个安排在教科书里是有讲究的</strong><!--pnid:YQ0FAb46vps9quV7H0maRb-->：它等于承认前面的模型不能给出唯一答案，必须交回读者判断。这与该书前言里区分重要级别、标注难度级别的做法一致——都是把「不确定性」明确标出来，而不是用结论掩盖它。</p>
+<p><!--pnid:rmyMMAu8gc4XWvmKwuBgsI-->第 33–36 章的正文、知识点、习题与补充训练，在本地文件中全部缺失。本文不对其内容作任何描述。</p>
+</section>
+<div class="partist" id="part4"><div class="pn"><!--pnid:H3OsU6WM1UDleX1N8RXKmm-->04</div><h2><!--pnid:nKCclUWFfdwcHBwtiGbbFX-->拿到这份残缺文本后怎么办</h2><p class="pd"><!--pnid:8IJ1WG3S7JJvKSRJ24UyKL-->三条可行路径，以及一条不可行的。</p></div>
+<section class="sec" id="howto">
+<div class="kicker"><!--pnid:0p0dXRyRrpVuG706eIkzJ2-->建议 · 07</div>
+<h3><!--pnid:SdkRcq364EJWZ84gSTlqJB-->缺口清单与三条补全路径</h3>
+<p class="dek"><!--pnid:v1w5KdgIi01K6nFN3TR0yV-->先把可用的部分榨干，再决定补哪里。</p>
+<div class="tbl"><div class="cap"><!--pnid:KacD5qV0Cq0sOSbYELe5XN-->表 6：缺口清单</div><table><thead><tr><th><!--pnid:NzX69lmvL56EdO90EzDxDZ-->项目</th><th><!--pnid:0yKuUbs0E8v6wcGHnJmK9U-->数量</th><th><!--pnid:ngkvRAGJf9FrlvwoiDU7Ls-->状态</th><th><!--pnid:iHmDp7oXLZ3LyG1J38qDFt-->建议</th></tr></thead><tbody><tr><td><!--pnid:4FNYBw8TajYRrjepmWtUAT-->第 23 章 学习精要</td><td><!--pnid:v8SzCDtu94t5a4wdGynDJr-->5 个知识点</td><td><!--pnid:scKcS84A1XJvPLaqRTllBX-->完整</td><td><!--pnid:NznpZsdHxv1an5vTJQtd8W-->直接精读，可独立使用</td></tr><tr><td><!--pnid:teJVASSpsFNQ4JwjEpE4ER-->第 23 章 习题解析</td><td><!--pnid:tEK9DDODSLMFpmRSVvoCWs-->复习题 8 题 + 问题与应用前 6 题</td><td><!--pnid:sVbBZA7z0FYtqyBGNwEg5M-->部分</td><td><!--pnid:SyVkSgbz3TnmhzCw1lgp27-->可做，但末尾题目缺失</td></tr><tr><td><!--pnid:9xDLpMaPKl0RhA6IDw2OdD-->第 24–36 章</td><td><!--pnid:y5xDUevfJK6YgKpHSs4tbd-->13 章</td><td><!--pnid:LR9N1l1Dyu9Q55tfcRQ56Y-->全部缺失</td><td><!--pnid:LkkAcc6hTkx7ZWS52QyJdV-->需换完整版或纸质书</td></tr><tr><td><!--pnid:aPyX9kfL4DZgaDIL01KHci-->附录知识点列表</td><td><!--pnid:NBuhYFuIJEWbxxSdCN7t5m-->1 节</td><td><!--pnid:guGKr5lYPhnMg4unb0whlb-->缺失</td><td><!--pnid:JMO5eMLUlDXzaoPCYlsjSh-->需换完整版</td></tr></tbody></table></div>
+<p><strong><!--pnid:NKmU6Q7ywGVAXJk21Lz2Vi-->路径一：只补正文，不补习题。</strong><!--pnid:0r8qU1HvAjSzFzEMuVjjJZ-->第 23 章已经把「定义—计算—评价」这套框架完整演示了一遍。如果目的是理解宏观经济学怎么思考，读这一章加上教材对应章节，比零散地补十三章的知识点更有效。</p>
+<p><strong><!--pnid:pq9BgjX5hc83WPJEJ8xWtc-->路径二：换一个完整版本的同一本书。</strong><!--pnid:zCwpti9c1oqwrqfnivi1KI-->本书 2010 年 7 月第 1 版，定价 22.00 元，ISBN 978-7-5642-0810-3/F·0810，可据此定位。同一编者的微观分册（2010 年 8 月第 1 版，ISBN 978-7-5642-0825-7）在本地是完整的，两册版式与结构一致，可作模板参考。</p>
+<p><strong><!--pnid:ZRchWIFF1IJh2Dw5ce7drv-->路径三：直接用曼昆原教材补。</strong><!--pnid:5GkSmDOJSnwNgjgVKJ3zHQ-->辅导书的所有「学习精要」都来自教材对应章节的压缩。缺了辅导书，损失的是检索效率，不是知识本身。</p>
+<p><strong><!--pnid:QQMib8yaSMiKt7Qw8nUGml-->不可行的路径：拿别的书的笔记来填。</strong><!--pnid:7gY3gTV8DA9EpCE0fAeAQE-->不同的辅导书对同一章的知识点切分方式不同，星级标注体系也不同。混用会让「重要级别」这个本来有用的信号失效。如果确实用了其他资料，务必在笔记上标明来源，不要把两套体系混成一套。</p>
+<div class="note warn"><div class="nt"><!--pnid:fEqb6Jr1RblSPaleX5khx8-->最后提醒</div><p><!--pnid:g82zoerx9uL67zUL7sahtp-->本文档第 24–36 章的所有小节都只有章名与状态标注，没有内容。如果你在别处看到基于本书的这些章节做「知识点梳理」而又没有纸质原件，其可靠性需要打问号。</p></div>
+<div class="pull"><!--pnid:5lomDf0auIVj4CxwMrCsYy-->本书每一章可划分为三大部分：学习精要、习题解析、补充训练。<span><!--pnid:qYhUq3kmAJDcniaY1aX4S1-->该书【前言】</span></div>
+</section>
+<section class="sec" id="template">
+<div class="kicker"><!--pnid:tdo0AKZ5vZaPXtWzT8lu0Y-->方法 · 08</div>
+<h3><!--pnid:a3tpovKZ0f1xnqDFtasSHi-->把第 23 章当模板，复制到缺失的十三章</h3>
+<p class="dek"><!--pnid:ddSZhvdzQ6vEWysbt9EGyM-->第 23 章唯一完整，正因如此它是唯一可以当样品拆的。这五步拆完，缺的章也能自己补。</p>
+<p><!--pnid:w3rKtfPhinH26O3kyaxfZ8-->第 23 章的【学习精要】不是知识点罗列，它有明确的推进顺序。把这个顺序抽出来，就是一份可以套用到第 24–36 章的模板：</p>
+<div class="tbl"><div class="cap"><!--pnid:kyqo1omIQ8HdWLQHqRWheu-->表 7：从第 23 章反推出的五步模板</div><table><thead><tr><th><!--pnid:G42VTqmmMomwYUOEY7Ys9C-->步骤</th><th><!--pnid:rwHigE4tE9HqJrAxIKVTJL-->第 23 章的做法</th><th><!--pnid:BgfwdxxOXdUDioEkIWfHcR-->移植到其他章时做什么</th></tr></thead><tbody><tr><td><!--pnid:GJgiYZWEwNPBe4s6qKeMvr-->① 给定义</td><td><!--pnid:omgiGh7v9peynbOB4XcbQc-->先给 GDP 的完整定义，逐个限定词都算进去</td><td><!--pnid:qg8e03I72VKwYJ5xOE97Jr-->抄下原句，标出每一个限定词各自排除什么</td></tr><tr><td><!--pnid:UjduLVQexkQvTFupjLZr4K-->② 拆组成</td><td><!--pnid:65gT4XbCje0YAonZtrOUJi-->消费、投资、政府购买、净出口，逐项划边界</td><td><!--pnid:kYL4F1pc4kiYexCyW8Q7NU-->找出该章核心指标的构成项，特别记边界项（如转移支付）</td></tr><tr><td><!--pnid:0tgjnQHrFDBjtaqiPKAVSo-->③ 建换算</td><td><!--pnid:yrfH9mDVUhDVgBh60eIlSf-->名义 / 真实 / 平减指数的三者恒等式 + 例题</td><td><!--pnid:vtI1xVSaX60sDOjza7ln7w-->找该章的恒等式或会计式，自己换一组数字算一遍</td></tr><tr><td><!--pnid:soBSq3jAI58gS4zzjRLfzh-->④ 连福利</td><td><!--pnid:XMOgWB2i1RAiPfSCwRHUir-->回答「这个指标能否代表福利」</td><td><!--pnid:JUfnOeRt0osiIJ96HkdR9w-->问一句：这个变量高了好不好？在什么条件下不好</td></tr><tr><td><!--pnid:sYG6oDRJbTalgXjINSkqf2-->⑤ 找错点</td><td><!--pnid:MRwdT6B1u06zEcCeDDwpWF-->用习题把限定词逐个设卡</td><td><!--pnid:9to2BtaekvNNycqM0CEaBF-->做复习题，凡是卡住的，回去看是哪一步没站稳</td></tr></tbody></table></div>
+<p><!--pnid:mjEW82HcesDl1ssgbMSwLr-->这五步不需要教材也能走完前三步——<strong><!--pnid:ZvvQ8AdcdkLNWdST6mfmUb-->章名已经提示了核心指标</strong><!--pnid:KZ18gkQy2j2xPdyu6H6WUi-->。例如第 24 章「生活费用的衡量」，核心指标是物价指数，那么第①步要定义的是它、第②步要拆的是「篮子」、第③步要处理的是不同年份的可比性、第④步要问的是「指数上涨是否等于生活变差」、第⑤步则是找替代偏差之类的经典问题。</p>
+<p><!--pnid:jtjVSNovgT0NrGwPDksYeV-->必须说清边界：<strong><!--pnid:poTg3ckeRce4xMMdl6Ik3C-->上面这一段是以第 24 章的章名为起点做的推演，不是该章内容</strong><!--pnid:w7Lf14k0m2fBn8CwDMppnj-->。真正的知识点划分、星级标注、习题与参考答案，只有原书才有。用这个方法是为了让你在读不到原书时仍有一个可操作的自学路径，而不是为了替代它。</p>
+<div class="note warn"><div class="nt"><!--pnid:bRmWsreSFxU61lUDuPMi5A-->提醒</div><p><!--pnid:4TByYlAiSfkA6ZUCL3P3Bj-->如果按这个模板自己整理笔记，建议在每页顶部写一行「来源：自建推演，非原书精要」。半年后回头看，这一行能救你一次误信。</p></div>
+<p><!--pnid:XxIwGyJ1B3pkkmdVz9ZvI2-->最后一句实话：这份 6,399 字符的文本，作为「书」是不合格的，但作为「一份完整的第 23 章 + 一份可用的全书骨架」，它比一份四平八稳却什么都没讲清的摘要更有用。缺口标在那里，补不补、怎么补，交给你判断。</p>
+</section>
+<div class="notes-box">
+<h2><!--pnid:60U1pmFI9IBqcMpgWwAZkf-->关于这份文本</h2>
+<p><!--pnid:wL6g4pEvVW52qiUE6wrzmo-->本文档基于本地 EPUB《曼昆〈经济学原理：宏观经济学分册〉(第5版) 学习精要·习题解析·补充训练》（mankiw-macro-5e-study-guide.epub）撰写。该文件抽取文本仅 6,399 字符，为残缺文件：目录完整（第 23–36 章 + 附录），正文仅含前言与第 23 章（学习精要完整，习题解析至「问题与应用」第 6 题中断）。</p><p><!--pnid:WXwjo0pRz4exZaP1ZcGCbf-->凡标注【源文缺失】的章节，仅保留原书目录中的章名与三段式小节名，<strong><!--pnid:hdcSptc7nH3rSqHvjZ47Vd-->未编写任何知识点、页码或习题内容</strong><!--pnid:97LF8z1ChBa8zmuJdEkYPn-->。所有未被源文支持的描述均已省略。</p><p><!--pnid:a8fj0saoDuWuoltbMQXTEm-->全文 8 节。第 23 章内容全部来自源文；第 24–36 章与附录为骨架，缺口清单见表 1；第 8 节的方法推演已明确标注为自建，非原书内容。</p>
+</div>
+<div class="foot"><span><!--pnid:LQCxDSMyKqzLIBPfeC4YEZ-->曼昆宏观·骨架版导读</span><span><!--pnid:bhbdILjEm3Ff8AMmY5BvLG-->共 8 节 · 含源文缺失标注</span></div>
+</div>
+<div class="top" id="toTop"><!--pnid:kAllCvsxneLttQBl1MZ4hv-->↑</div>
+<script>
+(function(){
+  var bar=document.getElementById('pg');
+  function up(){var h=document.documentElement;
+    var p=(h.scrollTop||document.body.scrollTop)/((h.scrollHeight-h.clientHeight)||1);
+    bar.style.width=(p*100).toFixed(2)+'%';}
+  window.addEventListener('scroll',up,{passive:true});up();
+  document.getElementById('toTop').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>

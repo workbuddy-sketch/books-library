@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>曼昆《经济学原理》微观分册·学习精要 · 长文</title>
+<meta content="曼昆《经济学原理：微观经济学分册》（第5版）配套辅导书全景导读：22 章 + 附录，逐章知识点地图与习题星级体系的使用方法。" name="description">
+<style>
+:root{
+  --paper:#fbf9f4; --ink:#1d1c1a; --ink-soft:#4a4741; --rule:#d8d2c4;
+  --accent:#8c2f1f; --accent-soft:#f0e4dd; --card:#fffdf8; --muted:#847e72;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Source Han Serif SC","Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+  font-size:17px;line-height:1.95;letter-spacing:.01em}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:99;transition:width .1s linear}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px 120px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(140,47,31,.28)}
+a:hover{border-bottom-color:var(--accent)}
+/* 封面 */
+.cover{padding:96px 0 54px;border-bottom:1px solid var(--rule);margin-bottom:56px;text-align:center}
+.cover .series{font-size:12.5px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase;margin-bottom:26px}
+.cover h1{font-size:44px;line-height:1.3;margin:0 0 14px;font-weight:600;letter-spacing:.02em}
+.cover .sub{font-size:19px;color:var(--ink-soft);margin:0 0 22px;font-weight:400}
+.cover .byline{font-size:14.5px;color:var(--muted);letter-spacing:.06em}
+.cover .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;
+  font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+/* 前言 */
+.lead{font-size:18.5px;line-height:2.05;color:var(--ink-soft)}
+.lead p{margin:0 0 20px}
+.lead p:first-child::first-letter{font-size:52px;float:left;line-height:.92;padding:6px 10px 0 0;color:var(--accent);font-weight:600}
+/* 目录 */
+.toc{margin:56px 0 0;padding:30px 28px;background:var(--card);border:1px solid var(--rule)}
+.toc h2{font-size:13px;letter-spacing:.3em;color:var(--muted);margin:0 0 22px;font-weight:500}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:none}
+.toc .part{margin:18px 0 6px;font-size:12px;letter-spacing:.22em;color:var(--accent);border-top:1px dotted var(--rule);padding-top:12px}
+.toc .part:first-child{border-top:0;padding-top:0;margin-top:0}
+.toc li.item{display:flex;gap:12px;font-size:15.5px;padding:3px 0}
+.toc li.item .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px;min-width:22px}
+.toc li.item a{border-bottom:0}
+.toc li.item a:hover{color:var(--accent);border-bottom:1px solid var(--accent)}
+/* 部分扉页 */
+.partist{margin:96px 0 40px;padding-top:34px;border-top:2px solid var(--ink)}
+.partist .pn{font-size:76px;line-height:1;color:var(--accent-soft);font-weight:600;letter-spacing:-.02em}
+.partist h2{font-size:29px;margin:6px 0 12px;font-weight:600}
+.partist .pd{font-size:15.5px;color:var(--ink-soft);line-height:1.9;margin:0;max-width:62ch}
+/* 章节 */
+section.sec{margin:0 0 62px;scroll-margin-top:26px}
+.sec .kicker{font-size:11.5px;letter-spacing:.26em;color:var(--accent);margin-bottom:10px;text-transform:uppercase}
+.sec h3{font-size:25px;line-height:1.45;margin:0 0 8px;font-weight:600;letter-spacing:.01em}
+.sec .dek{font-size:15px;color:var(--muted);margin:0 0 26px;line-height:1.8}
+.sec p{margin:0 0 19px}
+.sec h4{font-size:17.5px;margin:34px 0 12px;font-weight:600;letter-spacing:.02em}
+.sec h4::before{content:"";display:inline-block;width:16px;height:2px;background:var(--accent);vertical-align:.32em;margin-right:9px}
+/* 引用 */
+blockquote{margin:26px 0;padding:2px 0 2px 22px;border-left:3px solid var(--accent);
+  font-size:18px;line-height:1.95;color:#332f2a}
+blockquote cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:var(--muted);letter-spacing:.04em}
+/* 提示块 */
+.note{margin:26px 0;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink-soft)}
+.note .nt{font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:7px;font-weight:600}
+.note p{margin:0;font-size:15.5px;line-height:1.85;color:var(--ink-soft)}
+.note.warn{border-left-color:var(--accent);background:#fdf5f1}
+/* 列表 */
+ul.pts{margin:0 0 20px;padding-left:0;list-style:none}
+ul.pts li{position:relative;padding-left:22px;margin-bottom:11px;font-size:16px}
+ul.pts li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+ol.pts{margin:0 0 20px;padding-left:22px}
+ol.pts li{margin-bottom:10px}
+/* 表格 */
+.tbl{margin:30px 0;overflow-x:auto}
+.tbl .cap{font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin-bottom:9px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;background:var(--card)}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;color:#fff;background:#2f2b26;font-weight:500;white-space:nowrap}
+tbody tr:nth-child(even){background:#f7f4ec}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 数字卡 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:30px 0}
+.stat{padding:18px 16px;background:var(--card);border:1px solid var(--rule);text-align:center}
+.stat .v{font-size:30px;font-weight:600;color:var(--accent);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:.05em}
+/* 图书卡 */
+.books{display:grid;gap:14px;margin:28px 0}
+.bk{padding:18px 20px;background:var(--card);border:1px solid var(--rule)}
+.bk .t{font-size:17px;font-weight:600;margin-bottom:4px}
+.bk .m{font-size:13px;color:var(--muted);letter-spacing:.03em}
+.bk .d{font-size:14.5px;color:var(--ink-soft);margin-top:8px;line-height:1.8}
+/* 引语条 */
+.pull{margin:36px 0;padding:26px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  text-align:center;font-size:21px;line-height:1.8;color:#2b2823}
+.pull span{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.12em;margin-top:12px}
+/* 图 */
+figure{margin:34px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--rule)}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.04em;line-height:1.7}
+/* 脚注 */
+.notes-box{margin-top:80px;padding-top:28px;border-top:2px solid var(--ink);font-size:14px;color:var(--ink-soft)}
+.notes-box h2{font-size:13px;letter-spacing:.26em;color:var(--muted);font-weight:500;margin:0 0 16px}
+.notes-box p{margin:0 0 9px;line-height:1.8}
+.foot{margin:70px 0 0;padding-top:24px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.top{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border:1px solid var(--rule);
+  background:var(--card);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;
+  font-size:15px;cursor:pointer;border-radius:2px}
+.top:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:640px){
+  body{font-size:16px}
+  .cover{padding:64px 0 40px}.cover h1{font-size:31px}.cover .sub{font-size:16px}
+  .partist .pn{font-size:58px}.partist h2{font-size:23px}
+  .sec h3{font-size:21px}blockquote{font-size:16.5px}.pull{font-size:18px}
+  .wrap{padding:0 18px 96px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<header class="cover">
+  <div class="series"><!--pnid:4LM6ywoQQgegwtZadh8HYs-->书籍长文 · 单文件阅读版</div>
+  <h1><!--pnid:6mwNGMGH0JhNAOWbsWJZ5H-->曼昆《经济学原理》微观分册·学习精要</h1>
+  <p class="sub"><!--pnid:rLCoNGtbODlxdB3uM4uwMf-->第 5 版 学习精要·习题解析·补充训练</p>
+  <div class="byline"><!--pnid:Jw9xiQ5GtDD8X1ujM13Xx5-->翔高教育经济学教学研究中心 编</div>
+  <div class="meta"><span><!--pnid:K4tDfKDEcZHEqbGrig3cIj-->上海财经大学出版社 · 2010 年 8 月第 1 版</span><span><!--pnid:sxNIuCW2Z6lCvTujJF1rxv-->源文 203,179 字符</span><span><!--pnid:mxTJ5kmefOXhFW7htI3Eyu-->22 章 + 附录知识点列表</span><span><!--pnid:6AACUUWfkh2BYLCd5jBom5-->生成于 2026-10-30</span></div>
+</header>
+<div class="lead">
+<p><!--pnid:WCOCCkd17O9AUOhia85feK-->这不是曼昆的原教材，而是配着教材用的一本「解题册」。全书结构极其规整：每一章都切成三块——<strong><!--pnid:XsmwxFqg6OXzaPvFcWgrDE-->【学习精要】</strong><!--pnid:BxYrjPC3KYSVWV2oIAnvzM-->（学习重点、知识脉络图、理论精要，按「知识点一、二、三……」排列）、<strong><!--pnid:iKDAnH8UC6Cett9HS91fs4-->【习题解析】</strong><!--pnid:8ZYD590PXfWwv1ZxDr7sQr-->（复习题 + 问题与应用，逐题给出参考答案、考查要点与星级）、<strong><!--pnid:xwxmMGFqHgzxasElu2xIwn-->【补充训练】</strong><!--pnid:PUhrPfrzFl9Zj8i04m9fZs-->（补上教材课后题没覆盖到的重难点）。最后附一张「知识点列表」，把知识点与练习题编号一一对应。</p>
+<p><!--pnid:y1B6cijaw9QUvGqsuIqJ26-->这种规整有代价：它不适合当教材读。一个章节能压到 6000–10000 字，靠的是把推导全省掉、只留结论。但它有一个原教材没有的好处——<strong><!--pnid:7jeald1WRI2yIEWRL6USQ2-->它把「考什么」和「多难」标在了每道题上</strong><!--pnid:u9AUZirDkcWCSLDrqGCu9x-->。编者在前言里说明了星级规则：重要级别看两个因素（历年考研试题中该知识点出现的频率、该知识点对理解其他知识点的协助价值），难度级别分三级：☆ 考查记忆，☆☆ 考查运用知识思考，☆☆☆ 考查结合复杂社会问题或融会贯通前后知识点。</p>
+<p><!--pnid:2vNgXnBRJS4nmvDHUGJB4l-->所以读这本书的正确姿势不是从头读到尾，而是<strong><!--pnid:Nauf06fXQJOV1CMb5MsQra-->先看精要建骨架，再用星级决定做题顺序，最后用附录索引回查盲点</strong><!--pnid:ZPil3GKpnDd8LrSxDXFCu6-->。下面十二节按这个顺序组织：前三节讲这本书怎么用，中间八节把 22 章压成七组，最后两节讲习题与附录。</p>
+</div>
+<div class="toc"><h2><!--pnid:vNNTmf1tm6k0cNJZLjRSxD-->目录</h2><ol>
+<li class="part"><!--pnid:pYsCSTP5QIbG5Zb38qxLwx-->用法</li>
+<li class="item"><span class="n"><!--pnid:ejkWLBqlbPlLrw04BxATcJ-->01</span><a href="#what"><!--pnid:s4TeEW0AI6pWmsnrgWnMkE-->一本「三件套」结构的辅导书</a></li>
+<li class="item"><span class="n"><!--pnid:p4K6XS2QRu37SAcoDPf35V-->02</span><a href="#star"><!--pnid:33JKpBwx4ZJLVwEZhS4BOC-->两套星级：一个管优先级，一个管难度</a></li>
+<li class="part"><!--pnid:rpAPIFCkv4qFyeUoY8gwjZ-->工具层与机制层</li>
+<li class="item"><span class="n"><!--pnid:jv0BE4Xz9rsB0YaGrPq3g6-->03</span><a href="#ch1to3"><!--pnid:N34A8jzYSZS5es8F0tM0ac-->十大原理、经济模型与比较优势</a></li>
+<li class="item"><span class="n"><!--pnid:PvrfZCabay1kWCPxbKduNJ-->04</span><a href="#ch4to6"><!--pnid:NVtDIHwifPOtxwIfpCbddh-->供给、需求、弹性与政府干预</a></li>
+<li class="part"><!--pnid:XXAgcArQAt3ChyHbpynaQ6-->评价层</li>
+<li class="item"><span class="n"><!--pnid:CIrRfhs3XPel6CKmQ7VTJd-->05</span><a href="#surplus"><!--pnid:Uf4mtyrEDqEjmpGqDGq9sU-->消费者剩余、生产者剩余与无谓损失</a></li>
+<li class="item"><span class="n"><!--pnid:UeIrDLWMW6yycMMLile50J-->06</span><a href="#externality"><!--pnid:KfxgfUTQSPwunawXUwhmDq-->外部性、公共物品与税制设计</a></li>
+<li class="part"><!--pnid:g9RZY9scWEIjBdo4wItV9h-->市场结构层</li>
+<li class="item"><span class="n"><!--pnid:msO99BhQJ1NkNBZqfUWHqv-->07</span><a href="#cost"><!--pnid:BRjVXuyO2Kiflh7UIu67EI-->成本的定义与竞争市场</a></li>
+<li class="item"><span class="n"><!--pnid:TVI8dXchtIBxNtDNPGDagr-->08</span><a href="#monopoly"><!--pnid:D5vCE7qRJfeA88ng8NcvLn-->垄断、垄断竞争与寡头：三种不完全竞争</a></li>
+<li class="part"><!--pnid:4Qt366dVadpoAqM06cbA7b-->分配与个体</li>
+<li class="item"><span class="n"><!--pnid:I89srvm4rWXB6Lc3ACk9QN-->09</span><a href="#factor"><!--pnid:muwpa5SZ3IfIjSkzIEmulu-->要素市场、歧视与贫困</a></li>
+<li class="item"><span class="n"><!--pnid:wieu9Tme7K5qchdGmZrKEq-->10</span><a href="#choice"><!--pnid:OMTGbEY2slexVcCV9trbjE-->消费者选择理论与微观前沿</a></li>
+<li class="part"><!--pnid:eMtt40jJ8L9rSw0LXtDJSx-->工具</li>
+<li class="item"><span class="n"><!--pnid:4pCbW7eOOLrx62NpmV55j4-->11</span><a href="#appendix"><!--pnid:X6eSeamA6wMPClpXn2hfi6-->知识点列表：一张反向索引</a></li>
+<li class="item"><span class="n"><!--pnid:ley9Z8rYn4pgkcayI58v64-->12</span><a href="#map"><!--pnid:fh3cO2xjKRFviQDzZW6cuu-->二十二章一张地图</a></li>
+</ol></div>
+<div class="partist" id="part1"><div class="pn"><!--pnid:qgko3xZIxwYLxvKGeATT99-->01</div><h2><!--pnid:30SZVcYJkXvJLE8nG3iQox-->先弄明白这本书是什么</h2><p class="pd"><!--pnid:eYrry4xkuSK5BALTrexc0b-->三块结构、两套星级、一张索引表——先把工具认全，再谈内容。</p></div>
+<section class="sec" id="what">
+<div class="kicker"><!--pnid:lc601btGcarGcsifMHiOJt-->用法 · 01</div>
+<h3><!--pnid:yIITtCwA5F5Ji7CSBezeRR-->一本「三件套」结构的辅导书</h3>
+<p class="dek"><!--pnid:RUbbjUomJvBgnffjyL83AE-->每章固定三段：精要、解析、补充。理解这个模板，等于省掉一半摸索时间。</p>
+<p><!--pnid:4YYq9tB2mPzwQLU3wO1iqM-->编者在前言里把设计意图说得非常直白：课堂之外的自学很重要，但反复看教材会产生「边际效率递减」，所以要用<strong><!--pnid:4BNyI2WWGUDgAtUU7e2JTD-->归纳总结 + 习题训练</strong><!--pnid:aXQb5VCsKvFXP3nMXP0b06-->来打破。这就是全书三段式的由来。</p>
+<div class="tbl"><div class="cap"><!--pnid:AFdtuZFg1KNcyHZRtBuURe-->表 1：每章的三段固定结构</div><table><thead><tr><th><!--pnid:29kH0EY7ofibtU6ZhqYRaQ-->板块</th><th><!--pnid:iemcBzcUoBiXUaztFJwUPJ-->内容</th><th><!--pnid:0ihzf6rChHn0hcDDIV9SD7-->读它的目的</th></tr></thead><tbody><tr><td><!--pnid:h2M1wZTSuyUXrJxXBGFWS1-->【学习精要】</td><td><!--pnid:NhQKroGv0PJ4kM30Bsv7Xs-->一、学习重点；二、知识脉络图；三、理论精要（知识点一、二、三……）</td><td><!--pnid:PKvMRuV7iQaxqARxmvWcQI-->十分钟内建立本章骨架，知道哪几个概念是承重的</td></tr><tr><td><!--pnid:mUDuA7K7RJOh6gK8f6eVKy-->【习题解析】</td><td><!--pnid:DNF3pgmaFY14FaRThHSBa1-->■复习题；■问题与应用（部分章含【归纳总结】）</td><td><!--pnid:fDSfGM1LvxLx16DJC065d3-->把骨架接到具体题型上，看概念怎么被考</td></tr><tr><td><!--pnid:EdxnOEBLXjoBJUHL6a892N-->【补充训练】</td><td><!--pnid:Jbiz2Fe963GYDDDKG9bK4A-->针对课后题未覆盖或覆盖不足的重难点</td><td><!--pnid:G9UnUE2UQGKwrqaeIr4FLt-->补漏，通常在复习后期用</td></tr></tbody></table></div>
+<p><!--pnid:Ck3z5APyBtIYBZAL4VgK0i-->值得注意的是「知识脉络图」在抽取出的电子文本中是空的——它原本是图形，转成纯文字后只剩标题。这不是内容缺失，是格式限制。真要用脉络图，还得看纸质版或 PDF 原件。</p>
+<p><!--pnid:scTYLIRC6CcpjKPpuGDPJ2-->另一个容易被跳过的部分是每道题下面的三行标注：<strong><!--pnid:Tvc6nejtnVNt4YQYaqaZ6S-->【重要级别】【难度级别】【考查要点】</strong><!--pnid:XLzhyIdXkFYPhybof1FW8R-->。这三行才是这本书相对原教材的增量——它把「这道题值不值得做」变成了一个可以查的字段，而不是靠感觉。</p>
+</section>
+<section class="sec" id="star">
+<div class="kicker"><!--pnid:0Dsw6yOSeUy5uCRPo9KTPQ-->用法 · 02</div>
+<h3><!--pnid:XwP6seeRwxX0cFpUC5azvg-->两套星级：一个管优先级，一个管难度</h3>
+<p class="dek"><!--pnid:jy7kPAdDZqzdj3i42Yz0Yx-->星级不是装饰，是编者给出的排序算法。读懂它，复习顺序就不用猜了。</p>
+<p><!--pnid:AXyeIooJe0oPDPGeak38VV-->按前言说明，重要级别（☆ 至 ☆☆☆☆）由两个因素决定：<strong><!--pnid:RkUUMXiqa6UJ5wmgBVJ2Co-->该知识点在历年考研试题中出现的频率</strong><!--pnid:rR2VJKHbBl3LfcuzmBLD1q-->，以及<strong><!--pnid:1PKEJzKuzLOMyxXHYIn4pc-->该知识点对理解其他重要知识点的协助价值</strong><!--pnid:nOPiLeou5PznvwzC2FVZjC-->。第二条常被忽略，但它才是这本书真正的隐藏主线——一个概念如果是理解后面五章的前置，它就会被标得很高，哪怕它本身很少单独出题。</p>
+<p><!--pnid:PTZRMfz4Ug2XP6DcFpkEZK-->难度级别（☆ 至 ☆☆☆）的划分更清楚：</p>
+<ol class="pts"><li><strong><!--pnid:ln8QXSK8aVY6uIMNeArwNR-->☆ 一级</strong><!--pnid:6OUTCWy4wrek7CivxOO3s6-->：考查对课本内容的记忆。知道定义就能答。</li><li><strong><!--pnid:Cbz8sFZfKBcfNkYFv8E2Ge-->☆☆ 二级</strong><!--pnid:C0UDhXyEPyVkKWXIl0KPVx-->：考查运用课本知识进行思考的能力。要会迁移。</li><li><strong><!--pnid:so8KdniE9NKQmDNmgYWzjC-->☆☆☆ 三级</strong><!--pnid:mxD7bNM7fveNd2tqzncXLp-->：考查结合较复杂的社会问题，或融会贯通前后知识点进行分析。</li></ol>
+<p><!--pnid:WIEmVDt1rJv9XRuJ4a6IUK-->把两套星级交叉起来，就得到一个四象限的复习策略：<strong><!--pnid:KDwL6XbzX3CcItxy3lWt1j-->高重要 + 低难度</strong><!--pnid:qOHxC1cQXNpAGnRPLJBkTh-->的题必须全对（送分题，错了说明概念没记牢）；<strong><!--pnid:YMBx34S7nkAOB80KEg7kHi-->高重要 + 高难度</strong><!--pnid:XQ9eiRhjL6H6oAYaVpnp8Z-->的题要反复做（拉分题）；<strong><!--pnid:KlTfDhe1bZwZtCoB61YqJU-->低重要 + 高难度</strong><!--pnid:2ndMZ3saPzo2LDS1ryEb1H-->的题可以暂时放弃（性价比最低）；<strong><!--pnid:wvu2Ci4GTWELPL8BG3QnsV-->低重要 + 低难度</strong><!--pnid:piw2oOEhBVwfD4EwUQSkRj-->的题扫一遍即可。</p>
+<div class="note"><div class="nt"><!--pnid:9JXn2UzEwarzRX4n24LQsA-->提醒</div><p><!--pnid:3MIIaJevGGWAvFjYkmKg7J-->书中部分题目的星级标注存在印刷或录入瑕疵，例如同一行里出现四个星级符号。遇到这种标注不必纠结，按「考查要点」判断它属于哪个知识点更可靠。</p></div>
+<h4><!--pnid:outDVLBELxvMctZY89jMVH-->补充训练里的「考查要点」怎么用</h4>
+<p><!--pnid:G6j0CkOaX2OCPPO92aX2Fs-->补充训练的每道题同样标注考查要点，但它和习题解析的作用不同：习题解析的要点是<strong><!--pnid:QLuMLgnTGfRXfSXVkyePSM-->回溯教材</strong><!--pnid:36Zp1gAzg75JIioC211T41-->（这道题对应书上哪个概念），补充训练的要点是<strong><!--pnid:hD3CqZhRzFp9k7L3eCqSQ0-->预测考法</strong><!--pnid:OKxjLdcmc3Y6Nsrj1FbT89-->（这个知识点还能怎么变形）。前者用来查漏，后者用来预警，两者不要混着用。</p>
+</section>
+<div class="partist" id="part2"><div class="pn"><!--pnid:pK1QAoYuS6vThBmXVk96vI-->02</div><h2><!--pnid:MCJhUzxy0SFVh42AhjxjNV-->第 1–6 章：先造工具，再装机制</h2><p class="pd"><!--pnid:hibmwfp7DG3U6zh1raHf56-->前十章里最容易被低估的是前三章——它们不出题，但决定了后面十九章能不能读懂。</p></div>
+<section class="sec" id="ch1to3">
+<div class="kicker"><!--pnid:0m3v4BpUbvKC6wCWOztbc7-->第 1–3 章 · 03</div>
+<h3><!--pnid:0fTHIEliNw8zLBxWzT4ig6-->十大原理、经济模型与比较优势</h3>
+<p class="dek"><!--pnid:2KfZBz5ELcs8DkBCPivZvq-->三章各干一件事：给出世界观、给出方法论、给出第一个反直觉结论。</p>
+<p><!--pnid:ZMgMPuwcwSBOpVxyjnbK7H-->第 1 章「经济学十大原理」的理论精要只提炼了三个知识点，其中第一个就是全书的基石：</p>
+<blockquote><!--pnid:rfLshT9jmT0s2jn4kzlBZA-->理性人是指系统而有目的地尽最大努力实现其目标的人。<cite><!--pnid:RREMSDwUEVqoQvwfbha8rJ-->第 1 章 知识点一</cite></blockquote>
+<p><!--pnid:9JrS2r5Zo3YvegXyiDVAGQ-->紧接着的推论值得抄下来：因为资源稀缺、用途多样，而人的需求无限，所以理性人必须<strong><!--pnid:j4Ya71GkD4eLYMqk1MIf2m-->权衡资源的不同用途所带来的收益和成本，把资源投入到净收益大的用途中</strong><!--pnid:A2o77iVo2XC8Ff14kwv64f-->，并且<strong><!--pnid:4dkL3EOyjNB3gYAVTrCkN4-->不同的激励会影响资源配置</strong><!--pnid:Ut1ysZm8rWXwcHMcUNMP4q-->。这两句话合起来就是整个微观经济学的发动机——后面所有的供给曲线、需求曲线、弹性、税收分析，都是这台发动机在不同场景下的运转。</p>
+<p><!--pnid:Qbv3k2ID1uTZ5m6EnOjYQm-->第 2 章「像经济学家一样思考」给的是方法：经济模型、经济学的分类、实证分析与规范分析的区别、以及经济学家为什么意见分歧。这一章的四个知识点都是「元层面」的，考起来往往是选择题，但它们决定了你后面读模型时会不会把假设当结论。</p>
+<p><!--pnid:66RpXBnvbPXibOrRbAbyzn-->第 3 章「相互依存性与贸易的好处」给出了第一个反直觉结论：<strong><!--pnid:Vz0Lw2THeVYK8tNxuD8Vfi-->贸易对双方都有利，即使一方在生产一切东西上都更有效率</strong><!--pnid:vS05VtOFLPYHok9im6ugwc-->。关键定义只有一句：</p>
+<blockquote><!--pnid:GPG1WapEyswcwuYCUFNxz8-->比较优势是指一个生产者以低于另一个生产者的机会成本生产一种物品的能力。<cite><!--pnid:8A62Cr0KcnVEHGyWRpUMsz-->第 3 章 知识点三</cite></blockquote>
+<p><!--pnid:F5sUpxK284EpaU2sj0ymx9-->配套的「绝对优势」定义是「用比另一个生产者更少的投入生产某种物品的能力」。两个定义只差一个词——投入 vs 机会成本——但结论完全相反：绝对优势决定谁生产得更多，比较优势决定谁该生产什么。这一章几乎所有错题都源于把这个差别记混。</p>
+<p><!--pnid:SUR8bxqnxa4m23zegu8lcI-->第 2 章的生产可能性边界在这里派上用场：<strong><!--pnid:R4mZvArkRodNDLVH2xuyem-->机会成本为常数时，生产可能性边界是直线而不是外凸的</strong><!--pnid:9vHBBmmZj31Di537qRh1gw-->（这正是书中复习题第 1 问的答案）。这句话把「边界形状」和「机会成本是否递增」绑在了一起，也是比较优势计算的几何基础。</p>
+</section>
+<section class="sec" id="ch4to6">
+<div class="kicker"><!--pnid:jUJVOwt0bDGyswgV5eaHMJ-->第 4–6 章 · 04</div>
+<h3><!--pnid:fyeZueBJvXczNzXmShbkpU-->供给、需求、弹性与政府干预</h3>
+<p class="dek"><!--pnid:1un10rggPcsaACsiLEY0tl-->微观的核心机制只有两条曲线，但它们的「移动」与「沿曲线移动」之分，是全书最高频的失分点。</p>
+<p><!--pnid:uME6Yoon63CqzxQG3dr5j8-->第 4 章给出四个定义，每个都是后面十几章的地基。原文表述极简：</p>
+<blockquote><!--pnid:IsOJ2AuiefWlldl4QqyDlq-->需求量是买者愿意而且能够购买的物品量。需求曲线是把价格与需求量联系在一起的向右下方倾斜的曲线。<cite><!--pnid:1zsqVF7oznOcvUZ7ZD7YYD-->第 4 章 知识点二</cite></blockquote>
+<p><!--pnid:DKp3JYZXk8EKF0NEoAn37Q-->接着是同一定义的三个推论，也是三类必考题：需求定理（其他条件相同时，价格上升需求量减少）；需求曲线移动的影响因素（收入、相关物品价格、嗜好、预期、买者数量）；以及<strong><!--pnid:hFQyjTGDR3eJkcyvVgOcL5-->「在某种既定价格时，任何一种增加买者希望购买数量的变动都会使需求曲线移动」</strong><!--pnid:DDFzeddcZu6kKEjQoyRNUV-->。最后这句是区分「沿曲线移动」与「曲线移动」的判据——价格变，是沿着线走；其他因素变，是线整体搬家。</p>
+<p><!--pnid:XWUdvroyIbgjw11mTttNql-->第 5 章「弹性及其应用」只有两个知识点，但计算量最大：需求价格弹性与供给价格弹性。这一章的真正难点不在公式，而在<strong><!--pnid:hEFp7vY51Us9dWGVBk9PYU-->弹性与总收益的关系</strong><!--pnid:vDLwldFTXhny35vq7sZo3Y-->：需求缺乏弹性时涨价增加收益，富有弹性时涨价减少收益。这条结论会在第 8 章（税收的无谓损失）和第 15 章（垄断者的定价）里各出现一次。</p>
+<p><!--pnid:k4BzP26yXhfIQ0aJLaghyN-->第 6 章「供给、需求与政府政策」把模型第一次用于政策评估，两个知识点就是两类干预：<strong><!--pnid:jvmcZxikLu1EMm66TuC6F6-->价格控制</strong><!--pnid:bXUWJ6VsauzgTYg77YcWfR-->（价格上限与价格下限）与<strong><!--pnid:Lr1SCxT2HIm1ahqftTaTBs-->税收</strong><!--pnid:Td0mOfR9ex5FyG0OeHceuR-->。这一章的方法论意义大于结论意义——它示范了一件事：政策不改变均衡的存在，只改变均衡的位置，而位置变化一定有人受益有人受损。</p>
+<div class="note"><div class="nt"><!--pnid:3kIwdB1IHLwo3rVlbEQlAH-->易错</div><p><!--pnid:k0oKuaV7kDsp6VcXyBLxez-->价格上限只有在低于均衡价格时才「有约束力」，价格下限只有在高于均衡价格时才「有约束力」。判断标准是位置，不是名称。这一点在各类考试里被反复设置陷阱。</p></div>
+</section>
+<div class="partist" id="part3"><div class="pn"><!--pnid:13o6RGPmIJk1Vg8jeBSzu4-->03</div><h2><!--pnid:oDZrhtmq4S1cZGUYcJpVte-->第 7–12 章：怎么判断一个市场结果「好」</h2><p class="pd"><!--pnid:Zlp11KHiipUyW4JWZFh8rb-->这六章是全书的判据库：先给你一把尺（剩余），再用它量税收、贸易、外部性、公共物品。</p></div>
+<section class="sec" id="surplus">
+<div class="kicker"><!--pnid:Wshxc5D98d9TYrqcdWxc4Y-->第 7–8 章 · 05</div>
+<h3><!--pnid:RnZsteRbTgF3i1BYj2PQm6-->消费者剩余、生产者剩余与无谓损失</h3>
+<p class="dek"><!--pnid:r7sFdG6e0FW8m2E906ar83-->福利经济学的最小完备工具箱，只有三个词。</p>
+<blockquote><!--pnid:BRHgr4kreybPjEdv3gnRjh-->消费者剩余是买者愿意为一种物品支付的量减去买者为此实际支付的量。消费者剩余衡量买者从参与市场中得到的收益。<cite><!--pnid:x20pBhZ35A34UfBWfRLLSw-->第 7 章 知识点一</cite></blockquote>
+<p><!--pnid:FyPuhx0LMMCFlBH7fmxjKt-->几何上，它是<strong><!--pnid:2CRx7lC1Nqg05Bw9KLwx35-->需求曲线以下、价格以上的总面积</strong><!--pnid:aHWDq2Y3XzpYac43VlZWsf-->；对应的生产者剩余是价格以下、供给曲线以上的面积。两者相加得到总剩余，于是「市场效率」有了可操作的定义：<strong><!--pnid:s67L6FZrXzc2bvYC6JMoqW-->如果资源配置使总剩余最大化，就说这种配置是有效率的</strong><!--pnid:Wcx3eRfGkgzAhTIj4GXsG5-->。</p>
+<p><!--pnid:l6JPAKRfNETVkm4I4KMN0E-->第 8 章把这个尺子对准税收，得到全书最重要的一个概念：</p>
+<blockquote><!--pnid:QpKBCAtpuPKoLMqQQSYuo0-->无谓损失是指市场扭曲（例如税收）引起的总剩余的减少。<cite><!--pnid:GBkaskoBzpxgu2PBbWTJTZ-->第 8 章 知识点一</cite></blockquote>
+<p><!--pnid:qnxbMrzux030u6WVTB1Nqy-->这一章有两个定量结论必须记住：<strong><!--pnid:jAl0Cl23Iq7BzNg1N4wqBV-->供给和需求的价格弹性决定税收的无谓损失大小</strong><!--pnid:dpf8sNGumrJZCdSzzxgkHI-->；<strong><!--pnid:PFJmWQdKc47O9tsVFRsqlk-->税收增加越多，对激励的扭曲越大，无谓损失增加得越多</strong><!--pnid:UC3dAldP3K9exotcSFk0CX-->。第二条意味着无谓损失对税率的反应是超线性的——税率翻倍，损失增加超过一倍。这是「小额多次征税优于大额一次性征税」的理论依据，也是这门课里少数能直接用于政策辩论的结论。</p>
+<h4><!--pnid:DN9V6mImnYUsN9AV91M4Qa-->第 9 章：把尺子对准国界</h4>
+<p><!--pnid:T8oUSx5a64zXxlKmjlKWEd-->第 9 章「应用：国际贸易」的结构与上一章同构，只是把「税」换成「关税与配额」。三个知识点分别是：对出口国与进口国的福利分析、贸易的影响因素（关税使市场接近于没有贸易时的均衡）、以及限制贸易的观点（保护工作岗位、保卫国家安全等）。</p>
+<p><!--pnid:wNS7OJD1F2eC3k0532KZ4V-->这一章的答案在教科书层面是标准的：<strong><!--pnid:UjRhwsejOvbcY3lvt3idul-->贸易总体增进福利，但国内生产者或消费者中的一方会受损</strong><!--pnid:cLb6qgxvdWhEtxugbD8LcF-->。争议不在于总剩余算得对不对，而在于受损者该不该被补偿——那已经越出实证分析，进入第 2 章区分过的规范分析领域。</p>
+</section>
+<section class="sec" id="externality">
+<div class="kicker"><!--pnid:KnvJ7TeMur3IH4SxKLwiRo-->第 10–12 章 · 06</div>
+<h3><!--pnid:noRR2QpcVBUsAZD4IYzuAe-->外部性、公共物品与税制设计</h3>
+<p class="dek"><!--pnid:2kNiF1hXjEE7VOyzJfFmol-->当市场自己算不清账时，经济学才真正开始说话。</p>
+<blockquote><!--pnid:SS9EOOyhGYdRd5pnt4uDil-->外部性是指一个人的行为对旁观者福利的无补偿的影响。如果对旁观者的影响是不利的，称为负外部性；如果这种影响是有利的，称为正外部性。<cite><!--pnid:bZFKv5hHKFtdPAgKcZWeb1-->第 10 章 知识点一</cite></blockquote>
+<p><!--pnid:0RInp1q3T2H4NAhU92umri-->外部性之所以破坏效率，原因写得很清楚：<strong><!--pnid:l6KL0bYsz3wfOp9yiPNXwN-->买者与卖者在决定需求量或供给量时并没有考虑他们行为的外部效应</strong><!--pnid:rQJwQ5dTnNojlvaaJgp6p0-->，所以私人最优不等于社会最优。第 10 章的第二个知识点给出两类解法：私人解决方法（如科斯式的协商、道德规范、慈善）与公共政策（管制、庇古税、可交易许可证）。</p>
+<p><!--pnid:umR4zIqmIpODak9j9oZrrs-->第 11 章「公共物品和公共资源」用两个维度（排他性、消费中的竞争性）把物品分成四类，然后给出两个方向相反的结论：<strong><!--pnid:QP4RQ6yPErB6Uvi3FBZlb3-->公共物品具有非排他性，所以自由市场提供的数量通常小于有效率的数量</strong><!--pnid:moh5vN5indPHwcwHOmt5k4-->；<strong><!--pnid:j6Mf763WGGSyXfyyPs9YEt-->公共资源有竞争性但没有排他性，所以个人有过度使用的激励，自由市场中的使用一般大于有效率的数量</strong><!--pnid:B6VF4yhzvGfBVBYq5ICq2y-->。前者是供给不足，后者是使用过度——同一个「非排他」属性，导致了两个相反的失灵方向，这是本章最漂亮的地方。</p>
+<p><!--pnid:XxmhlXTcCw6wCRrvxsoiP9-->第 12 章「税制的设计」把话题从效率转向公平。三个知识点：美国政府的财政状况、税收与效率（一种有效率的税制是引起无谓损失最小的税制）、税收与平等（受益原则与支付能力原则）。</p>
+<p><!--pnid:ECxDk7JMwjMvvHbSMOYsui-->这一章不可避免地要处理权衡：<strong><!--pnid:5bdOeFCkipYKKVYiprJTRZ-->效率要求税基宽、税率低、扭曲小；平等要求累进、向高收入者多收</strong><!--pnid:He8k8l6WrD0phht0mU2Ag3-->。书中不给出唯一答案，只给出分析框架。这与第 2 章的实证/规范之分遥相呼应——税制设计从来不是一个纯技术问题。</p>
+<div class="note"><div class="nt"><!--pnid:GYXNA9cy6FOVnDBQ3hxNav-->串联</div><p><!--pnid:JNcRWdO6Swk28OE3s2Cnz8-->第 7、8、9、10、11 章用的是同一把尺子（总剩余），量的是五种不同的扭曲：税、关税、外部性、公共物品供给不足、公共资源过度使用。把这五个案例并排看，比逐章背诵有效得多。</p></div>
+</section>
+<div class="partist" id="part4"><div class="pn"><!--pnid:9s8GWxXFfOwcpRYWZDmMI6-->04</div><h2><!--pnid:ixtrlQgl2qNecKU4faZDH9-->第 13–17 章：从成本曲线到博弈论</h2><p class="pd"><!--pnid:wfY9tmrAfKQjiiLgyAe5hW-->全书的硬核部分。五章讲同一件事：企业数量如何改变企业行为。</p></div>
+<section class="sec" id="cost">
+<div class="kicker"><!--pnid:ZPjy8YMeTGNp0nmsCBrTd2-->第 13–14 章 · 07</div>
+<h3><!--pnid:0cr5JClFgK73aB0rsZffxX-->成本的定义与竞争市场</h3>
+<p class="dek"><!--pnid:tPnWO9b3qmwYrg0P3Apsx2-->先把「成本」这个词换成经济学含义，才能理解为什么竞争会把利润压到零。</p>
+<blockquote><!--pnid:AZbYarXWcaCQhtbRMjwY39-->经济学中的成本指机会成本，是为了得到某种东西所必须放弃的所有的东西。生产成本是生产产品和提供服务的机会成本，包括显性成本和隐性成本。<cite><!--pnid:HsUkju3DP4OzoV6n2sntJN-->第 13 章 知识点一</cite></blockquote>
+<p><!--pnid:02uprHqU6Peqtr0jPGhxH0-->显性成本要求企业支出货币，隐性成本不要求支出货币——这个区分解释了一个常见困惑：<strong><!--pnid:Nqv71kCmltZ6Ul8Xc1tPQz-->会计上盈利的企业，经济上可能亏损</strong><!--pnid:oQrHSJP7ltl6RlErxC3Qkh-->，因为所有者投入的自有资金与时间也是成本。第 13 章余下的三个知识点依次搭建：生产函数与边际产量、固定成本与可变成本等衡量指标、短期与长期成本的关系（长期平均总成本随产量增加先降后升，短期成本曲线是长期曲线的包络）。</p>
+<p><!--pnid:Ckk2zbs1dBFKNkrEfOI0Oj-->第 14 章把这些成本曲线接到市场里。三个知识点：竞争市场的特征（许多买者与卖者、产品同质、自由进出）、企业决策（利润最大化时产量满足价格等于边际成本）、以及市场供给曲线（企业数量变化如何影响整体供给）。</p>
+<p><!--pnid:7cwRDy44xRMmAcX3OuOrpD-->这一章最容易被误解的结论是「竞争市场长期利润为零」。它不是「企业不赚钱」，而是<strong><!--pnid:OSGczcvtDSlftQd76IiWa1-->经济利润为零</strong><!--pnid:jsTddSQI2yl2GiESDHhNsu-->——所有投入（含所有者自有资源）都拿到了机会成本对应的回报，没有超额剩余。理解这一点，才不会把会计利润与经济利润混为一谈。</p>
+</section>
+<section class="sec" id="monopoly">
+<div class="kicker"><!--pnid:tS0p9Au6bvLh9fvAFYE6cl-->第 15–17 章 · 08</div>
+<h3><!--pnid:Etfe1I6eYX2uhuwqXy9CCJ-->垄断、垄断竞争与寡头：三种不完全竞争</h3>
+<p class="dek"><!--pnid:V4jl2xlAJGXxtNkZcwRMi5-->从「唯一的卖者」到「少数几个卖者」，市场结构每退一步，定价逻辑就换一套。</p>
+<p><!--pnid:U2jOTzWVZ74bTHpRhs9i8g-->第 15 章定义起点：<strong><!--pnid:zpK8VHdURpzABocB77zXls-->如果一个企业是其产品唯一的卖者，而且其产品没有相近的替代品，这个企业就是垄断</strong><!--pnid:kS3oaC8nRCjnaVSV5sHIH5-->。四个知识点分别是垄断的成因与定义、垄断企业决策（边际收益小于价格，因此产量低于竞争水平）、价格歧视、以及对垄断的公共政策。</p>
+<blockquote><!--pnid:Gt34d8vlTwKTjXElbgve5A-->价格歧视是指企业以不同价格把同一种物品卖给不同顾客。<cite><!--pnid:fSPMdeCHvP72pAKvFOl3uD-->第 15 章 知识点三</cite></blockquote>
+<p><!--pnid:lVVOMUB61qdXyBTzJiTyNd-->书中对价格歧视的评价与直觉相反：<strong><!--pnid:enTGcZM4C7D8dt1llFhrb5-->它通过让一些本来不想购买的消费者也买得起，增进了经济福利</strong><!--pnid:w4EdrlXwdprHd8qiyxtTJ2-->；在完全价格歧视的极端情况下，垄断的无谓损失被完全消除。所以价格歧视不是「坏行为」，而是「把剩余从消费者转移到生产者、同时减少效率损失」的行为——两者方向相反，需要分开评估。</p>
+<p><!--pnid:dBSFdeGGRGOAgGsKgsxo1F-->第 16 章「垄断竞争」描述的是现实中最常见的市场：许多卖者、产品有差异、自由进出。它的长期均衡很特别——<strong><!--pnid:wBJsZnrG6pBInR5OWVtpWD-->价格高于边际成本（垄断特征），但经济利润为零（竞争特征）</strong><!--pnid:lydnq0QZnZfhsxEjwOX26G-->。第二个知识点「广告的作用」讨论广告是传递质量信号还是制造虚假差异，书中的态度是两面并存，不作单向判决。</p>
+<p><!--pnid:AumdnRLA38vry1pCDo6VQG-->第 17 章引入博弈论，这是全书唯一换了语言的一章。三个知识点依次是寡头的特征、博弈论基础、针对寡头的公共政策。核心定义如下：</p>
+<blockquote><!--pnid:yHyoxjoVm8VFq8ffVAe1oM-->寡头是只有少数几个卖者的市场，每个卖者都提供与其他企业相似或相同的产品。由于寡头市场只有几个卖者，所以寡头的关键特征是合作与利己之间的冲突。<cite><!--pnid:rOgakDUuq4O3pTpGYSnpt8-->第 17 章 知识点一</cite></blockquote>
+<p><!--pnid:KYy0DkwIsfxgMHRDB6ghHJ-->随之而来的三个工具（纳什均衡、囚徒困境、占优策略）在这本书里被压缩到一段话内。压缩的代价是：<strong><!--pnid:cdQFuDnIvZLslKf7L0QSgM-->囚徒困境的现实含义很容易被记住为「合作很难」，而它真正的意思是「即使合作对双方都有利，缺乏约束机制时理性个体会选择背叛」</strong><!--pnid:r0xKXoLzMQhF9t8JZVt4R9-->——差别在于后者指出了出路：重复博弈、合同、可观察的承诺。这也是反托拉斯政策存在的经济学理由。</p>
+<div class="tbl"><div class="cap"><!--pnid:fHwoeuSOpQPenM1PXTiqqX-->表 2：四种市场结构的核心差别（据第 14–17 章知识点整理）</div><table><thead><tr><th><!--pnid:JNAtDQXRTCiRGMB2mi6kF4-->章</th><th><!--pnid:OMpGOERcMVrbszbepTafcQ-->市场结构</th><th><!--pnid:EjiE4CM5iFnhzAMwqsebHE-->企业数量</th><th><!--pnid:2KbeLN8MNAPa430iWISus3-->长期经济利润</th><th><!--pnid:SkDliHyxtnIb4cGEzpP4OA-->价格与边际成本</th></tr></thead><tbody><tr><td><!--pnid:PhmzWZpZP55BcENYdetsDO-->第14章</td><td><!--pnid:M7QTs43fw6EqWOXUDCwR9S-->完全竞争</td><td><!--pnid:h8Ph2ftcQGp5Rw3bfnxiet-->很多</td><td><!--pnid:0yrWvGnMtbm6FjCg2tQIPz-->零</td><td><!--pnid:fhpnZhsEbV7oITCGiYm98U-->相等</td></tr><tr><td><!--pnid:OKLO5rAPijajUoYwsFTGBb-->第16章</td><td><!--pnid:GX4xiMlnYsQHihdmF1clnx-->垄断竞争</td><td><!--pnid:jGQDOJMXc3HtQs85yaresC-->很多（产品有差异）</td><td><!--pnid:uQddTe93B6VRbFIrcINs2C-->零</td><td><!--pnid:ZB2VDLlgikQgrDhfvfhtGA-->价格高于边际成本</td></tr><tr><td><!--pnid:Cbnlb8tLxmJgvYboiDVcrY-->第17章</td><td><!--pnid:tqlQi1kzRN3i5RfjunTt50-->寡头</td><td><!--pnid:tuoZGZSRFh03bRzRWsRy7M-->少数</td><td><!--pnid:UFGi6hcA6KEnQApYLwtp3m-->可能为正</td><td><!--pnid:CgYHVdL3s1299R9v4N1cDj-->策略性，取决于对手</td></tr><tr><td><!--pnid:m5hG8QFG9q2S78nnvmhVBl-->第15章</td><td><!--pnid:67ZdRiOeyHpGk64zB8BLtp-->垄断</td><td><!--pnid:08SXdhFRpJV3vjuP1OUPdf-->一个</td><td><!--pnid:6iCjSNnxgq8sd0a04FxWvx-->可能长期为正</td><td><!--pnid:z8u5iH5ghuXQ362VG34moM-->价格远高于边际成本</td></tr></tbody></table></div>
+</section>
+<div class="partist" id="part5"><div class="pn"><!--pnid:jlpgkrTi0ovcYs4BiiVELM-->05</div><h2><!--pnid:g0LJXXoQYkrr87DGYaCgsm-->第 18–22 章：钱怎么分到人手里</h2><p class="pd"><!--pnid:rb8WBHOpivlmrEciLjzs5V-->从要素定价到收入不平等，再到个人选择与前沿话题——这五章把「市场」从抽象拉回到人。</p></div>
+<section class="sec" id="factor">
+<div class="kicker"><!--pnid:w52EkyssUKJX54EfDayBGy-->第 18–20 章 · 09</div>
+<h3><!--pnid:jQlwmKK6DL2ypwd4zfndPS-->要素市场、歧视与贫困</h3>
+<p class="dek"><!--pnid:ZN9C6IGEK7BC49Ery7ztzs-->劳动的价格由什么决定，以及为什么「同工同酬」在实践中如此困难。</p>
+<p><!--pnid:vDYVqPpW56pEm9DcQ4EgBc-->第 18 章的第一句就是关键：<strong><!--pnid:XRT3LsKk9LnZs5v5EeXFdO-->劳动需求是派生需求</strong><!--pnid:Jwi9ZyYBv4sBvidNNf5oA5-->——企业雇人不是因为喜欢人，而是因为人能生产出要卖的东西。所以劳动需求曲线来自劳动的边际产量价值。四个知识点：劳动需求、劳动供给、劳动市场均衡、以及土地与资本等其他生产要素。</p>
+<p><!--pnid:epBq4W25RRO1PGN1RI8uZS-->第 19 章把均衡工资拆成若干决定因素（补偿性工资差别、人力资本、能力努力与机遇、效率工资、歧视等），然后进入歧视经济学。书中的定义很克制：<strong><!--pnid:3r0naNCiOrSCxehPJZ2Hwy-->歧视是指对于仅仅由于种族、性别等非经济特征不同的人给予不同的待遇</strong><!--pnid:HuWJHKUtJ8UPG7hS4UDy8A-->。</p>
+<p><!--pnid:53SsBYulfPOd9Q8lsXfUVk-->这一章的难点在于区分「市场歧视」与「客户歧视」：如果歧视来自顾客偏好，竞争并不会消除它，反而会通过价格机制把它固化；只有当歧视来自雇主偏见且存在竞争压力时，市场才可能惩罚歧视者。这个区分决定了政策该往哪走。</p>
+<p><!--pnid:Hh2pcCFzAz8KgjXyHcT5CU-->第 20 章「收入不平等与贫困」给了三个知识点：不平等的衡量（常用的收入分配判断标准，如五等分比率、贫困率、基尼系数）、收入再分配的政治哲学（功利主义、自由主义、自由至上主义）、减少贫困的政策（最低工资、福利、负所得税等）。这一章是全书最像政治哲学的部分，也是唯一明确承认「没有正确答案」的部分。</p>
+</section>
+<section class="sec" id="choice">
+<div class="kicker"><!--pnid:tG3PBlBV3pdtxuIwvII09o-->第 21–22 章 · 10</div>
+<h3><!--pnid:Fgiznb5q3TAnLaHqKVg1YL-->消费者选择理论与微观前沿</h3>
+<p class="dek"><!--pnid:ctbtBdIdPtk0YTGagch1Oh-->最后两章一个向内（个人如何做选择），一个向外（经济学能走多远）。</p>
+<p><!--pnid:P8TIdkWcAdnCsnBv61CEGH-->第 21 章把前面所有的「需求曲线」还原成个人决策的结果。四个知识点构成一条链：预算约束线（消费者可以支付得起的组合）→ 无差异曲线（给消费者带来相同满足程度的组合）→ 最优选择（预算线与无差异曲线的切点，此时边际替代率等于价格比）→ 应用（包括吉芬商品这类反例）。</p>
+<p><!--pnid:um17wFJYw4LxxycSFw6I4f-->这条链的价值在于它能解释需求曲线的形状从何而来：<strong><!--pnid:s0BhUP2CcanR4BZEyzsZPi-->不是假设出来的，而是从偏好与约束推导出来的</strong><!--pnid:cpJMiLVQKqK0rztGFUQDzg-->。也正因如此，它才能处理「价格变化时的收入效应与替代效应」这类问题——而这两个效应正是吉芬商品存在的条件。</p>
+<p><!--pnid:Lk4GIuNRN2XdojvmpaLScw-->第 22 章「微观经济学前沿」是全书唯一一章跨出标准框架的：</p>
+<blockquote><!--pnid:0QDy2DO2HZbth3QfWXrQPU-->道德风险是指代理人没有受到委托人完全监督从事不诚实或不合意行为的倾向。<cite><!--pnid:CWTH6krlb6GLt0Rs3xByGf-->第 22 章 知识点一</cite></blockquote>
+<p><!--pnid:hO4XfpiY5kUdSGVFHlNY3h-->同章还有逆向选择、发信号、筛选等信息经济学概念，以及政治经济学（康多塞悖论、阿罗不可能性定理、中值选民定理）与行为经济学。其中康多塞悖论的表述极其干净：<strong><!--pnid:gfnduImmGnDu0ERpeTsZ2T-->多数原则没有产生可传递的社会偏好</strong><!--pnid:LqbNTmc5l8UqIcHj93WjUU-->。这句话的杀伤力在于：它不是说投票会出错，而是说「集体偏好」这个概念本身在逻辑上可能不成立——阿罗不可能性定理把它一般化了。</p>
+<p><!--pnid:cMGdWrBZ53C2w2kxdqOr3r-->行为经济学的定义是「将心理学的观点引入经济学的学科」，书中给出的三条修正也很干脆：人们并不总是理性的；他们关心经济结果的公正性（即使对自己不利）；他们可能具有前后不一致性。三条都在拆第 1 章那个「理性人」假设——这不是否定，而是标明边界。</p>
+<div class="note"><div class="nt"><!--pnid:cCkJT1CqzDfg7AH0HZycAO-->读法</div><p><!--pnid:htonkBoHMHpMmhi6v8SGWw-->第 22 章不必深究，但一定要读。它是全书唯一承认「前面二十一章的框架有边界」的地方。跳过它，容易把这套模型当成世界的全部。</p></div>
+</section>
+<div class="partist" id="part6"><div class="pn"><!--pnid:gDDFok1UY3llhatGk6OL4C-->06</div><h2><!--pnid:Esd0JgpkJFfh5MdwvOFRpb-->习题、补充训练与附录怎么用</h2><p class="pd"><!--pnid:xOLyNUMBjJ91ykfgb2Vfih-->这本书有一半的价值在附录的索引表里。</p></div>
+<section class="sec" id="appendix">
+<div class="kicker"><!--pnid:EPlGywkNiFSXrY6ePvoeFo-->附录 · 11</div>
+<h3><!--pnid:gHEMCPN9pzoWJJHbGZDEAk-->知识点列表：一张反向索引</h3>
+<p class="dek"><!--pnid:lgnR1tmz9ZH3CSwk4QeN3s-->正文按章节走，附录按知识点走。两条路径交叉，才能查漏。</p>
+<p><!--pnid:bPJaUz5QUKVwMtc1t5zMuR-->全书最后一节「附录 知识点列表」用表格形式把知识点与练习题编号一一对应。它看起来像流水账，实际是这本书最独特的部分：<strong><!--pnid:Gm6O6K9Fh5lBPy58npkdT4-->它把「章节顺序」这条单向路径，变成了可以反查的网</strong><!--pnid:oyXOUWauXGpIOt96yg0lqi-->。</p>
+<p><!--pnid:UW57z2vd1i7mIbNiaGMZBn-->用法很具体。当你做错一道题时，正常的路径是「这道题在第几章 → 翻回该章精要 → 重看知识点」。但错题往往暴露的是更早的概念漏洞，按章节回查容易漏。这时用附录反向走：从题目找到知识点，从知识点找到<strong><!--pnid:ZyoK2jMsqH8bQrpUdR2jXR-->所有考查同一个知识点的其他题目</strong><!--pnid:JodQI8r7a1HHgcclGaP5Qn-->，一次性把它们做完。</p>
+<p><!--pnid:CdsnRIywt9yTuReEqGAaaI-->例如附录里可以看到「第 1 章 1、2、3、4」与「第 1 章 5、6、7」这样的分组，说明同一个知识点下的题目被成组登记。这意味着<strong><!--pnid:jSZZdixcVhXWdxrwatD8oI-->一组题就是一个知识点的全部考法</strong><!--pnid:lQpTPgmWhHzflBOGofJ4gT-->，成组做完才算掌握，做单题只能算碰到。</p>
+<h4><!--pnid:3gGaMoO8O1zIJGEOuQ47RL-->推荐的复习顺序</h4>
+<ol class="pts"><li><strong><!--pnid:t9yCFEJ65DB3egOMcDUnaF-->第一遍（建骨架）</strong><!--pnid:i8ziZpOYkaiSq0ZUUQX8Z2-->：只读每章【学习精要】的「学习重点」与「理论精要」，把知识点名字抄成一张表，不碰题。22 章大约两三天能过完。</li><li><strong><!--pnid:gxsiSucyUk6Ya8EIt8gEnc-->第二遍（做题）</strong><!--pnid:BVjbmEQZAGg50G085IDzHa-->：按星级筛选——先做所有☆☆☆重要级别 + ☆/☆☆难度的题，确保送分题不丢；再攻☆重要 + ☆☆☆ 难度以上的拉分题。</li><li><strong><!--pnid:GkzoZcwzc5X5Zcaxh5FLaH-->第三遍（补漏）</strong><!--pnid:w61kG8E2xCzyYUNvST9DoA-->：【补充训练】全做，特别是「考查要点」与你的错题重合的那些。</li><li><strong><!--pnid:n1n944dReD0QmTVRgpqYdi-->第四遍（回查）</strong><!--pnid:4fsDaYKk9aaXhitXMjpcb3-->：只用附录，把错题按知识点归类，检查是否有「同一知识点反复错」的情况。</li></ol>
+<p><!--pnid:qvkQVA1JPlRLCMrtWdF7zb-->有一条边界要记住：<strong><!--pnid:LyKFrKayJnBjDE3fdJdTkC-->这本书的所有答案都是「参考答案」</strong><!--pnid:TpKLV1YvVks6qL0Pw4roAz-->，编者在前言里也自称「力求精炼」。遇到解析过于简略、无法自证的题，务必回曼昆原教材核对。辅导书的作用是提高检索效率，不是替代教材。</p>
+<div class="pull"><!--pnid:tEqP9vCI42JWwx6WBcQf3H-->因本书所有习题和解析本身都是完整的，所以说，本书不仅是配合曼昆教授《经济学原理：微观经济学分册》(第5版)的一本辅导书，也是一本微观经济学学习精要与习题集。<span><!--pnid:QFsnenjyQTv1tPvHUHabyv-->该书【前言】</span></div>
+</section>
+<section class="sec" id="map">
+<div class="kicker"><!--pnid:UH5jH4bItXrdGbMp3lDp6O-->总纲 · 12</div>
+<h3><!--pnid:HagyMNw0fhnTFpdrWNQGwU-->二十二章一张地图</h3>
+<p class="dek"><!--pnid:o8Uk4P6kqPcJkeh10vEzes-->把全书压成一张表：每章的承重知识点，以及它在整条链上的位置。</p>
+<figure><svg aria-label="微观分册七篇二十二章的依赖结构" role="img" viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fffdf8" height="300" width="700"/>
+<g font-family="Georgia,serif">
+<text fill="#1d1c1a" font-size="13.5" text-anchor="middle" x="350" y="36"><!--pnid:xDxCaRcuTobvEvsjx3frtk-->二十二章的三层结构：先建工具，再做应用，最后进入市场结构</text>
+<g>
+<rect fill="#1c5c4a" height="52" width="180" x="60" y="66"/>
+<text fill="#fff" font-size="12" text-anchor="middle" x="150" y="88"><!--pnid:VAlB4vhp7sfNjE8z253gMZ-->工具层 第1–3章</text>
+<text fill="#cfe3db" font-size="10.5" text-anchor="middle" x="150" y="106"><!--pnid:MYRreXV5xc4qLZo4W5QQaq-->原理 · 模型 · 比较优势</text>
+</g>
+<g>
+<rect fill="#2f6f5c" height="52" width="180" x="260" y="66"/>
+<text fill="#fff" font-size="12" text-anchor="middle" x="350" y="88"><!--pnid:rGSorzEcBbMxRUUBBrVc8c-->机制层 第4–6章</text>
+<text fill="#cfe3db" font-size="10.5" text-anchor="middle" x="350" y="106"><!--pnid:MbBY9MlJyUxPm1MDKsffg9-->供给 · 需求 · 弹性 · 干预</text>
+</g>
+<g>
+<rect fill="#4a8371" height="52" width="180" x="460" y="66"/>
+<text fill="#fff" font-size="12" text-anchor="middle" x="550" y="88"><!--pnid:R2IwoqfEMOKKTvWNl3mGet-->评价层 第7–12章</text>
+<text fill="#d8e8e2" font-size="10.5" text-anchor="middle" x="550" y="106"><!--pnid:IUWdRGOJaxrVOZd9xrcros-->剩余 · 无谓损失 · 外部性 · 税</text>
+</g>
+<g>
+<rect fill="#8c2f1f" height="52" width="270" x="60" y="150"/>
+<text fill="#fff" font-size="12" text-anchor="middle" x="195" y="172"><!--pnid:DkTAMRsvtAzKid1HOKjLIq-->市场结构层 第13–17章</text>
+<text fill="#f0d9d3" font-size="10.5" text-anchor="middle" x="195" y="190"><!--pnid:bdc9y1qOsk2WYXziE8ZbYR-->成本 → 竞争 → 垄断 → 垄断竞争 → 寡头</text>
+</g>
+<g>
+<rect fill="#a3543f" height="52" width="270" x="370" y="150"/>
+<text fill="#fff" font-size="12" text-anchor="middle" x="505" y="172"><!--pnid:LEloUGiAI7gHLF96gvv97l-->分配与个体层 第18–22章</text>
+<text fill="#f6e2dc" font-size="10.5" text-anchor="middle" x="505" y="190"><!--pnid:KP41hD3K28ESI3TQbLTPdq-->要素 · 收入 · 选择理论 · 前沿</text>
+</g>
+<g fill="none" stroke="#b9b1a0" stroke-width="1.2">
+<line x1="240" x2="262" y1="92" y2="92"/><line x1="440" x2="462" y1="92" y2="92"/>
+<line x1="350" x2="350" y1="118" y2="134"/><line x1="195" x2="195" y1="134" y2="150"/>
+<line x1="505" x2="505" y1="134" y2="150"/>
+</g>
+<path d="M330 134 L 505 134" stroke="#b9b1a0" stroke-dasharray="3 3" stroke-width="1.2"/>
+<text fill="#847e72" font-size="11" text-anchor="middle" x="350" y="248"><!--pnid:7OoVe4LzdaDBp2nBrScVtK-->习题解析与补充训练按同一顺序重复一遍，因此每章都是「精要→做题→补漏」的闭环</text>
+</g>
+</svg><figcaption><!--pnid:FXqZG8z9eMZDggDzJxCEVA-->图 1：微观分册二十二章的三层结构（据各章知识点关系整理）。</figcaption></figure>
+<div class="tbl"><div class="cap"><!--pnid:EQGbkKFziTyhvv2eKWItcW-->表 3：二十二章承重知识点一览（据各章【学习精要】整理）</div><table><thead><tr><th><!--pnid:z1ZWQHhEfewxGTw1ww8ofw-->章</th><th><!--pnid:OVh0f79erozAu6D6XuvaeN-->标题</th><th><!--pnid:mrtWKj50R2WbSErR1xsg1P-->承重知识点</th></tr></thead><tbody><tr><td><!--pnid:gEdBuVIQiH35kzB3WY7TRr-->1</td><td><!--pnid:ZnxllO5JLgTTWmwEbHcvKR-->经济学十大原理</td><td><!--pnid:GWbjvUL1TYcIhyQmlN19M0-->理性人、交易、整体经济的运行</td></tr><tr><td><!--pnid:dZFGy709pEpdLhMCraJ2XI-->2</td><td><!--pnid:Oc4ZaDgseYq5IlkQ8lY9N5-->像经济学家一样思考</td><td><!--pnid:CpjE71IfyNiWEWGCo5WTp7-->经济模型、经济学分类、实证与规范、意见分歧</td></tr><tr><td><!--pnid:ILZ9OqfNaw4vkx2CHKMxTN-->3</td><td><!--pnid:kcSpoCt8jxFdZ61rWCcfaf-->相互依存性与贸易的好处</td><td><!--pnid:rthGjqyx9JmFyie22DbXeo-->生产可能性边界、绝对优势、比较优势</td></tr><tr><td><!--pnid:LE1OgY2uTZUYLnA9vdWcEg-->4</td><td><!--pnid:EIhNRoTOsndh86QIEvvmzZ-->供给与需求的市场力量</td><td><!--pnid:EhHxsw4W7HP0brUC4ijEZm-->市场、需求、供给、均衡</td></tr><tr><td><!--pnid:d0iI5rvJCLki3oxyJjLCRS-->5</td><td><!--pnid:vz1RlxkP72pKlAW43T1snP-->弹性及其应用</td><td><!--pnid:yvcfQVHDNr1lfqMdjFAMMs-->需求价格弹性、供给价格弹性</td></tr><tr><td><!--pnid:3zBXUASyVJyTc9M94hc8ez-->6</td><td><!--pnid:E11UIUEquon4JLWri3mqKF-->供给、需求与政府政策</td><td><!--pnid:C1XMilrydHmo3PqPMINFB6-->价格控制、税收</td></tr><tr><td><!--pnid:IwlNQcXRBEEbQjMFeolWY4-->7</td><td><!--pnid:8AzsJ95ishYi39AurL25qS-->消费者、生产者与市场效率</td><td><!--pnid:yC0Lt8esPSzPx1l8amGP1X-->消费者剩余、生产者剩余、市场效率</td></tr><tr><td><!--pnid:A2g3yT6332j6Cxb4X7ZMj9-->8</td><td><!--pnid:bMDuL93mdXv8i2M54hjj8c-->应用：赋税的代价</td><td><!--pnid:pYkiOKAdGtAQszfYrfqJBg-->无谓损失</td></tr><tr><td><!--pnid:SHpzaMYR4lUf2CHoUaqFvJ-->9</td><td><!--pnid:6rTpk7BJ5yiHWBU2GxaaV5-->应用：国际贸易</td><td><!--pnid:nBH4tuMvEckZiB28twqHyB-->进出口国福利分析、贸易影响因素、限制贸易的观点</td></tr><tr><td><!--pnid:Cluszk54mpt8cM5lZ4oF74-->10</td><td><!--pnid:gzUnFItcjCbHucAQC975Ex-->外部性</td><td><!--pnid:ORaC96akVka84rXfvigBOQ-->外部性、外部性的解决方法</td></tr><tr><td><!--pnid:WPsrAPsKSjyqVVma68ve7U-->11</td><td><!--pnid:cwFHVSHn3UCMyPOyDX74GJ-->公共物品和公共资源</td><td><!--pnid:fgdCKeNFPw1BxWiKOQbvQh-->物品分类、公共物品、公共资源</td></tr><tr><td><!--pnid:HcUGx00EhBz9xKUhwUMw8W-->12</td><td><!--pnid:2Kl8LNAUtgqHWIqkQSI5TF-->税制的设计</td><td><!--pnid:KniFfdl4EiXAvMU8gKy36R-->政府财政、税收与效率、税收与平等</td></tr><tr><td><!--pnid:9B31vzfDlyuKFfwpk50jm0-->13</td><td><!--pnid:l5z6oxRz4okGI3anL7w1TE-->生产成本</td><td><!--pnid:gHhtraV1P82hg13kIYPRgP-->机会成本、生产与成本、成本衡量、短期与长期</td></tr><tr><td><!--pnid:pR3hnLWJ0EMSNtY9FIMs2r-->14</td><td><!--pnid:XBV1vXile3rcnAzjQ1jcZJ-->竞争市场上的企业</td><td><!--pnid:agVhB1kkHT5ByCNIDYPwaH-->竞争市场、企业决策、供给曲线</td></tr><tr><td><!--pnid:Jss1PaxpGvIktpZU7tGMsr-->15</td><td><!--pnid:hugcN9ZbNkTe2ww2k36TV6-->垄断</td><td><!--pnid:xhEyJtwUb5v5N3pf9ypC2O-->垄断、企业决策、价格歧视、公共政策</td></tr><tr><td><!--pnid:vngahUbh7JXiLL5T6qfkP2-->16</td><td><!--pnid:NHvnlRr9KY15lBuOdvdEMr-->垄断竞争</td><td><!--pnid:ffz7xbrkyXpotgxPRe1orb-->垄断竞争、广告的作用</td></tr><tr><td><!--pnid:uivOVP35BKCVFlSS76IgMX-->17</td><td><!--pnid:S6zJyIgHbO6MkFmFDFfHR6-->寡头</td><td><!--pnid:vcbHymHjPMD2zw9fgBPGqW-->寡头、博弈论基础、针对寡头的公共政策</td></tr><tr><td><!--pnid:iPDffcjvNKXkqaHzd2ccCo-->18</td><td><!--pnid:tF9Twb7FcYoE5IdtUpozPK-->生产要素市场</td><td><!--pnid:WQWGC3vOEgYQoWLyTWPdwe-->劳动需求、劳动供给、市场均衡、其他要素</td></tr><tr><td><!--pnid:NWg0xZEwxqgOmJASQIByEe-->19</td><td><!--pnid:YHU6IXGYwKjXzxaqKsqff8-->收入与歧视</td><td><!--pnid:78ECXJVmiuNIpDYXdlwKHI-->均衡工资的决定因素、歧视经济学</td></tr><tr><td><!--pnid:TMfKfLQ2zFBE0EtqczuY6i-->20</td><td><!--pnid:umy0qRxDQqs6SvFI6VM0pP-->收入不平等与贫困</td><td><!--pnid:PreDDYERneg3l5iTKTvDAC-->不平等的衡量、再分配的政治哲学、减贫政策</td></tr><tr><td><!--pnid:l78dxSHjswaG4YKi7WtVWn-->21</td><td><!--pnid:lZNygAss6VoU2NKwe9nr22-->消费者选择理论</td><td><!--pnid:zOFG5HXxN2ph7N1uQIUJZ1-->预算约束线、无差异曲线、最优选择、应用</td></tr><tr><td><!--pnid:qT0d2N3wW52ZNVosqIzd5t-->22</td><td><!--pnid:KpxTx4yV7yGP1aUoNkkOpR-->微观经济学前沿</td><td><!--pnid:ejyy53gu9IlXQYhFMcey6z-->不对称信息、政治经济学、行为经济学</td></tr></tbody></table></div>
+<p><!--pnid:jKRHDktoYwL14snAjN6dkV-->如果只看一张表，就看三个断点：<strong><!--pnid:c9tETOjgJfz4mABjMDYCQk-->第 7 章</strong><!--pnid:crJAuTgiVirgZdCDHuuzsR-->（效率有了判据）、<strong><!--pnid:46wiRDtHsZDhPVYPIpgq8M-->第 13 章</strong><!--pnid:lwtiJb9Lc6X0k6uyU4SpBP-->（成本有了经济学含义）、<strong><!--pnid:sQlB4nQPXlgnlqtneOqlel-->第 17 章</strong><!--pnid:TWVPpxILNGPQBww5aPUFmr-->（分析工具从曲线换成博弈）。其他章节基本是这三处的展开与补充。</p>
+<p><!--pnid:OHsUDz3qczFdsaGybwLtrY-->最后说一句这本书的性格：它把曼昆那套「用简单模型解释世界」的写法又压缩了一层，压成了可检索的条目。代价是失去了原书的叙事与案例，收益是<strong><!--pnid:lK4tyAKItygNHQX8bjHRdk-->任何一个概念都能在半分钟内定位到定义、例题与同类题</strong><!--pnid:VrZNzzwhm4HlhTnDNf1YX0-->。把它当索引，而不是当读物，它的价值才会显出来。</p>
+</section>
+<div class="notes-box">
+<h2><!--pnid:GOQCaMJfsFljyZKAeVcXrz-->关于这份文本</h2>
+<p><!--pnid:yOIiJqyEEhKEnsQMb3fCAr-->本文档基于本地 EPUB《曼昆〈经济学原理：微观经济学分册〉(第5版) 学习精要·习题解析·补充训练》（mankiw-micro-5e-study-guide.epub）抽取的正文撰写，源文约 20.3 万字符，22 章全部含正文，另附「附录 知识点列表」。</p><p><!--pnid:EqD4gw6n2PXYLzoKd3tqDh-->章节名、知识点名与定义式表述均取自该文本原文或原书目录；星级、考查要点等标注体系据该书【前言】说明。</p><p><!--pnid:magpOfkpiJ75CzLY0MRRaO-->全文 12 节。本文只做导读与结构梳理，不替代原书习题；引用定义已标明所属章节，便于回查。</p>
+</div>
+<div class="foot"><span><!--pnid:FE4woRYXdjoFo5YghRCOvC-->曼昆微观·学习精要导读</span><span><!--pnid:BTXyNtRkMnJ9Gy077Smssb-->共 12 节 · 单文件 HTML</span></div>
+</div>
+<div class="top" id="toTop"><!--pnid:luPWBIf5HrMNHINylyvWaD-->↑</div>
+<script>
+(function(){
+  var bar=document.getElementById('pg');
+  function up(){var h=document.documentElement;
+    var p=(h.scrollTop||document.body.scrollTop)/((h.scrollHeight-h.clientHeight)||1);
+    bar.style.width=(p*100).toFixed(2)+'%';}
+  window.addEventListener('scroll',up,{passive:true});up();
+  document.getElementById('toTop').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>

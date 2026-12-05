@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>《控制论与科学方法论》金观涛 华国凡 · 阅读长文</title>
+<meta content="金观涛、华国凡《控制论与科学方法论》全书拆解：可能性空间与控制能力、共轭控制、负反馈放大、信息与通道容量、稳态与超稳定系统、突变论看质变、黑箱认识论的五个断裂点，附 12 球问题的控制公式与一张方法论自查表。" name="description">
+<style>
+:root{
+  --paper:#f7f6f1; --ink:#1c1d1a; --ink-soft:#494a44; --rule:#d5d3c7;
+  --accent:#2c6b63; --accent-soft:#dceae6; --card:#fffef9; --muted:#7f827a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Source Han Serif SC","Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+  font-size:17px;line-height:1.95;letter-spacing:.01em}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:99;transition:width .1s linear}
+.wrap{max-width:780px;margin:0 auto;padding:0 26px 120px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(44,107,99,.28)}
+a:hover{border-bottom-color:var(--accent)}
+.cover{padding:92px 0 52px;border-bottom:1px solid var(--rule);margin-bottom:54px;text-align:center}
+.cover .series{font-size:12.5px;letter-spacing:.42em;color:var(--muted);margin-bottom:26px}
+.cover h1{font-size:42px;line-height:1.32;margin:0 0 14px;font-weight:600;letter-spacing:.02em}
+.cover .sub{font-size:18.5px;color:var(--ink-soft);margin:0 0 22px}
+.cover .byline{font-size:14.5px;color:var(--muted);letter-spacing:.06em}
+.cover .meta{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;
+  font-size:12.5px;color:var(--muted)}
+.lead{font-size:18.5px;line-height:2.05;color:var(--ink-soft)}
+.lead p{margin:0 0 20px}
+.lead p:first-child::first-letter{font-size:52px;float:left;line-height:.92;padding:6px 10px 0 0;color:var(--accent);font-weight:600}
+.toc{margin:56px 0 0;padding:30px 28px;background:var(--card);border:1px solid var(--rule)}
+.toc h2{font-size:13px;letter-spacing:.3em;color:var(--muted);margin:0 0 22px;font-weight:500}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc .part{margin:18px 0 6px;font-size:12px;letter-spacing:.22em;color:var(--accent);border-top:1px dotted var(--rule);padding-top:12px}
+.toc .part:first-child{border-top:0;padding-top:0;margin-top:0}
+.toc li.item{display:flex;gap:12px;font-size:15.5px;padding:3px 0}
+.toc li.item .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px;min-width:22px}
+.toc li.item a{border-bottom:0}
+.toc li.item a:hover{color:var(--accent);border-bottom:1px solid var(--accent)}
+.partist{margin:96px 0 40px;padding-top:34px;border-top:2px solid var(--ink)}
+.partist .pn{font-size:76px;line-height:1;color:var(--accent-soft);font-weight:600}
+.partist h2{font-size:29px;margin:6px 0 12px;font-weight:600}
+.partist .pd{font-size:15.5px;color:var(--ink-soft);line-height:1.9;margin:0;max-width:62ch}
+section.sec{margin:0 0 62px;scroll-margin-top:26px}
+.sec .kicker{font-size:11.5px;letter-spacing:.26em;color:var(--accent);margin-bottom:10px}
+.sec h3{font-size:25px;line-height:1.45;margin:0 0 8px;font-weight:600}
+.sec .dek{font-size:15px;color:var(--muted);margin:0 0 26px;line-height:1.8}
+.sec p{margin:0 0 19px}
+.sec h4{font-size:17.5px;margin:34px 0 12px;font-weight:600}
+.sec h4::before{content:"";display:inline-block;width:16px;height:2px;background:var(--accent);vertical-align:.32em;margin-right:9px}
+blockquote{margin:26px 0;padding:2px 0 2px 22px;border-left:3px solid var(--accent);
+  font-size:18px;line-height:1.95;color:#302f2a}
+blockquote cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:var(--muted);letter-spacing:.04em}
+.note{margin:26px 0;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink-soft)}
+.note .nt{font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:7px;font-weight:600}
+.note p{margin:0;font-size:15.5px;line-height:1.85;color:var(--ink-soft)}
+.note.warn{border-left-color:var(--accent);background:#eef5f3}
+ul.pts{margin:0 0 20px;padding-left:0;list-style:none}
+ul.pts li{position:relative;padding-left:22px;margin-bottom:11px;font-size:16px}
+ul.pts li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+ol.pts{margin:0 0 20px;padding-left:22px}
+ol.pts li{margin-bottom:10px}
+.tbl{margin:30px 0;overflow-x:auto}
+.tbl .cap{font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin-bottom:9px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;background:var(--card)}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;color:#fff;background:#28302d;font-weight:500;white-space:nowrap}
+tbody tr:nth-child(even){background:#f3f4ee}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin:30px 0}
+.stat{padding:18px 16px;background:var(--card);border:1px solid var(--rule);text-align:center}
+.stat .v{font-size:29px;font-weight:600;color:var(--accent);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:6px}
+.pull{margin:36px 0;padding:26px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  text-align:center;font-size:21px;line-height:1.8;color:#282a25}
+.pull span{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.12em;margin-top:12px}
+figure{margin:34px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--rule)}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.7}
+.chk{margin:26px 0;background:var(--card);border:1px solid var(--rule)}
+.chk .ch{display:grid;grid-template-columns:1fr 92px 92px;background:#28302d;color:#fff;font-size:12.5px;letter-spacing:.06em}
+.chk .ch div{padding:9px 12px}
+.chk .cr{display:grid;grid-template-columns:1fr 92px 92px;border-top:1px solid var(--rule);font-size:15px}
+.chk .cr div{padding:10px 12px;border-left:1px solid var(--rule);text-align:center}
+.chk .cr div:first-child{border-left:0;text-align:left;color:var(--ink-soft)}
+.chk .cr .q{color:var(--muted);font-size:12.5px}
+.notes-box{margin-top:80px;padding-top:28px;border-top:2px solid var(--ink);font-size:14px;color:var(--ink-soft)}
+.notes-box h2{font-size:13px;letter-spacing:.26em;color:var(--muted);font-weight:500;margin:0 0 16px}
+.notes-box p{margin:0 0 9px;line-height:1.8}
+.foot{margin:70px 0 0;padding-top:24px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.top{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border:1px solid var(--rule);
+  background:var(--card);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;
+  font-size:15px;cursor:pointer;border-radius:2px}
+.top:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:640px){
+  body{font-size:16px}
+  .cover{padding:64px 0 40px}.cover h1{font-size:30px}.cover .sub{font-size:16px}
+  .partist .pn{font-size:58px}.partist h2{font-size:23px}
+  .sec h3{font-size:21px}blockquote{font-size:16.5px}.pull{font-size:18px}
+  .wrap{padding:0 18px 96px}
+  .chk .ch,.chk .cr{grid-template-columns:1fr 64px 64px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<header class="cover">
+  <div class="series"><!--pnid:wWaSqpLqhsKWWxPBCMZdlS-->书籍长文 · 单文件阅读版</div>
+  <h1><!--pnid:JShxlay9uc2SLteEIf2klw-->控制论与科学方法论</h1>
+  <p class="sub"><!--pnid:NfAIdcUnkrVnKRyuR1DVhH-->金观涛 · 华国凡 — 用「可能性空间」重讲一遍方法论</p>
+  <div class="byline"><!--pnid:LP3rVcnxPK5RLleQSiJNBh-->金观涛、华国凡 著 · 新星出版社 2005 年版</div>
+  <div class="meta"><span><!--pnid:jb7arfj77In0zWofj3qE0Q-->源文 116,307 字符</span><span><!--pnid:F43yAl7JV15jyRhjfO1nDH-->5 章 + 附录</span><span><!--pnid:TxnJ3uut3Dg55UNyhkgUlS-->版权页 143 千字</span><span><!--pnid:75h4ME5VeosyOSfhIRmhQT-->整理于 2026-11-04</span></div>
+</header>
+<div class="lead">
+<p><!--pnid:H5vDl2XdtzGCymbcIzr0Kg-->这本书的写法很不像一本「科学哲学」的书。它开场讲的是作者被一位化学老教授当面质问：你们搞控制论的，说方法论有用，那我现在合成「的确良」一个多月黏度上不去，你们给我出个办法。两位作者都不懂化学，却给出了一个非化学的判断——反应釜是黑箱，你失败是因为拿到的信息量不够，够不成负反馈。一个星期后，实验做成了。</p>
+<p><!--pnid:sDRXjclvQrAYEMDvQcg0tp-->这本书 1974—1975 年以油印本在「文革」后期的学生讲座间地下流传，1983 年才有正式版本，2005 年由新星出版社再版。它在 1980 年代「三论热」里流传极广——台湾版序里作者说，当年那些「极度抽象高深」的名词，「今天书中的内容、概念以及各种词汇已十分普及」。但今天回头看，它的价值不在于介绍了控制论，而在于<strong><!--pnid:nBsxvPlyq4y1MP3qYfZ0oM-->把这套语言翻译成了一套普通人能在实验室、车间、社会分析里直接用的判断工具</strong><!--pnid:BAZzVCodSMU3byc7Y3BQDo-->——而且几乎不用数学。</p>
+<p><!--pnid:7dyoH9cSxnAIA1UIpW7FLx-->全书的骨架是一条链：<strong><!--pnid:fUJtl53jJ7eWPSqI1JVH9w-->可能性空间</strong><!--pnid:1nAstIXsGaA80Vr1vt6pnk-->（控制就是把这个空间缩小）→ <strong><!--pnid:ZIoT6wafYorzqLfZw8qh4o-->反馈</strong><!--pnid:AFyzZ3RURnpeQWWASWaRCq-->（负反馈把有限的控制能力累乘放大）→ <strong><!--pnid:UeqTOB3jIhLgELImMBj5w0-->信息</strong><!--pnid:jWzIFAbrM6LETXpVMpypaY-->（知道＝不确定性减少，通道有容量上限）→ <strong><!--pnid:Yb8BV907nrw9HfQzeEd9Jr-->系统</strong><!--pnid:tfmt6E7X8duAqHwxA7uCrP-->（稳态结构决定行为，超稳定靠不稳定维持稳定）→ <strong><!--pnid:ZVl3rtad4KADo6siayq4Qr-->质变</strong><!--pnid:CAV48vk7SIpenMHotgJVfJ-->（飞跃与渐变都可以，关键看稳态结构）→ <strong><!--pnid:rheLXriWGm6QGFLkz8DZoD-->黑箱</strong><!--pnid:GBz1eVm9bhscEv998vODZt-->（认识是一个可被精确定义、也有明确失效条件的反馈过程）。下面二十一节按这条链拆开，最后给出十二球问题的控制公式、一张自查表和这本书的边界。</p>
+</div>
+<div class="toc"><h2><!--pnid:0KCPUPOPGfNBqQt765GYDK-->目录</h2><ol>
+<li class="part"><!--pnid:v67fQIHlLPYpCuJVF4uQem-->先看清这是一本什么书</li>
+<li class="item"><span class="n"><!--pnid:nFaXkaamyVmZz2rhNc1ABL-->01</span><a href="#what"><!--pnid:rZASKntJ3ndGHchtONKqUK-->一本不讲数学的控制论方法论</a></li>
+<li class="item"><span class="n"><!--pnid:MZDEyUR9YfzLSNz9ogbOEV-->02</span><a href="#map"><!--pnid:DtCh6U9JvBWOzL06oGCvU6-->全书地图：五章各自在解决什么</a></li>
+<li class="part"><!--pnid:KE32oGcN03lEs1Othmw0bT-->第一章 控制和反馈</li>
+<li class="item"><span class="n"><!--pnid:TX81KSY0k2L3mQ6kWSqPnN-->03</span><a href="#space"><!--pnid:LfC3N6v3dYhyfJOpUq2qgd-->可能性空间：控制的本质是「缩小可能」</a></li>
+<li class="item"><span class="n"><!--pnid:ucvmo2hgXuppmizVTTecff-->04</span><a href="#methods"><!--pnid:nRHaCBS7HxzU2DBfFa1WQ0-->五种控制方式，从碰运气到共轭变换</a></li>
+<li class="item"><span class="n"><!--pnid:BdPwi2RAq4zCbtZZgzvhvt-->05</span><a href="#negfb"><!--pnid:FTlNlLxi4fTnel1aW0xlpe-->负反馈为什么能放大能力</a></li>
+<li class="item"><span class="n"><!--pnid:95qnGlw3WeV5kG7SObKjjK-->06</span><a href="#posfb"><!--pnid:2ykYDHr8a3VBDLhI4F343b-->正反馈：为什么它常被叫作恶性循环</a></li>
+<li class="part"><!--pnid:EpSoXYtkUqCrTC9pjuDSRl-->第二章 信息、思维和组织</li>
+<li class="item"><span class="n"><!--pnid:c0W9P40obtt6G9LfWvaJWV-->07</span><a href="#know"><!--pnid:RVz8vf0QudtZYMbMUKQkE1-->「知道」的严格定义：可能性空间的变化</a></li>
+<li class="item"><span class="n"><!--pnid:DDm4NCb5pGW24dL3HaVRcP-->08</span><a href="#channel"><!--pnid:MekMDnkLgRsgpnKaSJmqdV-->通道容量与滤波：信息为什么会被吃掉</a></li>
+<li class="item"><span class="n"><!--pnid:dxLYdWGoz9H0Z3Mxu54rCa-->09</span><a href="#org"><!--pnid:xqMKDZFzvz2YPO0U7wcoZ2-->信息、思维与组织</a></li>
+<li class="part"><!--pnid:vxivnfbukMHeY8cqQohzSZ-->第三章 系统及其演化</li>
+<li class="item"><span class="n"><!--pnid:iXDuT50nPsTTk7lgL0VwIW-->10</span><a href="#causal"><!--pnid:W82ahbmo2Vs6OwWPowpD8a-->四种因果：长链、概率、互馈、网络</a></li>
+<li class="item"><span class="n"><!--pnid:Ewcp1qgDLhHvVKXw8YDU03-->11</span><a href="#steady"><!--pnid:vavXLjzMv3DusAhmnugtTQ-->稳态结构：为什么能预测</a></li>
+<li class="item"><span class="n"><!--pnid:iHjFqmaxlpVngcirIIe9xi-->12</span><a href="#ultra"><!--pnid:pyqT0lL6Y8aF9QI4qtSeEs-->超稳定系统：靠不稳定维持稳定</a></li>
+<li class="item"><span class="n"><!--pnid:p1TaA1xTK282vJJUEBSQt5-->13</span><a href="#selforg"><!--pnid:CQo9dRQVEdlETiTFdVuZ9a-->崩溃、自组织与智力放大</a></li>
+<li class="part"><!--pnid:HxZxeuy7NKW7ZdPAJz5kYu-->第四章 质变的数学模型</li>
+<li class="item"><span class="n"><!--pnid:8JmB7N53mKb581MDFEMbbT-->14</span><a href="#change"><!--pnid:s9SyR8lnmo7DpifHgIRSR9-->飞跃还是渐变：一个可以判定的问题</a></li>
+<li class="item"><span class="n"><!--pnid:LZQLDVf7aygB67WxgOfSKG-->15</span><a href="#joint"><!--pnid:0SjoVb8wcla7GI50JzWAAf-->关节点、矫枉过正与极端共存</a></li>
+<li class="part"><!--pnid:N4AYEtHSN5YDjqspmU55Iy-->第五章 黑箱认识论</li>
+<li class="item"><span class="n"><!--pnid:pOIJAVvXsQWbEVjYRGaw5g-->16</span><a href="#blackbox"><!--pnid:N0Cd1Hus7ooLXsDeeoKhb7-->黑箱：不打开也能研究</a></li>
+<li class="item"><span class="n"><!--pnid:nSZaJBu5BY58SCFijN8xvx-->17</span><a href="#five"><!--pnid:V2OTmEfKYejuodO4SgkUDN-->「实践—理论—实践」失效的五个条件</a></li>
+<li class="part"><!--pnid:gzF2P95aLP44vL8XVbndea-->落地与边界</li>
+<li class="item"><span class="n"><!--pnid:6oxel91N1eSgZmtY3CiFt3-->18</span><a href="#twelve"><!--pnid:3hvGNpDu8OKykyyL6mZqlq-->附录：12 个乒乓球与一条控制公式</a></li>
+<li class="item"><span class="n"><!--pnid:pUibtsOrGgu7UY98DGvZNt-->19</span><a href="#check"><!--pnid:op2KQbKtp3IcncGPVY2dOb-->一张方法论自查表</a></li>
+<li class="item"><span class="n"><!--pnid:TJeUduabciuWhLaHVHkzrF-->20</span><a href="#limits"><!--pnid:Yl2VBPg1ybsFD9Bc7qzLwk-->这本书的局限与读法</a></li>
+<li class="item"><span class="n"><!--pnid:8xl3OdVS5cZ7OZVetL9LCx-->21</span><a href="#onepage"><!--pnid:dkhmPu7gKAnGdIReMor1GG-->一页纸摘要</a></li>
+</ol></div>
+
+<div class="partist" id="part1"><div class="pn"><!--pnid:LKu8sjZDxHjZW475BVpsf3-->01</div><h2><!--pnid:wt0GTv9EbLgORhAZZYJKDG-->先看清这是一本什么书</h2><p class="pd"><!--pnid:uCYP5JANigNNn5wmq36GCA-->它的体裁是「讲座整理稿」，不是教科书；目标是让人能拿去用，而不是知道控制论是什么。</p></div>
+
+<section class="sec" id="what">
+<div class="kicker"><!--pnid:h86LPxMiIYrVpnd9sXGjka-->定位 · 01</div>
+<h3><!--pnid:YDFqOLaH9K7gf1ECeWv67N-->一本不讲数学的控制论方法论</h3>
+<p class="dek"><!--pnid:ZdeVWiczdJ9HTsPClh7h8W-->作者自述的方法：撇开数学，从方法论角度谈控制论。</p>
+<p><!--pnid:BnGsxbvcWrG3MwwJs48T4e-->序言里把动机写得很清楚。1980 年代前后，控制论在各领域扩张得很快——工程控制论、生物控制论、经济控制论、社会控制论——但「对控制论方法本身的研究，特别是从科学方法论角度来清晰地阐述和总结它，反而显得薄弱」。结果是初学者一碰到「信息」「通道容量」「滤波」「超稳定系统」这些名词就被绕晕，再看到数学工具干脆放弃。</p>
+<blockquote><!--pnid:XuTezkn7zhjoxYgx7G6N48-->控制论不是一门只能用数学来表达的科学。这本书我们就打算撇开数学，从科学方法论的角度来谈谈控制论。<cite><!--pnid:qtAaifFfWcIgMg8pv7p1sZ-->——《序言》</cite></blockquote>
+<p><!--pnid:ttROB2XLUVOjV4WoxS28nr-->所以读这本书的正确期待是：<strong><!--pnid:RcnVpnFWjTEdhqvuz0Dcme-->它给你一套描述「怎么控制、怎么认识、怎么演化」的词汇和判据，不给你公式推导</strong><!--pnid:ZKrKV56390moQjSaKiFhvU-->。真正的形式化部分它只用了一次，就是附录里那道十二球问题——而且用得恰到好处，后面会讲。</p>
+<p><!--pnid:TaPjvoMOxAjixFKlWcqutk-->需要说明一点版本信息，因为这本书的流传史本身就是它内容的一部分：油印本 1974—1975 年在学生讲座间流传，1983 年正式出版，台湾版 1988 年由金观涛单独作序，本电子版据新星出版社 2005 年 5 月第一版（ISBN 7-8014-8809-1，143 千字）。台湾版序里作者坦白了一件事：书中不少概念是他们自己的创造，所以和标准 cybernetics、control theory 的构架不完全对得上——「可能性空间」「共轭控制」「组织论模式」都属于这一类。<strong><!--pnid:g13TZZD30GjOgFxDrnbQbj-->这既是它的原创性所在，也解释了它为什么在学院派控制论里引用不多而在方法论读者里流传很广。</strong></p>
+<div class="note"><div class="nt"><!--pnid:GuGEWiTXQBgK8Jct3c03JD-->一句话定位</div><p><!--pnid:2wZKZRUVBGPFsFE7OvHfjD-->如果只能记一句：这本书把「科学方法」从「应该怎样思考」的道德劝告，改写成了「你的控制回路在哪里断了」的技术诊断。</p></div>
+</section>
+
+<section class="sec" id="map">
+<div class="kicker"><!--pnid:8rqq29vdjRZjo9Ciwpb5ua-->结构 · 02</div>
+<h3><!--pnid:IIfvWHQvgev18PAz6RMx1U-->全书地图：五章各自在解决什么</h3>
+<p class="dek"><!--pnid:sVguYiQ6pTpNAXMuv4MH2k-->五章不是并列的知识点，是一条从「控制」到「认识」的递进链。</p>
+<div class="tbl"><div class="cap"><!--pnid:JrLdGYrYa1dBmjEqpcdZGi-->表 1：五章的分工</div><table><thead><tr><th><!--pnid:qmrTpUUZIccf0sib5Lt8kq-->章节</th><th><!--pnid:gKxX5yGX3fhDmv7KdK6xm2-->核心概念</th><th><!--pnid:wuWMvz1aBx4JycQBRIQs9Y-->回答的问题</th><th><!--pnid:4P8vfoNk7MMhyAMfZzFPtf-->可迁移到</th></tr></thead><tbody>
+<tr><td><!--pnid:WuXGwP93yxhEOtqsC4jD4C-->第一章 控制和反馈</td><td><!--pnid:FPwAIEMBjSc2RgeQTTupCF-->可能性空间、控制能力、随机控制、共轭控制、负反馈、正反馈</td><td><!--pnid:Y2FtAsBASsjsLRboPZH1Pf-->人怎么把一个大的可能性收窄到目标？能力不够时怎么办？</td><td><!--pnid:WdhyWRGgUkJAARXDA416Hg-->任何「做不到」的处境</td></tr>
+<tr><td><!--pnid:0OfWxpIfSScO8TQmVpDidx-->第二章 信息、思维和组织</td><td><!--pnid:xWvfZtfUjlgeFVLKYPME1T-->知道、通道容量、滤波、储存、组织</td><td><!--pnid:43YlWvx2oicoexXr76pMlD-->为什么信息会丢失、会被扭曲？什么叫「知道」？</td><td><!--pnid:wQwH0w6rpd0twfhwtBoT69-->调查、取证、汇报、判断</td></tr>
+<tr><td><!--pnid:rbaIaBQdfqAeiIbM0vOO5t-->第三章 系统及其演化</td><td><!--pnid:6VIMZmCUP2CGeWh5nkNE1i-->因果网络、相对孤立系统、稳态结构、超稳定系统、自繁殖、自组织</td><td><!--pnid:K1XvDsmn0Ev0Sy8OQUtsiz-->系统为什么会稳定、为什么会突然崩、为什么长期不变？</td><td><!--pnid:tEYAiNte8YJWW7JUlGPN8D-->制度、市场、组织、生态</td></tr>
+<tr><td><!--pnid:qDtiiTW8qP2aj4PWvWSxaJ-->第四章 质变的数学模型</td><td><!--pnid:JfCIkvvwrODJpKMmXMLmpT-->飞跃与渐变、稳态结构的数学表达、关节点、矫枉过正、极端共存</td><td><!--pnid:djsQP6oO14j0bPcNzLS5lN-->变化是突变还是渐变？能不能选？</td><td><!--pnid:fd4SNsdLNdrYyO1BLTjr0S-->改革节奏、疾病、材料失效</td></tr>
+<tr><td><!--pnid:s3NlGfKnPITZz3J4xIC6y4-->第五章 黑箱认识论</td><td><!--pnid:NQyUv53Cp9UTZjPbm9kR6U-->黑箱、实践—理论—实践、五个失效条件</td><td><!--pnid:9jEN0dsDB3ha5F7bvBhBZF-->认识为什么会在某个水平上打转、无法再逼近真理？</td><td><!--pnid:LO5fTXP6y02xsh8ilacDrI-->一切「反复试还是不行」</td></tr>
+<tr><td><!--pnid:u2reAczcbTRwPz4xSNix22-->附录</td><td><!--pnid:86TYN37179aytU2Fk4TPKN-->12 球问题、控制公式 (M总/Q总) ≤ mA</td><td><!--pnid:lu4CYcHqlb1jCEsi5Gb5tx-->怎么在动手之前就算出「这事能不能做成」？</td><td><!--pnid:N1xBaUPWh0MWFqAK9lPLYz-->试验设计、检测方案</td></tr>
+</tbody></table></div>
+<p><!--pnid:si63dwUJoOP6K1mxQ3bprE-->这张表值得多看一眼，因为五个部分之间是有依赖的：<strong><!--pnid:buSFkS4plhTIDUYl0MaAGp-->第二章的「知道」依赖第一章的「可能性空间」</strong><!--pnid:FJXvACiFuMUV6zCIDdKOCl-->（知道＝你的可能性空间变小），<strong><!--pnid:xgjm6EaKgmhskAiDEpSknS-->第三章的「稳态结构」是第四章的数学基础</strong><!--pnid:VAjEN3P54ROOUSBHAhop7A-->（突变理论的本质就是稳态结构的切换），<strong><!--pnid:JmBRRi04wWSZkEtU3yEyTb-->第五章则把前四章装回一个反馈回路里</strong><!--pnid:UnQ9fr2dCbpyxNHESmbQU6-->——认识本身就是一次负反馈调节，而它失效的方式，恰好对应前四章讲过的那些失效方式。</p>
+</section>
+
+<div class="partist" id="part2"><div class="pn"><!--pnid:ymcb9SsfLIuPCL1opEyH7u-->02</div><h2><!--pnid:RF3sd8E54EGWE6wQcvocp6-->第一章 控制和反馈</h2><p class="pd"><!--pnid:QKrKv1oIKBtBrxURMvRxpB-->全书的地基。搞清「控制＝可能性空间缩小」之后，后面所有章节都只是它的推论。</p></div>
+
+<section class="sec" id="space">
+<div class="kicker"><!--pnid:wj3UEaVCREYQ0oZHZLCPwS-->第一章 · 03</div>
+<h3><!--pnid:kmbZ53iyGr8bvc4FNSvWzv-->可能性空间：控制的本质是「缩小可能」</h3>
+<p class="dek"><!--pnid:03OuYkNDOMOBASrF7VQW8U-->控制能力有定义：实行控制前后的可能性空间之比。</p>
+<p><!--pnid:ilunLUf3LIjSl44UBBhUYd-->书里从最日常的射击讲起。一个命中 10 环的射手和一个打飞靶的射手，差别不在于「谁更努力」，而在于<strong><!--pnid:hnP97xCF9fEztkIscU5TTK-->子弹落在哪儿这件事的可能性范围有多大</strong><!--pnid:gJk6di1k8JetP3diZUTe1K-->。命中 8 环的优秀，因为他把子弹控制在一个比较小的范围；命中 10 环的最强，因为他把可能性空间缩小到几乎是一个点。天平也一样：精确到 0.1 克的天平，意味着 0.1 克以后的位数它不能确定；精确到 0.0001 克的天平，就能把可能性空间缩到小数点后四位。</p>
+<div class="pull"><!--pnid:ffxBbBGD5qchtJ55UyLVso-->控制，就是使可能性空间缩小的过程。<span><!--pnid:VtYv2TMKherJsKtg4J6AUt-->第一章 1.1—1.3</span></div>
+<p><!--pnid:XATVIEBA0HMjGXhKD5Soza-->由此得到那个贯穿全书的定义：</p>
+<blockquote><!--pnid:28zinHuOy9oldJAY0bypLS-->更一般地，我们把实行控制前后的可能性空间之比称为控制能力。<cite><!--pnid:CzlWL45qUGR70bHgLbOvcF-->——《1.3 控制能力》</cite></blockquote>
+<p><!--pnid:yX5grBzqvlkT8IQ5Rn521J-->这个定义的用处常常被低估。它把「能力强不强」这种评价性的说法，换成了两个可数的事：<strong><!--pnid:gA6nqFLOhtEAZs9lnHHIXe-->你原来面对多少种可能，你最后能把它压到几种</strong><!--pnid:1oLDPFM9swArkXZ2bE7xU6-->。压不下去，就是控制能力不够；压下去的方向错了，就是目标定错了。两个问题从此分开，不再纠缠。</p>
+<figure>
+<svg aria-label="控制前后的可能性空间示意" role="img" viewBox="0 0 640 220">
+<rect fill="#fffef9" height="220" width="640" x="0" y="0"/>
+<text fill="#7f827a" font-family="sans-serif" font-size="13" x="40" y="34"><!--pnid:5oY7r79m76gx8e3gRpKgcN-->控制前：可能性空间 M</text>
+<rect fill="#dceae6" height="120" stroke="#2c6b63" width="240" x="40" y="48"/>
+<text fill="#2c6b63" font-family="sans-serif" font-size="14" x="112" y="115"><!--pnid:Xf0K0mVQF0ieiJgnQFX60B-->多种可能的走向</text>
+<path d="M300 108 L370 108" marker-end="url(#ar)" stroke="#2c6b63" stroke-width="1.5"/>
+<text fill="#7f827a" font-family="sans-serif" font-size="12" x="296" y="92"><!--pnid:l6hOt2aqmuQIqzWjULq4i7-->施加控制</text>
+<defs><marker id="ar" markerHeight="8" markerWidth="8" orient="auto" refX="6" refY="3"><path d="M0,0 L6,3 L0,6" fill="#2c6b63"/></marker></defs>
+<text fill="#7f827a" font-family="sans-serif" font-size="13" x="400" y="34"><!--pnid:m6EiZj4HCz1i44dCEig9Yb-->控制后：缩小到 m</text>
+<rect fill="#fffef9" height="120" stroke="#d5d3c7" width="200" x="400" y="48"/>
+<rect fill="#2c6b63" height="60" width="24" x="560" y="78"/>
+<text fill="#494a44" font-family="sans-serif" font-size="13" x="404" y="115"><!--pnid:oX1miNly0HnMkMkSjanWS8-->剩余可能</text>
+<text fill="#7f827a" font-family="sans-serif" font-size="12.5" x="40" y="196"><!--pnid:1LwebaZrHQBWeGhSUyiZtR-->控制能力 ＝ M / m。分母越小，能力越强；这一步是否可能做到，由通道容量决定（第 08 节）。</text>
+</svg>
+<figcaption><!--pnid:0t1ChcGlxqs6yCpqJzRgC6-->图 1：控制就是指可能性空间的收缩。本书后面所有的「能力不足」，都可以还原成这张图里分母压不下去。</figcaption>
+</figure>
+</section>
+
+<section class="sec" id="methods">
+<div class="kicker"><!--pnid:995OTqc2f2V33gpXHwA5Vn-->第一章 · 04</div>
+<h3><!--pnid:JgRzxMPiEApFMokuw09Tel-->五种控制方式，从碰运气到共轭变换</h3>
+<p class="dek"><!--pnid:O3kY071cMYkurxi8WGXohb-->方法是有层级的：越往后，单位动作的控制能力越大。</p>
+<p><!--pnid:ApyMbdsSacdyWQZmGYZhzo-->书里明确说，随机控制、有记忆的控制、共轭控制、负反馈控制「是一切复杂控制方法的基础」。它们的排列不是随意的，而是一条效率递增的阶梯。</p>
+<div class="tbl"><div class="cap"><!--pnid:ELekA6owldE8CsIiAL12wh-->表 2：五种基本控制方式</div><table><thead><tr><th><!--pnid:2iKScKMes7kzun6hx7y5C2-->方式</th><th><!--pnid:AMEjER3keiAwQO5hGxqaiw-->做法</th><th><!--pnid:7Zh6AEDZH67VbiGqBbBRWa-->什么时候出现缩小</th><th><!--pnid:Xi93eYuF46FSlu6ZGcKZxo-->典型场景</th></tr></thead><tbody>
+<tr><td><!--pnid:K6CbnS4plPkaeassRwnCpn-->随机控制</td><td><!--pnid:c2ekm9Dfc9DsCB66NDxyBp-->不断试，直到撞上目标</td><td><!--pnid:GLZGeDTBwPrKgT8xaz2fd5-->只在命中目标那一刻才缩小</td><td><!--pnid:APu7aKeH6N4hfiveSL3fgO-->找钥匙、试密码、盲目试配方</td></tr>
+<tr><td><!--pnid:FWKd9M2iTbHYcUchgiVhv2-->有记忆的控制</td><td><!--pnid:g0EVFVZ2GkTpc9qsC5kNHG-->试过的排除掉，不重复试</td><td><!--pnid:1rsUODas3e2hlBgapF1Flz-->每次失败都永久缩小一点</td><td><!--pnid:NmTpJyTlMNd4IziqFzca0N-->排查故障、排除法</td></tr>
+<tr><td><!--pnid:gcdaPLePNydp1wpazFcXAo-->共轭控制</td><td><!--pnid:chL8Qu6aFiM5ZKuVDOXsdq-->用 L⁻¹AL 把不可控的变成可控的</td><td><!--pnid:KHn8dajHUJe5uj62pHx2C6-->通过变换间接缩小</td><td><!--pnid:MaFFQdo3pRQgkG3by08dVv-->曹冲称象、用仪表操纵生产</td></tr>
+<tr><td><!--pnid:8ZC8SNpzVpMzDw95ijNfWE-->负反馈调节</td><td><!--pnid:JasHiQ8XHrNsJjwC8BFE0F-->朝向减少目标差的方向反复动作</td><td><!--pnid:G4sNwFdUpLRcc7SMeUhVEE-->每次动作都缩小，并且可累乘</td><td><!--pnid:0INjsU24PUW6s8wvoeB6Yo-->老鹰抓兔、导弹寻的、调温</td></tr>
+<tr><td><!--pnid:rTaxuFv521eMXHYgo7oSAa-->正反馈</td><td><!--pnid:xxtVaFQyQSg1mfj5HfvvD7-->让目标差不断增大</td><td><!--pnid:1Ljv0QIJSgqJ0heT6OAkjs-->反向扩大</td><td><!--pnid:TzCspEjFKAZs3dVFzj3trI-->啸叫、军备竞赛、病情恶化</td></tr>
+</tbody></table></div>
+<h4><!--pnid:SedRDi4CgB1zTWU1VLuIK6-->共轭控制：L⁻¹AL 这个式子值得记</h4>
+<p><!--pnid:89rj58UbPKzXjjxoeTC2ij-->书里用曹冲称象解释它。大象称不了，但石头可以一块块称。于是：先把象的重量变换成吃水深度（L），再称石头的重量（A），最后把石头重量变换回象的重量（L⁻¹）。三步连起来写作 L⁻¹AL，数学上称 A 的共轭过程。</p>
+<blockquote><!--pnid:tfUcEF63bt7HcTKpf0hkKI-->这个 L⁻¹AL 过程…通过 L 变换和 L⁻¹ 变换，把我们原来不能控制的事变为我们可以控制的 A 过程去完成。A 的控制范围在施行了 L 和 L⁻¹ 变换后扩大了。<cite><!--pnid:WNN9hx9jzphSYPpwFzYRPo-->——《1.6 共轭控制》</cite></blockquote>
+<p><!--pnid:V4n2jOkURFCPBP0AKx1ARH-->作者进一步指出，<strong><!--pnid:S3X4puM3EejHzpfqIwcZyu-->一切工具的原理都是这个式子</strong><!--pnid:jyRXd7RP1qqStNJh88Pzpu-->：人坐在操作台上按电钮控制生产，仪表把温度、压力、流速变成电脉冲（L），人对着电脉冲做选择（A），另一套装置再把电脉冲变回生产参数（L⁻¹）；人的选择能力本来只够拨几个按钮，经过这一圈，控制的却是整个反应过程。这也是后来「智力放大」的基础——第 13 节会回到这里。</p>
+<div class="note"><div class="nt"><!--pnid:3KlY6V6LG9XScMYPLxCsig-->为什么这个式子对工程和采购都管用</div><p><!--pnid:Bz98fzG3z5q0Za2IavppWL-->凡是「直接判断做不到」的场合，问一句：能不能找一个可逆的中间量，让我在中间量上做那个便宜、可靠的动作？桥梁检测里用挠度、应变片、超声回波代替「直接看内部裂缝」，招标评审里用评分表代替「凭印象比谁好」，都是 L⁻¹AL。</p></div>
+</section>
+
+<section class="sec" id="negfb">
+<div class="kicker"><!--pnid:N0v4ADFSBTCQu7fbIqssjx-->第一章 · 05</div>
+<h3><!--pnid:VFEMugbhYWzbFgd1omAEkb-->负反馈为什么能放大能力</h3>
+<p class="dek"><!--pnid:STNjgGU1XviGGE9v2UmlB2-->关键不是「反馈」这个词，而是目标差逐次变小以后可以连乘。</p>
+<p><!--pnid:FSjXFqG94Gu2YTj82EjGA9-->书里用老鹰抓兔子做模型：鹰每次俯冲，只能把兔子所在的可能性空间缩小一点，单次能力有限。但每俯冲一次，目标差就小一截；下一次是在<strong><!--pnid:R05eZLrtowonqhm75fpe1S-->已经被缩小的范围里</strong><!--pnid:souC7vws0kWuZobvL264S3-->再做选择。于是各次的控制能力相乘：</p>
+<div class="pull"><!--pnid:8bRV4VroTFhf3TimT87wmd-->(A/B)×(B/C)×…×(x/m) ＝ A/m<span><!--pnid:n1wM8I1fAQY6i5I2c3jR4J-->第一章 1.8：单次能力有限，累乘之后可以很大</span></div>
+<p><!--pnid:Fo3s6NglX2oAYlgANzx00I-->因为每一步的比值都大于 1，总的 A/m 比任何一步都大得多。这就是负反馈的真正机制：<strong><!--pnid:L0XdYMbb9qqcYS8TnPfkD4-->它把上一次的输出当作下一次的输入</strong><!--pnid:aNcdtdNhc103xUm0Zkz095-->，有限次俯冲之后，可能性空间由 A 缩到 m，鹰抓到了兔子。工程师照抄这套办法，给导弹装红外导引（眼睛）、计算机（大脑）、姿态控制（翅膀），于是能追着飞机打到月球上去。</p>
+<blockquote><!--pnid:GApkeviLSWuXQJ4w9SzC11-->用通常的话来说，负反馈调节就是「做起来看」。<cite><!--pnid:SroI8iYUHMSTltsD5Uo2Nd-->——《1.8》</cite></blockquote>
+<p><!--pnid:y1kTZchCu7vVUIPUFQtBTx-->「做起来看」这四个字，是全书最实用的一句。它的前提条件必须同时成立，缺一条就不成立：<strong><!--pnid:48mDCdK0kUaeJQLzNsDHo7-->目标要能表示成可测的差</strong><!--pnid:haXV0bDwYBBUxmZfLi9p4Q-->（否则不知道往哪儿调）、<strong><!--pnid:bkSEn8aiJ5Ci2Th2lmQ7NC-->动作要能影响这个差</strong><!--pnid:QyIugMjWEHGvajIFYANIuU-->（否则调了没用）、<strong><!--pnid:cDam3OExavgKDUT3dhwsSB-->反馈不能太慢</strong><!--pnid:QOyJHTgQc0LwESQ5YkpjgY-->（否则调到的是旧状态）、<strong><!--pnid:VcpFjO1Ao2YPyHuSllGWXm-->不能调过头</strong><!--pnid:zbq4z9mJHicYHfrYWff3xn-->（第五章 5.6「反馈过度」专门讲这个）。这四条在第五章会被重新捡起来，作为「实践—理论—实践」失效的判据。</p>
+<figure>
+<svg aria-label="负反馈回路示意" role="img" viewBox="0 0 640 250">
+<rect fill="#fffef9" height="250" width="640" x="0" y="0"/>
+<rect fill="#fffef9" height="46" stroke="#2c6b63" width="96" x="40" y="96"/>
+<text fill="#2c6b63" font-family="sans-serif" font-size="13" x="60" y="124"><!--pnid:ZX3hEjn69jSyNsLxzrGcc4-->目标值</text>
+<circle cx="196" cy="119" fill="#dceae6" r="24" stroke="#2c6b63"/>
+<text fill="#2c6b63" font-family="sans-serif" font-size="16" x="188" y="124"><!--pnid:PIaSVtfJ9EM8xEVjAfu2I1-->−</text>
+<rect fill="#fffef9" height="46" stroke="#2c6b63" width="96" x="266" y="96"/>
+<text fill="#2c6b63" font-family="sans-serif" font-size="13" x="288" y="124"><!--pnid:0p4bv9jlzNGcSws4JUsaol-->执行器</text>
+<rect fill="#fffef9" height="46" stroke="#2c6b63" width="96" x="410" y="96"/>
+<text fill="#2c6b63" font-family="sans-serif" font-size="13" x="432" y="124"><!--pnid:9SnCLYzdeV1b2JIGJOGlAY-->被控对象</text>
+<rect fill="#fffef9" height="38" stroke="#7f827a" width="96" x="410" y="196"/>
+<text fill="#7f827a" font-family="sans-serif" font-size="12.5" x="434" y="220"><!--pnid:leq3Abkw4NQDqHiolhQno0-->测量</text>
+<path d="M136 119 L170 119" marker-end="url(#a2)" stroke="#2c6b63" stroke-width="1.4"/>
+<path d="M220 119 L264 119" marker-end="url(#a2)" stroke="#2c6b63" stroke-width="1.4"/>
+<path d="M362 119 L408 119" marker-end="url(#a2)" stroke="#2c6b63" stroke-width="1.4"/>
+<path d="M458 142 L458 194" marker-end="url(#a3)" stroke="#7f827a" stroke-width="1.4"/>
+<path d="M410 215 L196 215 L196 144" marker-end="url(#a3)" stroke="#7f827a" stroke-dasharray="4 3" stroke-width="1.4"/>
+<text fill="#7f827a" font-family="sans-serif" font-size="12" x="232" y="232"><!--pnid:q4Q3tN8ndAlDfHOC7FQlfG-->反馈：把结果拿回来比较</text>
+<text fill="#494a44" font-family="sans-serif" font-size="12.5" x="512" y="124"><!--pnid:U1X1QSXon32pzBKMNmHAmq-->输出</text>
+<defs>
+<marker id="a2" markerHeight="8" markerWidth="8" orient="auto" refX="6" refY="3"><path d="M0,0 L6,3 L0,6" fill="#2c6b63"/></marker>
+<marker id="a3" markerHeight="8" markerWidth="8" orient="auto" refX="6" refY="3"><path d="M0,0 L6,3 L0,6" fill="#7f827a"/></marker>
+</defs>
+<text fill="#7f827a" font-family="sans-serif" font-size="12.5" x="40" y="52"><!--pnid:XXXQBdgWvNxk0hjKIj2JkT-->回路断开的位置，就是「明明努力了却没用」的位置。</text>
+</svg>
+<figcaption><!--pnid:XpLyoc7zyiez26thvOZM8j-->图 2：负反馈回路。任何一环不成立，调节就退化成随机控制。第五章的五个失效条件，本质上都是在这张图上找断点。</figcaption>
+</figure>
+</section>
+
+<section class="sec" id="posfb">
+<div class="kicker"><!--pnid:wPCIFI50yJRYxbAW75WhQC-->第一章 · 06</div>
+<h3><!--pnid:aRnpuLqYuhQ00ofLmbSP7C-->正反馈：为什么它常被叫作恶性循环</h3>
+<p class="dek"><!--pnid:joZQvZzwylwmQuzEl9wnR3-->同样是反馈，方向反了，控制就变成失控。</p>
+<p><!--pnid:0OveCdhl9vTHHd6iF5p5I9-->书里先举了一个相当漂亮的例子。晋朝有两个人在一起对诗，规则是说一件危险的事、越危险越好。「矛头淅米剑头炊」——在刀尖剑尖上淘米做饭；「百岁老翁攀枯枝」；最后「盲人骑瞎马，夜半临深池」。作者用这个说明：<strong><!--pnid:5Ohf9uQdP55iO7MCsDxotS-->危险是一个可以被正反馈不断推高的量</strong><!--pnid:eCgblyBow7do9HDevHt6EX-->，每一次都在上一次的基础上再加一点，没有自然的上限。</p>
+<p><!--pnid:UwXuyUmaI3WupA6ZLGcx8Z-->正反馈的机制是目标差不断增大，所以它往往标志着控制过程的破坏。书里给的例子跨度很大：军备竞赛不断升级，远远偏离「缓和」这个目标值；三极管的再生回路把集电极和基极耦合起来，让微弱信号迅速放大；中医与西医在这一点上判断一致——单纯的正反馈几乎无一例外地导致疾病，因为健康依赖内环境的稳定，而正反馈使人离必须维持的稳定态越来越远。</p>
+<blockquote><!--pnid:90KpSUShEnZ9qnnHPKxst9-->正反馈现象的名声不太好，人们常常把它叫做「恶性循环」…它往往标志着达到预定目标的控制过程的破坏，即表示一个失去控制的过程。<cite><!--pnid:q5sbQ9DFYqcy38Mcjnbpa2-->——《1.9 正反馈与恶性循环》</cite></blockquote>
+<p><!--pnid:QizininRQSpsLD9BMkuvQQ-->这里要克制一点：<strong><!--pnid:dWCGXjW1QK2JGk8rYi6KVp-->正反馈本身不是坏事</strong><!--pnid:G1EB9C8jNdF5yDuV05sc7A-->。书里没有否定它——信号放大器、连锁反应、临界前的加速，都是正反馈。它坏只在一种情况下：当你想要的是一个稳定值时，它把你推离那个值。判断标准永远是「你的目标是稳态还是放大」，不是「正反馈好不好」。</p>
+</section>
+
+<div class="partist" id="part3"><div class="pn"><!--pnid:JNFreZjzABxNd5vqasX1rW-->03</div><h2><!--pnid:2abmojKz6plIWGbSyI0sWZ-->第二章 信息、思维和组织</h2><p class="pd"><!--pnid:2a4j0WKa8cSA9Rr1aubycb-->这一章把「知道」变成可度量的事，同时给「信息丢失」找到了工程学解释。</p></div>
+
+<section class="sec" id="know">
+<div class="kicker"><!--pnid:lzRONkWR68qVH9KoEl1zdX-->第二章 · 07</div>
+<h3><!--pnid:47Ru0Y5YeCphFhZzvLvm5i-->「知道」的严格定义：可能性空间的变化</h3>
+<p class="dek"><!--pnid:QR30KrZKdKuXApILxawRfx-->不是「脑子里有东西」，而是「可能性空间变了」。</p>
+<p><!--pnid:Wd2hPeHqO6QUPtoekVlOrx-->书里用两个例子把这件事说透。你没看桌子时，桌上放的是杯子、本子、钢笔还是香烟，可能性很多；你看了一眼，可能性空间变小了——这就是知道。反过来的例子更精妙：地震队原本只知道「不震」这一种状态，发了预报之后，你知道的可能变成两个（可能震、可能不震）——<strong><!--pnid:vkTHzfSKQD5n3rfAX5oq33-->可能性空间反而变大了，这种「知道」同样成立</strong><!--pnid:7jLdBccNWtV8Gg1B39boJa-->。</p>
+<blockquote><!--pnid:quWOwcOANqGKg2r4x7gSAr-->所谓「知道」，实际上就是我们头脑中关于事物变化可能性空间变大或变小的过程。在绝大多数情况下，可能性空间变小。<cite><!--pnid:KpdlXGAht9eCF1ooaagme3-->——《2.1 什么是知道》</cite></blockquote>
+<p><!--pnid:oOBFzg2kIut0lvt3KZUllP-->这个定义有两个直接后果。第一，<strong><!--pnid:uEyvPxK5jH9oALjrjsWFrf-->「知道」是可以比较多少的</strong><!--pnid:sfqb1M2xylKugmZ7O5hL3d-->：把十种可能压到一种，比压到三种，知道得更多。第二，<strong><!--pnid:sXd5pYGuK5cQXwS8DhgLVZ-->「不知道」不等于「没有信息」</strong><!--pnid:C2b6bOjj7kHMYyzRt0e8ho-->：一个错误的情报同样改变了你的可能性空间，只是方向错了——这正是 2.5 节「滤波」要处理的问题。</p>
+<p><!--pnid:v8GDI7feBarONvDyW9nhhF-->紧接着的一节标题很尖锐：「信息是一种客体吗」。作者的答案是谨慎的：信息必须有物质载体，但信息本身不等于载体；2.3 节末尾还专门提醒，信息经过人的思维会被变换，<strong><!--pnid:rNpVVtumwxcGYx5DRe5Uw3-->切不可把经过头脑加工、带有主观色彩的信息与客观事件混为一谈</strong><!--pnid:6RaRvDbJhoyBHV9w3hSG0v-->。书里举的例子是目击者对一件黑短衫的描述——有人说是全红的，有人说是咖啡色的，有人说是条纹的。</p>
+<div class="note warn"><div class="nt"><!--pnid:4Ps4k5i7lmbLiResOQtOI0-->这一节对实务的提醒</div><p><!--pnid:PJ8GVsX9sB2WPRbZ8McHqx-->任何「我了解到的情况」都要问三层：原始事件是什么、载体（记录/仪器/转述）可靠不可靠、经过谁的头脑加工过。三层里任何一层出错，可能性空间都会朝错误方向收缩，而你还以为自己更清楚了。</p></div>
+</section>
+
+<section class="sec" id="channel">
+<div class="kicker"><!--pnid:5Q2KCrFtD7z7FkpAwRwg0d-->第二章 · 08</div>
+<h3><!--pnid:DJBWrgtFWkarvim6LZiDYW-->通道容量与滤波：信息为什么会被吃掉</h3>
+<p class="dek"><!--pnid:JEyE8sh08oM1OZzCuqJMb6-->通道有上限，干扰有三类，对付干扰的动作叫滤波。</p>
+<p><!--pnid:PfqdlUkYbXwGMwbnguchPm-->「通道容量」这一节从地震预报讲起：警报器只有响与不响两种可辨状态，所以它能传递的信息量有上限——<strong><!--pnid:AVMXN0dg3WE8nvR5lwkgFS-->通道的容量取决于它有多少个可区分的状态</strong><!--pnid:7wcXPNbhk4xsmrwihCSIWd-->，而不是取决于你有多想说清楚。这个观点在当时很新：它把「沟通不畅」从态度问题变成了工程问题。</p>
+<p><!--pnid:MFb5wJwBNkuidt34O9HbnN-->书里把干扰分成三类（原文归类）：</p>
+<ol class="pts">
+<li><strong><!--pnid:HjEtf5ZE9gOEOyJSOaTspo-->自然干扰</strong><!--pnid:MWUxdqC93fh4QJQ9HnyaxT-->——信号在自然传递中衰减、变形；</li>
+<li><strong><!--pnid:cD9JkbOya45iQUVbRv8prw-->噪音</strong><!--pnid:1unrwDcrYxDHbFs0SFwQQt-->——外来因素影响了通道的可辨状态；</li>
+<li><strong><!--pnid:a38dqUyfLoNtLfRsJ8vnai-->主观干扰</strong><!--pnid:r9KkcvE09jKOITzqdECIWO-->——发生在人接受信号的过程中。</li>
+</ol>
+<p><!--pnid:KXq0WEXJUTX3Pok62OvaMI-->对付干扰的整套动作叫「滤波」。书里列举的方法有明显的方法论层级：最直观的是<strong><!--pnid:CiwiqTUOVKVCh8AvpXXTa3-->重复传递</strong><!--pnid:QL28BW7pQpaEz48BJD7O3p-->（没听清就请对方再说一遍，小学生背课文也是这个原理）；再往上是<strong><!--pnid:NqczpPQoXg0JzmLMm48sRt-->在不同通道上传递同一信息再比对</strong><!--pnid:NaPTBYrTUbWuWY8SC8Rbrl-->（多个独立来源互相校验）；还有利用<strong><!--pnid:Dl07dycW20ocJdyvxmhliX-->已有知识结构</strong><!--pnid:CSkZzH8MtKEKWzr7pPJ2B5-->去筛（你知道句子该有的语法，所以能在噪音里补出缺的字）。作者有一个判断很到位：</p>
+<blockquote><!--pnid:1KdvNIJL35Hh2yISmNKPSF-->人类从开始传递信息的第一天起，就在和干扰作斗争了，这在控制论中称为「滤波」。它反映了人类能动地认识世界的一个重要方面，使人类的观察力区别于镜子的反射。<cite><!--pnid:poPFedyXrCHtfFLkazr40O-->——《2.5 滤波：去伪存真的研究》</cite></blockquote>
+<p><!--pnid:tx77MOZqVrMK6lXFgIvWh9-->「观察力区别于镜子的反射」这句话，是这一章的价值所在：<strong><!--pnid:bIbwt3r1Z6YlFKbkSWJhO4-->认识不是被动接收，而是主动去噪</strong><!--pnid:fmeoDZaWDtxHPzZ1YOMO7T-->。这也解释了为什么「多看几个来源」有效——不是因为来源多就更真，而是因为独立通道的噪音不相关，比对时能互相抵消。</p>
+</section>
+
+<section class="sec" id="org">
+<div class="kicker"><!--pnid:OtrgUuymqghzd2kQrZIGHN-->第二章 · 09</div>
+<h3><!--pnid:y8RxLdBjHx0CKcW1VbdhME-->信息、思维与组织</h3>
+<p class="dek"><!--pnid:PitjT2JwHgWgY57iacYAz6-->「组织」被定义成一种信息状态，这为第三章做好了准备。</p>
+<p><!--pnid:4smCjHgin0HYLT5KmLEO86-->2.6—2.8 三节讨论储存、思维加工和组织。储存的关键是<strong><!--pnid:5bZl6SF1Op4fi12vzp5O27-->载体换了但可辨状态保住了</strong><!--pnid:3FHTFrR4AHYaEgkWm8pscn-->（记忆、文字、磁带都是这个道理）；思维加工的关键是<strong><!--pnid:cal9YCm0apB73C81trQhNy-->变换过程中会引入主观色彩</strong><!--pnid:RxZ1zxYCnvWtLnmV4ZqLa3-->（见上一节的黑短衫）；而「组织」在控制论里的含义接近于<strong><!--pnid:Mtoi786K2m7e7iqdwzY9bE-->系统内部可辨状态的有序程度</strong><!--pnid:UAMR8EtQtZqKfikXPILRyc-->——一个系统如果各部分之间有稳定的、可预期的约束关系，它就是有组织的；关系被打乱，组织度就下降。</p>
+<p><!--pnid:TE9bdtBOg76k4ewWKc9XGI-->把这三节串起来，其实是在给第三章铺路：<strong><!--pnid:4KaflX6rQTkOaSYRxtoMWR-->如果说「控制」处理的是可能性空间的大小，「信息」处理的是可能性空间的清晰度，那么「系统」处理的就是这些可能性之间怎么互相约束。</strong><!--pnid:foGigQ2KqoCErMhDiPo8YL-->约束稳定，系统就稳定；约束崩了，系统就演化或者崩溃。</p>
+</section>
+
+<div class="partist" id="part4"><div class="pn"><!--pnid:GkCIMSw8a7118sMppFNwce-->04</div><h2><!--pnid:sDWYWbmbSyTeBWx2qtWKLG-->第三章 系统及其演化</h2><p class="pd"><!--pnid:qpYaTq5MMzPVpmLM2WezaL-->从「一个控制回路」走到「由许多回路组成的系统」：为什么会稳、为什么会崩、为什么长期不变。</p></div>
+
+<section class="sec" id="causal">
+<div class="kicker"><!--pnid:PkvCgLXcQwAriiHChERHCJ-->第三章 · 10</div>
+<h3><!--pnid:KVSd5MSTf9ICRk4GY9daFJ-->四种因果：长链、概率、互馈、网络</h3>
+<p class="dek"><!--pnid:c0peCR1aSYNyyrl5qm8xob-->系统研究第一步，是把「因果」这个词拆开用。</p>
+<p><!--pnid:5ii5UhBZkSMH6a0AtJ8yuh-->作者把因果联系分成四类，这四分法本身就是一个好用的诊断工具：</p>
+<div class="tbl"><div class="cap"><!--pnid:549i2BG0oKhKJhb2wD7XPS-->表 3：四种因果联系</div><table><thead><tr><th><!--pnid:0dT6QPA7PzA3vamq8icqaT-->类型</th><th><!--pnid:z2EsZpr9E85iLkabxcbl9H-->结构</th><th><!--pnid:dGZXlJwtwnA3mnEheBo79V-->形态特征</th><th><!--pnid:1zoFAcSDKS5eB0kPcrzt88-->误判后果</th></tr></thead><tbody>
+<tr><td><!--pnid:0UZ4wzB65luQzDFnXSJ8jW-->因果长链</td><td><!--pnid:dNrgj5BW8FRBR6whLuoNR6-->A→B→C→D…</td><td><!--pnid:8R5SlVikozkJOY1x0rj7IL-->线性传递，越往后越弱</td><td><!--pnid:WrkCEd5hMBifEwm5DVlUPL-->把远期结果归给最近的原因</td></tr>
+<tr><td><!--pnid:WWIsJHQT7Q808ROnbE7mDx-->概率因果</td><td><!--pnid:Fg7gTIu4ddIDXXLr6c1pLM-->A 使 B 更可能</td><td><!--pnid:LRctwLQPbVK6m4xTSoakdD-->只在统计上成立</td><td><!--pnid:11dhcVdu9yn1CnMnwI7hHh-->拿单次结果否定规律</td></tr>
+<tr><td><!--pnid:52ByFrd2B0Zt1fCFKAGjLS-->互为因果 / 自为因果</td><td><!--pnid:e3Y3YAWX9x8rlQyIafegh7-->A↔B，或 A→A</td><td><!--pnid:HXaFmoqhFnii9omyCX6guu-->自己推动自己（就是反馈）</td><td><!--pnid:SWmmVYlaWJPPkCVVgW9Z1r-->硬要找「第一因」，找不到就放弃分析</td></tr>
+<tr><td><!--pnid:8bGDpHHnbKwmX80sUcu7nD-->因果网络</td><td><!--pnid:SKlxHtCBBDvttqJYVFv5gg-->多对多交织</td><td><!--pnid:pXi4mxhZZuoLMOTXN7DZ6q-->局部改动有远端后果</td><td><!--pnid:u9bCoNgvfTXcshqyRuXn3U-->以为只改了一处</td></tr>
+</tbody></table></div>
+<p><!--pnid:8ulm0NWx0ei8EBOlwlUqM2-->为什么必须先分这四类？因为<strong><!--pnid:IRVtbpcFtG0LcOkAqMQTXu-->四种结构下的正确做法互相冲突</strong><!--pnid:aIvFJEtQS8xpA6zVMrMQqU-->。长链里要找关键环节，网络里要找约束最强的连接；概率因果里要样本，互为因果里要盯住回路增益。用错结构，越努力越偏。</p>
+<p><!--pnid:FBV0kwmLm0DNoPJubFefmn-->3.2 节「相对孤立系统」是这一章的技术核心。现实中不存在真正孤立的系统，所以任何研究都必须<strong><!--pnid:6GczX7G8GJtVx0kbfi8NBm-->先把系统从环境里切出来</strong><!--pnid:DDqT7iv8B2aTVpQ4lNAu2G-->——切的时候要保证「被切掉的部分对它的影响足够小，或足够稳定」。作者把它称为相对孤立系统。这个方法论的诚实之处在于：它承认<strong><!--pnid:2URiCiGCrPUccT0qCSzhLv-->系统的边界是研究者的选择，不是自然给定的</strong><!--pnid:crNaFcAVk3prCIfgLhZqec-->，而这个选择会直接决定结论。选错了边界，模型再精确也无意义。</p>
+</section>
+
+<section class="sec" id="steady">
+<div class="kicker"><!--pnid:zUV3OGZiL7lnuLVmbTJwAE-->第三章 · 11</div>
+<h3><!--pnid:rgUDdsOtOKPQT42xiXnW96-->稳态结构：为什么能预测</h3>
+<p class="dek"><!--pnid:9Bg4vPK8Nvh9iW1mo9bJDn-->系统的行为不由初始条件决定，由它的稳态结构决定。</p>
+<p><!--pnid:pOOYzVHYUVkBm3RlgWwBmI-->书里对「稳态结构」的说明集中在 3.3—3.6：一个系统内部各部分相互作用方式不变时，整个系统会保持在某个稳定状态里，并且有抗干扰能力——扰动之后会回来。3.4 节把这一点推进成一个可操作的预测原理：<strong><!--pnid:NHeDTRF3pCUKyHB0HgVAJh-->只要稳态结构没变，长期行为就可以预测，哪怕你完全不知道初始值</strong><!--pnid:kc2mi4VhoxfnQgFqrrL9FX-->。</p>
+<p><!--pnid:0d7cPNrfxJcqQtHZQKkxEY-->这对实务的意义很大。举例来说，一个审批流程如果每个环节的激励结构和责任划分没变，那么换人、换系统、换表格，产出的结果分布通常也差不多——因为行为由结构决定。反过来，<strong><!--pnid:AmVb0xwPXi0oJQVE89LW8N-->想让结果变，就必须动结构</strong><!--pnid:f6kV3KahQgC6VT88NarWUG-->；只动口号和人，是在动初始条件，不是动结构。</p>
+<p><!--pnid:A2UyFK7QlvKPwHL5wn5ksu-->3.5、3.6 两节补充了两种常见误读：<strong><!--pnid:K2v84ltaefpWXz8n11br7Q-->均匀不等于稳定</strong><!--pnid:NFs4u1h3PN5wruzvmLF45A-->（一个处处相同的状态可能极不稳定）；<strong><!--pnid:3uXyoUGphTEEzwlQ1fnGax-->不稳定也不等于失控</strong><!--pnid:IdSolCwt5xYGsC2rDFoB2v-->，很多系统表现为周期性振荡——它在两个状态之间来回，却不发散。<strong><!--pnid:vWInddverWqO7qKbKtDF1U-->振荡是稳定的另一种形式</strong><!--pnid:FGwEIeBuQCDETmQnvROZfk-->，这一条在第五章「反馈过度」里会以另一种方式回来。</p>
+</section>
+
+<section class="sec" id="ultra">
+<div class="kicker"><!--pnid:NVGqIaIQxNdhPzl3PRmtqt-->第三章 · 12</div>
+<h3><!--pnid:9cUbx1c7Co9PakhpQpb7HU-->超稳定系统：靠不稳定维持稳定</h3>
+<p class="dek"><!--pnid:AHbNyBUlQ8lN77dfCQpqBd-->全书最著名的一节。它解释了一类「怎么打都不变」的系统。</p>
+<p><!--pnid:yC3MWGCMpP0pIJfGFzlqTq-->书里先给了很朴素的例子。恒温器是一个普通稳定结构，但零件总会坏；坏了以后这个系统可能演化到另一个稳定结构去。如果再加一个机制——一个看见恒温器坏了就去换零件的人——系统一旦被破坏，不久又回到原来的结构。这就是超稳定：<strong><!--pnid:v6j4djcfz0Q5KLEIZ3ydSL-->它比普通稳定结构多了一层，这一层通过对不稳定的修复来实现稳定</strong><!--pnid:4azpjPXyhPKvNDqoKsjgVW-->。</p>
+<blockquote><!--pnid:RxX4iR3AajFyNUdws0Pe1B-->超稳定系统有一个重要特点，就是靠不稳定来维持稳定。<cite><!--pnid:ie4SGv6j14E3bGydRO3BTP-->——《3.7 超稳定系统》</cite></blockquote>
+<p><!--pnid:EvdEM2U5EgWaZEPYJCmisD-->更有意思的是修复者不必是人。自然界能长期保持不变的系统，绝大多数是<strong><!--pnid:qvbF7wjft9QKQEbQEnZbsd-->自己带着修复机制</strong><!--pnid:Nhtg1LaqqIoHTz475RZ8wO-->的。于是它们表现出一种特殊节律：稳定—不稳定—稳定，其中「不稳定」阶段的全部作用是把系统推回<strong><!--pnid:eAk6UZKXf2giaSRWrQxB4f-->原有的</strong><!--pnid:5itK219BdSzxE2z60FNMhk-->稳态结构，而不是新的结构。作者由此引出那个著名的应用：</p>
+<blockquote><!--pnid:cAxCVjnqkxnjBThI3j2K1W-->这种超稳定系统应用在社会科学中，非常有趣地说明中国封建社会长期停滞的原因。中国封建社会有两个明显特点，一个是几千年来社会结构基本保持不变，另一个是几百年出现一次周期性的大动荡。这明显地表现出超稳定系统的特点。<cite><!--pnid:8vwQeQr3m8F0PA5phDLRxv-->——《3.7》</cite></blockquote>
+<p><!--pnid:yGJLLlPaKqhbgK4YhrC4b8-->这就是金观涛后来在《兴盛与危机》里系统展开的「超稳定结构」假说的雏形。放在方法论层面，这一节给出一个非常有用的识别信号：<strong><!--pnid:oH4N7lOkEibx3PcaFEkxRx-->当一个系统反复出现「大动荡之后原样复原」，它多半不是稳定，而是超稳定</strong><!--pnid:pf4ZQ9nXQ0Om1wwUlzjdTy-->——动荡本身就是修复程序的一部分。这个判断对组织、行业、制度都适用，而且比「它很顽固」这种描述精确得多。</p>
+<div class="note"><div class="nt"><!--pnid:90bH6lMAg2l9Z7zq4GvXti-->顺带一个知识锚点</div><p><!--pnid:4mMpnjqdyFAkE9dzdzmtlS-->这一节还提到，超稳定系统也叫自稳定系统，概念最早由控制论专家艾什比在《大脑设计》里以「内稳定器」的形式描述；作者进一步指出，中医脏象学说把人体分为五个主要子系统并强调相互资生制约，在某种意义上正是人体内稳定器的一个简化模型。</p></div>
+</section>
+
+<section class="sec" id="selforg">
+<div class="kicker"><!--pnid:EdzBp8XQCrIf2tfrEpzTxu-->第三章 · 13</div>
+<h3><!--pnid:1uqKGorSXdv0YWsQxeICZM-->崩溃、自组织与智力放大</h3>
+<p class="dek"><!--pnid:F3sZf0miiJuDW1lSVBK964-->三种「结构改变」的路径：坏掉、长出来、被工具放大。</p>
+<h4><!--pnid:FNZ1Lpk22lsoUj5VlIlyNP-->一、自繁殖：崩溃为什么会加速</h4>
+<p><!--pnid:SplDt9OL4zU0Oem2D2ovcD-->3.9 节的「自繁殖现象」讲的是系统崩溃的一种特殊形态：某个产物本身又能催生更多同样的产物，于是脱离控制、指数增长，直到系统承载不住。它和技术上的正反馈是同构的，只是后果落在系统结构上——核裂变、谣言扩散、挤兑，都是这个形状。识别它的关键不是「增长很快」，而是<strong><!--pnid:aJoQK6CMgjg23PZlv0Su0u-->增长的量反过来成为下一步增长的原料</strong><!--pnid:R17FJd46VCDThXhnYiQMwF-->。</p>
+<h4><!--pnid:jk5u3N0QlsOglbNNAxG9Qw-->二、自组织：秩序为什么能自己长出来</h4>
+<p><!--pnid:k8wiBcFYfmNtpHwqqZn8YP-->3.10 节讨论自组织系统：在没有外部设计者的情况下，系统内部相互作用可以产生新的有序结构（晶体析出、贝纳尔对流都是经典例子）。作者先列了自组织的五个特点——有组织核心、系统本身处于不稳定或亚稳定、内部有自动选择链、过程不可逆、差之毫厘失之千里——然后给出三条可操作的条件，这几条非常实用：<strong><!--pnid:8IivkVkrXhgOqmBZ5ktVgd-->①</strong><!--pnid:zrxMJru6fSildNPDrceNfD--> 控制组织核心（人工降雨就是人为散布碘化银当雨滴核心）；<strong><!--pnid:h8RNMsOen0DqUgu4xlMOPo-->②</strong><!--pnid:DaHl4RYON5UYGwrmJ1utn6--> 把系统调到「最适合产生新组织」的亚稳定状态——原来各部分相互作用太强就减弱，太弱就增强（他用制晶体的母液举例：通过浓度和温度调到过饱和）；<strong><!--pnid:e5bQThnf26DbAP3Mui0m1C-->③</strong><!--pnid:d6JshlVQVnYi7IRF2ijDxD--> 因为自组织过程不可逆，必须密切观察、不失时机地控制。</p>
+<p><!--pnid:eWOG8Qft99IJ3hN0Btw2uk-->「差之毫厘，失之千里」这一条他讲得最精彩：自组织核心的微小差别会导致最终组织形态的巨大差别。药理学里的竞争性抑制就是这样起作用的（对氨基苯磺酰胺的分子长得太像对氨基苯甲酸，细菌分不清，于是造出一批没用的叶酸，繁殖被遏制）；书中还引了管仲论马厩——第一根木料用曲木，后面就全得用曲木，直木全废，所谓「上梁不正下梁歪」。</p>
+<p><!--pnid:EMwaW6UBwQE5PSTgAked3R-->换成白话：<strong><!--pnid:mR3WagM4cLJDGtkIVeBCXm-->自组织不是放任，是调参 + 等临界 + 及时介入</strong><!--pnid:wieWLtKEHMHvR7HrZtwtWn-->。三个动作缺一个，要么长不出来，要么长歪了收不回。</p>
+<h4><!--pnid:hJMHRRSF0CfwU6Thalew16-->三、智力放大：选择的放大</h4>
+<p><!--pnid:r5Zeul5UiO0sfHBHOgYfrK-->3.11 节把「智力」直接定义为<strong><!--pnid:OAMxAuBntHtN6NBa30T2wW-->单位时间内进行正确选择的能力</strong><!--pnid:NEKaBZjc1PGfWFpW66kpTZ-->，于是「智力放大」就是「选择能力的放大」，和第一章的控制能力接上了。书里的典型例子是矿石浮选：人不去一块块挑矿石，而是先在极小范围内做一次选择——选对选矿剂——再由选矿剂在极大范围内完成分选。<strong><!--pnid:MF1U1CBJtYsOWSqlvUITtT-->人只做那个「小范围但决定性的选择」，机器或机制去做「大范围但重复的选择」。</strong></p>
+<blockquote><!--pnid:91uvwx8LHrjnHJlDT0eS6W-->控制论把智力在某种程度上看作一个人或一个组织在单位时间进行正确选择的能力。<cite><!--pnid:DQEU7kKQ0Lr2o1i6XL0ECz-->——《3.11 智力放大与超级放大器》</cite></blockquote>
+<p><!--pnid:8LJZahjY0KhyGg2FMUxVMz-->这个定义放到今天格外顺：任何自动化、任何流程、任何代码，都是在做同一件事——把人的选择压缩到少数几个关键接口上，让机制去放大它。反过来说，<strong><!--pnid:7Yj9GUvwH1qrMLXppw0HrV-->如果一个「智能」系统让你做的判断变多了，它就没在放大智力，只是在搬运动作</strong><!--pnid:9pqm033z8Xl1P0paQ9aAAg-->。</p>
+</section>
+
+<div class="partist" id="part5"><div class="pn"><!--pnid:8rE901gBXkOUKqtrYhqRsc-->05</div><h2><!--pnid:vY3QwFANRXUq5no07Mh6Gm-->第四章 质变的数学模型</h2><p class="pd"><!--pnid:fDfNrJb8Noa0mL65hgzyjQ-->这一章把哲学上吵了两千年的「飞跃还是渐变」变成一个可以用稳态结构判定的技术问题。</p></div>
+
+<section class="sec" id="change">
+<div class="kicker"><!--pnid:77YBZZfbd44MlKYvl5CvsM-->第四章 · 14</div>
+<h3><!--pnid:3GktZGnzDSi2aO9piFQf9R-->飞跃还是渐变：一个可以判定的问题</h3>
+<p class="dek"><!--pnid:neOJyqgItbmycZyQ1RPHRA-->关键不是举例子，是看事物的稳态结构在水面下是什么形状。</p>
+<p><!--pnid:5jZv5bA3Q2piTvYQKyK5RT-->作者的立场很清楚：历史上飞跃论和渐变论都靠「举例子」来论证——慷慨的大自然两边都能提供无穷的例证，所以这场争论永远不会靠举例结束。他们要换一个办法：用系统演化理论给出<strong><!--pnid:wX67ng7hja5UEAFSpSdWDh-->判定原则</strong><!--pnid:e0Zbla3DhJvAFVNS0XgSRc-->。工具是 1972 年法国数学家雷内·托姆（René Thom）的突变理论（catastrophe theory，中文也译「灾变论」）。</p>
+<p><!--pnid:dXXNsFLork5jRRkuJX5fkB-->书里对托姆结论的转述值得记住：<strong><!--pnid:OhhNtRsPcIQhpAyOu456Zt-->当条件变量少于 4 个时，自然界的各种突变只有 7 种基本方式</strong><!--pnid:NzHyA8TCiAM4Ku6BToKSuw-->——折线型、尖点型、燕尾型、蝴蝶型、双曲型、椭圆型、抛物型。作者的评价是：突变理论的核心思想正是上一章讲的稳态结构，所以它本质上是控制论、系统论方法的延伸，而不是另一套东西。</p>
+<p><!--pnid:eq0UQ1lbeipQBZjMl7yQ06-->这一段最有价值的是它自己的立场修正——<strong><!--pnid:hK7k0sEJ7nRudXTtV5na46-->质变既可以通过飞跃实现，也可以通过渐变实现</strong><!--pnid:ycrIsNanURlwkWdI6GbqJI-->，而且对尖点型、蝴蝶型这类「偶次势函数」的突变，稳定态之间可以可逆转变，因此原则上可以通过控制条件的变化<strong><!--pnid:m8cu1fWa9TU2gBbWPjrItk-->选择</strong><!--pnid:LL2wkXOzCc6bJHOvMfc9zI-->用飞跃还是用渐变；而对折线型、燕尾型这类「奇次势函数」的突变，存在不可逆稳定态，选不了。这个区分很硬核：<strong><!--pnid:ukBI0zSwmxPRLaqHiT0MGU-->「能不能温和地改」不是意愿问题，是结构问题。</strong></p>
+<p><!--pnid:dPNnt8SsCuvxAkI3tm5zks-->书里配的例子很好：俗话说「病来如山倒，病去抽丝」。突变理论的说法是——致病因素和抵抗力都强时，一旦发病，行为被推入折叠区，发生飞跃；病后两者都弱，恢复沿着曲面的连续部分回升，是渐变。同一件事，去和回走的是两条不同的路径。</p>
+</section>
+
+<section class="sec" id="joint">
+<div class="kicker"><!--pnid:ggcD32sOcGQXqa3PrFcyoQ-->第四章 · 15</div>
+<h3><!--pnid:5U5QME7OjZgTPLj6lDl5d8-->关节点、矫枉过正与极端共存</h3>
+<p class="dek"><!--pnid:RCqlqdfam7RgxQXeL6tnF2-->三个反常识的结论，每一个都在纠正一句俗话。</p>
+<h4><!--pnid:lSw7GP28Q1sDC340km1k7M-->一、关节点不一定固定</h4>
+<p><!--pnid:di63dsLfI3x89hO1dAXhOY-->经典飞跃论认为不同质态之间一定有关节点，量变到点上就飞跃。突变理论指出：<strong><!--pnid:CMFKFgIG8q5dZZlNWkXTT3-->关节点的位置会随其他条件变量变化而移动</strong><!--pnid:L9eMrRRTptERIR7DknBgTQ-->，在尖点型模型里它甚至形成一整片折叠区，而不是一个点。后果是：同一个「临界值」在不同条件下不成立，靠单点阈值定规矩，天生脆弱。</p>
+<h4><!--pnid:CZByq4HSS4yL60j9u76sBr-->二、矫枉不一定必须过正</h4>
+<p><!--pnid:loxN6nPM1FDzp1E9KbsCCu-->这一节直接顶了那句老话。书里的推理是：质变进行时总有各种干扰，当干扰足够大时，事物往往不必施加过量的相反作用就能恢复原来的质态；更明确地说——<strong><!--pnid:qFYxY79alHfDSlBbepIOBC-->矫枉过正现象只可能存在于突变模型给出的关节点分布区域之内；在关节点区域之外，矫枉不需要过正</strong><!--pnid:SLF2MLZe2BcusvgZxOcpuD-->。</p>
+<div class="note"><div class="nt"><!--pnid:o75LoOvJErtzBz5SGoFNiW-->这条结论在管理上的含义</div><p><!--pnid:cFsXm4JTjzbmDjvZwYrvd1-->「必须先矫枉过正」是一种自带风险的默认假设。它的成立条件是：你正处在关节点区域、干扰大到必须用过量动作才能越过折叠区。不在这个区域还硬要过正，就是用「决心大」替代「条件判断」，通常制造出第二个问题。</p></div>
+<h4><!--pnid:lDusAOsVSRBMZxhQ7QQppl-->三、极端共存：同一事物可以两态并存</h4>
+<p><!--pnid:DS9AOk3f664kuJ4uJDdHAq-->4.10 节讲的是：由众多相同子系统组成的大系统，在一定条件下各子系统可以同时处于完全不同的质态。水的例子最清楚——通常全固、全液或全气，但在气液共存区，一部分是气、一部分是液。作者把它作为「质变非要整齐划一」的反例。</p>
+<p><!--pnid:DvE5ov1mdK9nSwQYpINf3D-->这个观点在现实里对应很多现象：一个行业里旧模式与新模式长期并存、一个组织里两套流程同时跑、一个市场里高估值板块与低估板块同时存在。<strong><!--pnid:81SC8UoRIYdF5VI2gWJGjd-->它们不是「过渡期的混乱」，而是共存区里的稳定形态</strong><!--pnid:rLM73ctArFUsd1wmTOQ870-->。判断错了，会一直等一个不会到来的「统一」。</p>
+</section>
+
+<div class="partist" id="part6"><div class="pn"><!--pnid:BoWBBTXsx7QClAr7lr4NXy-->06</div><h2><!--pnid:nwymqEdsxMuIsoSYlDcq8Z-->第五章 黑箱认识论</h2><p class="pd"><!--pnid:4KMe7dIKfKAjqwFci05RYr-->把「实践—理论—实践」这句口号拆成一个回路，然后逐段检查它会在哪里失效。</p></div>
+
+<section class="sec" id="blackbox">
+<div class="kicker"><!--pnid:NugGUoLEXsRLOx9oRQj9YO-->第五章 · 16</div>
+<h3><!--pnid:VTe88u9IYHgVHr5B2wL3if-->黑箱：不打开也能研究</h3>
+<p class="dek"><!--pnid:okgCGK23A5B8QuNPVEKLpr-->黑箱方法的正当性来自「打不开也必须研究」，而不是「打不开就凑合」。</p>
+<p><!--pnid:VmhoYKjDnnLZ2j0PmqZUN3-->书里对黑箱的定义很干净：内部结构不能直接观察、只能通过输入与输出来推断的对象。作者的态度是双重的——一方面承认科学进步终会提供新的打开手段，另一方面强调<strong><!--pnid:sOG1TpuyplguZWrHQB2EnC-->在没有新手段之前，不打开黑箱的研究有它独特的长处</strong><!--pnid:OVNGICD6W8usLwf4LUyUgl-->。他的例子是巴甫洛夫研究狗的视觉：即使打开狗的大脑，也无法知道狗是怎样看见的；于是把「给狗看不同颜色或不同亮度的东西」作为输入，把「唾液分泌」作为输出，用条件反射建立输入输出的对应关系，结论是狗不能区分颜色、只能区分亮度。</p>
+<p><!--pnid:szhi0c7dPPfolR5v8gejhr-->这一段真正的方法论贡献是<strong><!--pnid:fnG1vp62oNdYjIhXDgeMbS-->把「打开」和「不打开」并列成两种合法方法</strong><!--pnid:IOWFFq01Ilpgozti5FMao4-->，而不是把黑箱方法当作次优解。对现实的映射也很直接：很多系统你一辈子也打不开（市场、人心、对手、既有工程结构的内部病害），能不能研究不取决于你能否打开，取决于<strong><!--pnid:3OgS6n0S63T5nQecI8gOwb-->你有没有给它加输入、有没有读它的输出、有没有把两者的对应关系建立起来</strong><!--pnid:cRgMcgJ85Kbnr0tGdFGvMP-->。</p>
+</section>
+
+<section class="sec" id="five">
+<div class="kicker"><!--pnid:e1uAS0MVE8nqLeowwNtwD1-->第五章 · 17</div>
+<h3><!--pnid:mzcKKdOOZ9wAiHQArkyXB2-->「实践—理论—实践」失效的五个条件</h3>
+<p class="dek"><!--pnid:Kc0UStzdrFSK4Ks2YUSJqt-->这一节是全书最有诊断价值的部分：它告诉你不进步具体卡在哪一格。</p>
+<p><!--pnid:lJnjIghGIrgaFCzgZQoaJL-->作者先把认识结构画成一个回路：人对客体 A 施加输入（控制）、观察输出（观察），据此修正模型，再用模型指导下一次输入。这本来是第一章的负反馈回路。既然是回路，就必然有失效方式。他逐条给出五个：</p>
+<div class="tbl"><div class="cap"><!--pnid:h5tJjQBjSowzVLuglILKrW-->表 4：认识无法逼近真理的五种情形</div><table><thead><tr><th><!--pnid:xSD48WbrsK4Rr7PsnL1dyH-->失效条件</th><th><!--pnid:zJRkleVjFk0JUgi5MFwVEI-->表现</th><th><!--pnid:6CMDrCfnQQLQy1a0cE2LPr-->书中的证据</th><th><!--pnid:KdWEioxsCS7aueigfEpGte-->怎么破</th></tr></thead><tbody>
+<tr><td><!--pnid:QteOucyuuLr2RXwpR2qRsa-->可观察变量 / 可控制变量的限制</td><td><!--pnid:k4oydzhB4Btt84bLeV1R36-->反复实验、反复改理论，也只能和手头数据对上，不再更接近真相</td><td><!--pnid:J3kbngtKBnwQSBsyXOT2E8-->范·赫耳蒙特种柳树：5 年增重 164 磅而土只少 2 盎司，得出「树由水组成」；当时空气成分与光合作用手段都不存在</td><td><!--pnid:5fEGojPMLzYibUoapkUZdw-->换手段、拓变量，而不是再算一遍</td></tr>
+<tr><td><!--pnid:W1o8xW5PQeKK263RLYcNSF-->理论缺乏清晰性</td><td><!--pnid:InuRrcyvQYaLFicuDeUBMy-->怎么解释都行，无法被否证</td><td><!--pnid:DdrPxPLjMa1TdH3Hq9KVcN-->含混的表述可以被任意事后圆场</td><td><!--pnid:WdqRoGcoCzQpDisj6zoPVi-->把话说成可被推翻的形式</td></tr>
+<tr><td><!--pnid:xMWVPn68iWfWX7b4cnEUe3-->认识速度跟不上客体变化</td><td><!--pnid:njElwgqXaSwuRiTUPSSqq8-->刚摸清，对象已经变了</td><td><!--pnid:CrUv0mA7is47uQbjcZQsKG-->客体演化速度快于回路周期</td><td><!--pnid:6iW82O753AICKB9B3FO1Gp-->缩短回路周期，或改为预测结构而非状态</td></tr>
+<tr><td><!--pnid:epSw3CwTRkwFJwLIOuIlds-->反馈过度</td><td><!--pnid:Pb2YGf5GrRLcAcYLQ9iNIk-->一调就过头，来回振荡</td><td><!--pnid:plHUMhLx1p7KyPxmsdk1XB-->调节量大于目标差</td><td><!--pnid:uG0JDQrJ7n6OpACd7UMSxg-->减小增益，改小步多次</td></tr>
+<tr><td><!--pnid:ZGHTIuvL8tITYnQilaqNXW-->可判定条件不成立</td><td><!--pnid:mClmfEizCEi0KWnQuDFuYi-->没有公认的判据说谁对谁错</td><td><!--pnid:XPeJn6LOggMUxR2avDcpId-->争论双方都「有道理」，永远不收敛</td><td><!--pnid:ecJjYAwluNr82tZSMPkbCT-->先立判据，再谈结论</td></tr>
+</tbody></table></div>
+<p><!--pnid:wqjyUuZmPWQkvrW6x6m8HL-->这五条要一起看，因为它们<strong><!--pnid:X9DrLDF3KpGBGcm4l6q9Fa-->列举的是「回路」而不是「人」的问题</strong><!--pnid:6dqxZ50l6isKGj22p0YByw-->。绝大多数方法论书籍给的是「要更严谨、要更多实践」这类劝告，而这张表给的是定位：<strong><!--pnid:ONG3HDwzrjJBbtENQAgbFz-->你卡在输入端、观测端、速度、增益，还是判据</strong><!--pnid:CaoeDWTGszj8r4bTV60o7c-->。这五格一旦定位清楚，采取的动作完全不同——甚至有两种情况的正确答案是「先别干」。范·赫耳蒙特那条尤其值得反复读：他把实验做到当时能做到的极致，重复五年，结论依然是错的，因为<strong><!--pnid:bYN69N4XVaZ2AdZvhmJwf9-->缺少的不是努力，是变量</strong><!--pnid:MVQUG4ZIoBvFSQ3TtagrCo-->。</p>
+<blockquote><!--pnid:5qjzTuNXIxnGn7ZY3A6Ns0-->在客体的可观察变量和可控制变量被限制的某一水平之内，无论人们怎样进行「实践—理论—实践」的反复循环，都不能使认识进一步逼近真理。<cite><!--pnid:BJvA3gSY5UHWYmXGpoGs3u-->——《5.3》</cite></blockquote>
+<p><!--pnid:ON7OZMgjDOs5NNhmobdvP3-->最后一节 5.8「科学和人」把话收回来：方法不是自动运转的，判据、变量、边界的选择都有人参与。这也是全书从头到尾的姿态——<strong><!--pnid:gqZwoObWcxGM7d2q0OzdJY-->它不承诺真理，只承诺把追求真理的过程变得可检查。</strong></p>
+</section>
+
+<div class="partist" id="part7"><div class="pn"><!--pnid:PkwFyBFvceEPHOZaDD5A44-->07</div><h2><!--pnid:f63rRa1JjpfOyCOZ0B4Kek-->落地与边界</h2><p class="pd"><!--pnid:R8g7WvrGIu9caM1Y2kPrjz-->附录那道题不只是智力题，它是全书唯一一次把方法论算成数字；而这本书也有它够不着的地方。</p></div>
+
+<section class="sec" id="twelve">
+<div class="kicker"><!--pnid:SMUM1oc3egB7lHOUIyyRkE-->附录 · 18</div>
+<h3><!--pnid:cKmYLLtazhwvjZujnWzuD9-->附录：12 个乒乓球与一条控制公式</h3>
+<p class="dek"><!--pnid:JhSez0MBSrHbhBSzgtrIbA-->「动手之前先算出能不能做成」——这是全书最硬的一块。</p>
+<p><!--pnid:m388u4pqi6apnIxXDh7yUz-->题目：一架没有砝码的天平，称 3 次，从 12 只球里找出唯一一只次品（可能偏重也可能偏轻）。常规解法靠巧思，书里两位作者（沈学宁、陈宗泽）用了几页纸给出全部称法，然后用控制论把这件事<strong><!--pnid:M2vAzUmjZ0WoQDhsJVepAa-->算</strong><!--pnid:epfmvrB00fiPJX8FUbunCQ-->了出来。</p>
+<h4><!--pnid:KTKoKkU4EcetH9FxJ7ATsj-->先算选择能力</h4>
+<p><!--pnid:g8x9q3BnApwtvJAKlxkXUu-->天平每次称量有三种可辨结果：左重、右重、平衡。所以它作为一个信息通道，<strong><!--pnid:iui1GxCOTIG8wDV0GAPDV9-->单次选择能力 Q ＝ 3</strong><!--pnid:VkPP3bgKlq27z0GTl1Ef1N-->；称 3 次，总选择能力 Q总 ＝ 3×3×3 ＝ 27。而问题本身的可能性总数 M总 ＝ 12 只 × 2 种偏差方向 ＝ 24。要保证能定位，需要：</p>
+<div class="pull"><!--pnid:VsEStBminQ0kI13btmj7QE-->(M总 / Q总) ≤ mA<span><!--pnid:trjh2SEf3HxBQmq0ugHGbm-->代入：(24 / 27) ＜ 1，故此题可解</span></div>
+<p><!--pnid:cGHB1ekmBHOgfkSP9vhe9e-->这里 mA 指每一步必须达到的判别精度（此题中为 1，即最终要精确到「哪一只」）。作者还顺手把问题引申了一步：13 只球的可能性空间是 26，小于 27，看似可解，但 12 只那套方程组在这里无解；关键在于题目只要求找出次品、不一定要判明轻重，放宽这一点后 13 只可解；14 只的可能性空间是 28，大于 27，因此称不出。书里还总结出一条编排原则：<strong><!--pnid:DsSYYmJdSIebnxZ1GJEoxV-->把 a、b、c 三组尽量分得一样，才能最大限度发挥天平的选择能力</strong><!--pnid:mE9ms24mFdg8SyxCiHGTU1-->——最优解不是靠灵感，是靠把通道用满。</p>
+<div class="note"><div class="nt"><!--pnid:cg5dszvrqzT5boSjtuTABO-->这个式子的通用形态</div><p><strong><!--pnid:KkcZCHMllzSBq2M97O9Anm-->可能性总数 ÷ 你的检测手段总分辨能力 ≤ 要求的精度</strong><!--pnid:snFAlsENPmMn1awi36zkMc-->。左边大于 1 时，无论你怎么安排流程都做不出来，必须换手段（提高 Q）或减对象（降低 M）。工程检测方案、抽样检验、排查方案设计，全都可以先套一遍再动手。</p></div>
+<h4><!--pnid:81qFCut8Q3xuwPnJeNqNLa-->实验台：自己算一遍</h4>
+<p><!--pnid:CQuMtarOM82RHjig20xXwU-->把上面的式子做成一个小工具。改动球数或次数，它会告诉你这套方案够不够、差多少。公式按书中的控制公式实现（M总＝2n，Q总＝3^k，判据为 M总/Q总 ≤ 1）。</p>
+<div class="note" style="border-left-color:#2c6b63">
+<div class="nt"><!--pnid:ZIT10elesI7AgS5YlQx5YV-->控制公式速算</div>
+<p style="margin-bottom:12px"><!--pnid:gxk9xMe0XVQfV03hfZW69J-->
+球数 n <input id="nb" max="200" min="3" type="number" value="12" style="width:78px; padding:3px 6px; font-size:15px; border:1px solid #d5d3c7; background:#fff"><!--pnid:DVWl1AhKVG9bFd6L1hqoA7-->
+&nbsp;&nbsp;称量次数 k <input id="kb" max="10" min="1" type="number" value="3" style="width:66px; padding:3px 6px; font-size:15px; border:1px solid #d5d3c7; background:#fff">
+</p>
+<p id="calc" style="font-size:15.5px; color:#1c1d1a"><!--pnid:6ZQkCu9kVlP24zTQWUyuCZ-->—</p>
+</div>
+<h4><!--pnid:ez45BUtH7R4mm1mPicV5xV-->书里给出的称法骨架（第一次）</h4>
+<div class="tbl"><div class="cap"><!--pnid:ML1SgrV8cu2q5go7GEjMup-->表 5：12 球方案的第一次称量与分支</div><table><thead><tr><th><!--pnid:pacXBYIg1NC9Ygudn0mGDI-->第一次</th><th><!--pnid:Q9Zl93DcoPqcpfaZ6cv2oY-->结果</th><th><!--pnid:WvUQaDOrcnLT6Gqt3t7hp2-->推得</th><th><!--pnid:vqGs0hxBN4qRnKIL5mXPHS-->余下两次怎么走</th></tr></thead><tbody>
+<tr><td rowspan="2"><!--pnid:BICsIW4LfJAN4kD7LUEh6X-->1—4 号放左，5—8 号放右</td><td><!--pnid:ObbkKmsOsGuZRhY796OtAt-->平衡</td><td><!--pnid:qx9jvDQc81vsGjQ9izWT7Z-->1—8 号全正品，次品在 9—12</td><td><!--pnid:rdAklgbV7V3kqwBiBLWO21-->3 只正品 vs 9、10、11；再平衡则 12 号称一次判轻重，否则在 9—11 中一次定出</td></tr>
+<tr><td><!--pnid:iqceegZ8GuuCMYMJuzmNyt-->不平衡（如左轻右重）</td><td><!--pnid:1aJarBlIPC6uY0Z6mkQpsR-->9—12 正品；1—4 可能偏轻，5—8 可能偏重</td><td><!--pnid:pAY9RHZQYUY0S6nyoGGOQZ-->左放 1、2、3 加 5，右放 3 只正品加 4，按三种结果分别定位</td></tr>
+</tbody></table></div>
+<p><!--pnid:LZgLV7s74S82mpS1ybQZ0I-->值得留意的是作者对「常规巧解」的评价：可靠，但思路复杂混乱，而且不能举一反三——在 12 只里找到了，13 只呢？14 只呢？120 只呢？<strong><!--pnid:QxFovoqX6EerZEsPYz1j9t-->这就是方法论与技巧的差别：技巧解决一个题，公式解决一类题。</strong></p>
+</section>
+
+<section class="sec" id="check">
+<div class="kicker"><!--pnid:5vf6BO3gPHf0SqQdgfj4U9-->自查 · 19</div>
+<h3><!--pnid:dT5s9S1z53eqUbeob8SCf8-->一张方法论自查表</h3>
+<p class="dek"><!--pnid:PP8Sieo2NdTsq03iZgvgcx-->把全书压成七个问句。遇到「怎么努力都没进展」时，从上往下过一遍。</p>
+<div class="chk">
+<div class="ch"><div><!--pnid:BsQbdV6OMafzUBkaQQ15oW-->问题</div><div><!--pnid:1i5g1oGmsTJwgH1sdB2JXA-->出处</div><div><!--pnid:QWLqHYEQfpUttbWuftQmJT-->打勾</div></div>
+<div class="cr"><div><!--pnid:5s1msa9PdjTc5BhdPMO8JM-->我要缩小的可能性空间，具体是多少种？缩到几种算成功？</div><div class="q"><!--pnid:NKZ6f9oru1YYhhvloO9kCc-->1.3</div><div><!--pnid:1exLDklyYlWY5BpFWSxf2I-->□</div></div>
+<div class="cr"><div><!--pnid:uwLKXM6HsbW6XRIEI8jJMu-->我的目标差能测出来吗？还是只有一个模糊的「不对劲」？</div><div class="q"><!--pnid:gHaZh88v86dWSIYGANNWrG-->1.7</div><div><!--pnid:USUugsErz1HJlUIcZopfFT-->□</div></div>
+<div class="cr"><div><!--pnid:RXd8oS8FVfiyzC4qxPNtp1-->这件事有没有可逆的中间量，让我在中间量上做便宜可靠的动作？（L⁻¹AL）</div><div class="q"><!--pnid:YFM98bpPlE9c3WjF9OWQpV-->1.6</div><div><!--pnid:I1Yosfd9w0GXCb3CZce3Lz-->□</div></div>
+<div class="cr"><div><!--pnid:I938ChYzvfCrlNSP32lhIH-->我在等稳定，还是在处理一个「动荡后原样复原」的超稳定结构？</div><div class="q"><!--pnid:PZ1n5GH0eegOjJwL8dvy8Y-->3.7</div><div><!--pnid:Ky8WkdJ0piLjxuzdiTD1AP-->□</div></div>
+<div class="cr"><div><!--pnid:1jOsHKCHsAh4Dk5azFL0Ac-->这次改动动的是结构，还是只动了人、口号和表格？</div><div class="q"><!--pnid:Z7KIadniv1zX1ToPvEWBel-->3.3</div><div><!--pnid:coXSsdC3RymISGg9PmrNrC-->□</div></div>
+<div class="cr"><div><!--pnid:yVLFW1HfzKAfIWDxZEbNMS-->我的调节是不是过头了？能不能改成小步多次？</div><div class="q"><!--pnid:0gHKjY6tALVdZ2DxnACO3y-->5.6</div><div><!--pnid:8hBvDgv5zSicoVH0KMZU63-->□</div></div>
+<div class="cr"><div><!--pnid:wggcrk8IPWKTrzdSFrZoEW-->反复试还是不行——是我不够努力，还是可观察／可控制变量就这么点？</div><div class="q"><!--pnid:7kOlmRSmmfy9M8XA42aNsc-->5.3</div><div><!--pnid:j87gjoiiom70psg8UYXOJ1-->□</div></div>
+</div>
+<p><!--pnid:aLg16ZVQC0xnqFWGtXzyEB-->这张表的价值在于它把「方法论」从形容词变成了名词：不问「我是否科学」，只问「哪一格没接上」。最后一行尤其重要，因为它是唯一一条可能得出「现在做不成」的结论——而<strong><!--pnid:29VwYyJG23S4WmTKQB142B-->知道现在做不成，比再多试十次更有信息量</strong><!--pnid:gUOH1hyQrvWfcrFlDS9PMH-->。</p>
+</section>
+
+<section class="sec" id="limits">
+<div class="kicker"><!--pnid:kX0ss2jgBTMYY21U7kTyWK-->边界 · 20</div>
+<h3><!--pnid:60zoXFWJhqKgbiO0uHmV5B-->这本书的局限与读法</h3>
+<p class="dek"><!--pnid:rfwqmG9FhkbWeoUcyqF5Xv-->它在 1983 年是启蒙，在今天是工具；用它的时候要知道它没覆盖什么。</p>
+<h4><!--pnid:P7KiEmTwSzV0kP05CWEK8R-->一、它是「类比方法论」，不是可计算的模型</h4>
+<p><!--pnid:3rNpsf6EydPlbZWsURdHWm-->书里反复用同一套概念去解释化学实验、社会结构、中医脏象、军备竞赛。这些解释大多停在<strong><!--pnid:30YegNIyLdXf4uOLEuOxmB-->结构相似</strong><!--pnid:UfSQfhQeNGVeCk9K39n61R-->这一层，没有给出参数、边界条件和可否证的预测。所以它能帮你定位问题，不能替你算出答案。作者自己也是这个态度：全书只放开了一次数学（附录），其余刻意「撇开数学」。</p>
+<h4><!--pnid:8P19yg2SoHZDbeTBBFLKPK-->二、「超稳定结构」是一个假说，不是定论</h4>
+<p><!--pnid:LOvMyyrHTg73KRlA8L7lg3-->用它解释中国封建社会长期延续，在 1980 年代引起过很大反响，也长期有争论：把两千年的复杂历史压成一个控制论模型，必然丢掉大量变量；「周期性大动荡＝修复机制」这个因果链，也很难被独立检验。<strong><!--pnid:JBWS0dyKBhOgeVAwi8JO7p-->作为识别信号它很有用（反复复原的系统通常有修复机制），作为历史结论它需要别的证据支撑。</strong></p>
+<h4><!--pnid:aWJJUW46rlS7aXrj9flVLU-->三、突变理论的部分表述已经过时</h4>
+<p><!--pnid:aP9zdMuxeMKILPAmmCYvz8-->书里转述的学界评价——「牛顿和莱布尼茨发明微积分三百年以来数学上最大的革命」——是当时学界情绪的写照。此后几十年，突变理论在生物学、经济学里的应用远不如预期，主要在形态发生、工程失效等有限领域站住了脚。读第四章时，<strong><!--pnid:PlK4Q6AuMKJpvVCkjnkd3e-->把「7 种基本突变」当作一种分类直觉，而不是当作普适定律</strong><!--pnid:QG1yMfeY5bxnrX9tNeJWux-->，会比较安全。</p>
+<h4><!--pnid:qL0HqYAyTUsBLQGIl4c0J2-->四、它默认「目标是清楚的」</h4>
+<p><!--pnid:QPS2YkhpD8bQ4vNbPI30aL-->整本书的起点是「控制＝把可能性空间缩到目标」，但目标怎么来的、该不该要，它不讨论。这在工程里没问题（指标是给定的），在人生与组织决策里是最大的缺口——很多失败不是控制失效，而是<strong><!--pnid:iIcHt1QCGBAHvU1IY5VhoJ-->回路搭得很好，通往一个不该去的目标</strong><!--pnid:s7QgJwD8bm4vRfBhCPUgUB-->。</p>
+<div class="note warn"><div class="nt"><!--pnid:Rtdxso2scDOMzUGZzs8KGa-->最划算的读法</div><p><!--pnid:sfiYw5Tuezl5qTBAzrz6aZ-->把它当<strong><!--pnid:EwA3PAG6BoQa5x3RbkQ9WC-->诊断手册</strong><!--pnid:e2d0KmjRmtLASqYqgu8Orr-->而不是理论书：第一章学「把问题写成可能性空间」，第二章学「检查你的信息通道」，第三章学「分清稳定与超稳定」，第五章那张五格表贴在案头，遇到卡壳就对照一遍。第四章和附录属于加分项，前者给直觉，后者给「动手前先算」的习惯。</p></div>
+</section>
+
+<section class="sec" id="onepage">
+<div class="kicker"><!--pnid:Romxil0LWLzsqlCTeYes7F-->压缩 · 21</div>
+<h3><!--pnid:YLcP3COkAljsLFldp0qB1b-->一页纸摘要</h3>
+<p class="dek"><!--pnid:B4hyBSPDKX9mUmG012ayvM-->如果只剩一页，留这些。</p>
+<div class="stats">
+<div class="stat"><div class="v"><!--pnid:FaymH8OuiSeDez7SI9FGqY-->1</div><div class="l"><!--pnid:QBCYA4YYxiRPNLtF0EA9xN-->个核心定义：控制能力</div></div>
+<div class="stat"><div class="v"><!--pnid:jIYXwhrl6t9lrSqre7PzG4-->5</div><div class="l"><!--pnid:ESTzivzccYPYBmkyC7bvdE-->种基本控制方式</div></div>
+<div class="stat"><div class="v"><!--pnid:bQAzfoVjelPdyx4qOdYUTE-->7</div><div class="l"><!--pnid:JvEZwn6l4rzbPIyBp8wCA2-->种基本突变类型</div></div>
+<div class="stat"><div class="v"><!--pnid:cVoqv7gyJinvJN9PIAXuAC-->5</div><div class="l"><!--pnid:iF2kpyu1Wdq4HeYMWJaQ4K-->个认识失效条件</div></div>
+</div>
+<ul class="pts">
+<li><strong><!--pnid:4t7ytn34Bezesxw9ZNaYjz-->控制＝可能性空间的缩小</strong><!--pnid:Wj9RaYkpBSZDIXuD5eYPFZ-->；控制能力＝控制前后的可能性空间之比。评价「能力强弱」从此可以换成两个可数的量。</li>
+<li><strong><!--pnid:PNLKXxlN0xcAi9yrrFQhXy-->能力不够时，先找共轭</strong><!--pnid:0AMEsBb1EuDndJVC21gKQw-->：L⁻¹AL，把做不到的事变换成做得到的事；一切工具都是这个式子。</li>
+<li><strong><!--pnid:IbSOMJKHtocdHvc3JyiWkS-->负反馈的威力在累乘</strong><!--pnid:r9KRmJdY9B2bJsMyus04Be-->：单次只缩小一点，但每次都在已缩小的范围里选择，所以 (A/B)×…×(x/m) 可以很大。前提是目标差可测、动作有力、反馈够快、不过头。</li>
+<li><strong><!--pnid:YkUDJWAMpMqLgkHoJls9Ln-->正反馈在需要稳定时才是恶性循环</strong><!--pnid:iYWQB12o5YTmWS6N1Ovl92-->；在需要放大时它就是放大器。判断标准是目标，不是反馈本身。</li>
+<li><strong><!--pnid:ucI36LKaPxp9fG2HPUTKZg-->知道＝可能性空间变了</strong><!--pnid:OZlHRNbyQY4RezKYEkZL29-->（多数是变小）；信息经过人的头脑会被变换，别把加工过的信息当客观事件。</li>
+<li><strong><!--pnid:jLE7bc4ZlelVeQZR4ZwyTk-->通道有容量上限，干扰分三类</strong><!--pnid:9l13t77VMIMzEeQJj84sqX-->；对付干扰的动作叫滤波，观察力之所以区别于镜子，就在这一步。</li>
+<li><strong><!--pnid:1HxDu59MCF8fqTJizlaKYo-->行为由稳态结构决定，不由初始条件决定</strong><!--pnid:vDTY5h2eF3N6Q31KFUSu4b-->；想改结果必须改结构。</li>
+<li><strong><!--pnid:JZ6P065xLN5K0tHpfhHBgh-->超稳定靠不稳定维持稳定</strong><!--pnid:3cmLrusED7qndBTk7X1hEv-->：反复「动荡后原样复原」的系统，动荡本身就是修复程序。</li>
+<li><strong><!--pnid:XYOuYvizyRUDjyyNp9kVJt-->飞跃与渐变都可以</strong><!--pnid:84kpvECMxOtmpE1Q5Di2cd-->；能不能选，看突变类型（偶次势函数可逆、可选，奇次势函数不可逆）。</li>
+<li><strong><!--pnid:jfD0rBt6mXabiCAJmPlLgr-->矫枉过正不是通则</strong><!--pnid:u0NBhxkJRjdJzpdkyuwH8o-->，它只在关节点的分布区域内成立。</li>
+<li><strong><!--pnid:uyPq6f5NDqPecSxfan4thv-->认识是一个回路</strong><!--pnid:LMltPW6fioJ8NRBgJSRnUt-->，它有五种明确的失效方式：变量受限、理论不清、速度不够、反馈过度、判据不成立。卡壳时先定位，再行动。</li>
+<li><strong><!--pnid:1F3v6NGl05NdZ9ZUaup0fj-->动手前先算</strong><!--pnid:H2eSUY0wdCwLcjhnVoxkdy-->：(可能性总数 / 手段总分辨力) ≤ 要求精度。左边大于 1，换手段或减对象，别再试。</li>
+</ul>
+</section>
+
+<div class="notes-box"><h2><!--pnid:Q1dS2VxCHlFezseXWGsIDU-->说明</h2><p><!--pnid:6e3l1w4vn3lfPfMaroNEmx-->本页依据所附 MOBI 原文（经 Calibre 转出的纯文本，约 116,307 字符，含目录、台湾版序、序言、五章正文、附录与版权页）整理；引文均标注所属章节，未标注处为整理者的归纳与读法建议，不代表作者原意。</p><p><!--pnid:Y0HTwZ8vsbqq8nKmwdSJbX-->版本信息取自电子书版权页：金观涛、华国凡《控制论与科学方法论》，新星出版社 2005 年 5 月第一版，ISBN 7-8014-8809-1，143 千字。初版为 1983 年；1974—1975 年曾以油印本流传；台湾版序由金观涛 1988 年撰写。</p><p><!--pnid:5ujTsjMs05Q4MeWEBqQTSZ-->书中的「可能性空间」「共轭控制」「组织论模式」等概念带有作者原创成分，与标准 cybernetics／control theory 的术语体系不完全对应，引用时建议注明来源语境。第三、四章涉及的历史与数学结论属于特定时代的学术判断，本页已在「局限与读法」中标注。</p></div>
+<div class="foot"><span><!--pnid:sF3N9UMVeNkn4d8FxeiKlf-->书库 · articles/jin-guantao-cybernetics-methodology/index.html</span><span><!--pnid:CJJshvO6yQmvj3rYV3gvdE-->单文件 HTML · 离线可读</span></div>
+</div>
+<div class="top" title="回到顶部"><!--pnid:3HChnRoiSW31JOkYYpLc6m-->↑</div>
+
+<script>
+(function(){
+  var pg=document.getElementById('pg');
+  function up(){var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,
+    mx=h.scrollHeight-h.clientHeight;pg.style.width=(mx>0?sc/mx*100:0)+'%';}
+  window.addEventListener('scroll',up,{passive:true});up();
+})();
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.top'); if(t){window.scrollTo({top:0,behavior:'smooth'});}
+});
+(function(){
+  var nb=document.getElementById('nb'),kb=document.getElementById('kb'),out=document.getElementById('calc');
+  function calc(){
+    var n=parseInt(nb.value,10)||0,k=parseInt(kb.value,10)||0;
+    if(n<3||k<1){out.textContent='请输入球数 ≥ 3、次数 ≥ 1。';return;}
+    var M=2*n,Q=Math.pow(3,k),r=M/Q;
+    var ok=r<=1;
+    var best=Math.ceil(Math.log(2*n)/Math.log(3)-1e-9);
+    out.innerHTML='可能性总数 M总 ＝ 2×'+n+' ＝ <b>'+M+'</b>；总分辨力 Q总 ＝ 3^'+k+' ＝ <b>'+Q+'</b>；'
+      +'M总/Q总 ＝ <b>'+r.toFixed(3)+'</b> → '
+      +(ok?'<b style="color:#2c6b63">可解</b>（余量 '+(Q-M)+' 个可辨状态）'
+            :'<b style="color:#a8503c">不可解</b>，至少需要 '+best+' 次称量');
+  }
+  nb.addEventListener('input',calc);kb.addEventListener('input',calc);calc();
+})();
+</script>
+
+</body>
+</html>

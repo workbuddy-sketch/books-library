@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<title>魔鬼经济学 · 长文</title>
+<meta content="《魔鬼经济学》全四册长篇导读：动机与作弊、信息不对称、堕胎与犯罪率、 parenting 神话、气候工程学、反常思维与博客文集。" name="description">
+<style>
+:root{
+  --paper:#fbf9f4; --ink:#1d1c1a; --ink-soft:#4a4741; --rule:#d8d2c4;
+  --accent:#8c2f1f; --accent-soft:#f0e4dd; --card:#fffdf8; --muted:#847e72;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Source Han Serif SC","Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+  font-size:17px;line-height:1.95;letter-spacing:.01em}
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:99;transition:width .1s linear}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px 120px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(140,47,31,.28)}
+a:hover{border-bottom-color:var(--accent)}
+/* 封面 */
+.cover{padding:96px 0 54px;border-bottom:1px solid var(--rule);margin-bottom:56px;text-align:center}
+.cover .series{font-size:12.5px;letter-spacing:.42em;color:var(--muted);text-transform:uppercase;margin-bottom:26px}
+.cover h1{font-size:44px;line-height:1.3;margin:0 0 14px;font-weight:600;letter-spacing:.02em}
+.cover .sub{font-size:19px;color:var(--ink-soft);margin:0 0 22px;font-weight:400}
+.cover .byline{font-size:14.5px;color:var(--muted);letter-spacing:.06em}
+.cover .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;
+  font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+/* 前言 */
+.lead{font-size:18.5px;line-height:2.05;color:var(--ink-soft)}
+.lead p{margin:0 0 20px}
+.lead p:first-child::first-letter{font-size:52px;float:left;line-height:.92;padding:6px 10px 0 0;color:var(--accent);font-weight:600}
+/* 目录 */
+.toc{margin:56px 0 0;padding:30px 28px;background:var(--card);border:1px solid var(--rule)}
+.toc h2{font-size:13px;letter-spacing:.3em;color:var(--muted);margin:0 0 22px;font-weight:500}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:none}
+.toc .part{margin:18px 0 6px;font-size:12px;letter-spacing:.22em;color:var(--accent);border-top:1px dotted var(--rule);padding-top:12px}
+.toc .part:first-child{border-top:0;padding-top:0;margin-top:0}
+.toc li.item{display:flex;gap:12px;font-size:15.5px;padding:3px 0}
+.toc li.item .n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px;min-width:22px}
+.toc li.item a{border-bottom:0}
+.toc li.item a:hover{color:var(--accent);border-bottom:1px solid var(--accent)}
+/* 部分扉页 */
+.partist{margin:96px 0 40px;padding-top:34px;border-top:2px solid var(--ink)}
+.partist .pn{font-size:76px;line-height:1;color:var(--accent-soft);font-weight:600;letter-spacing:-.02em}
+.partist h2{font-size:29px;margin:6px 0 12px;font-weight:600}
+.partist .pd{font-size:15.5px;color:var(--ink-soft);line-height:1.9;margin:0;max-width:62ch}
+/* 章节 */
+section.sec{margin:0 0 62px;scroll-margin-top:26px}
+.sec .kicker{font-size:11.5px;letter-spacing:.26em;color:var(--accent);margin-bottom:10px;text-transform:uppercase}
+.sec h3{font-size:25px;line-height:1.45;margin:0 0 8px;font-weight:600;letter-spacing:.01em}
+.sec .dek{font-size:15px;color:var(--muted);margin:0 0 26px;line-height:1.8}
+.sec p{margin:0 0 19px}
+.sec h4{font-size:17.5px;margin:34px 0 12px;font-weight:600;letter-spacing:.02em}
+.sec h4::before{content:"";display:inline-block;width:16px;height:2px;background:var(--accent);vertical-align:.32em;margin-right:9px}
+/* 引用 */
+blockquote{margin:26px 0;padding:2px 0 2px 22px;border-left:3px solid var(--accent);
+  font-size:18px;line-height:1.95;color:#332f2a}
+blockquote cite{display:block;margin-top:10px;font-size:12.5px;font-style:normal;color:var(--muted);letter-spacing:.04em}
+/* 提示块 */
+.note{margin:26px 0;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--ink-soft)}
+.note .nt{font-size:12px;letter-spacing:.16em;color:var(--accent);margin-bottom:7px;font-weight:600}
+.note p{margin:0;font-size:15.5px;line-height:1.85;color:var(--ink-soft)}
+.note.warn{border-left-color:var(--accent);background:#fdf5f1}
+/* 列表 */
+ul.pts{margin:0 0 20px;padding-left:0;list-style:none}
+ul.pts li{position:relative;padding-left:22px;margin-bottom:11px;font-size:16px}
+ul.pts li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+ol.pts{margin:0 0 20px;padding-left:22px}
+ol.pts li{margin-bottom:10px}
+/* 表格 */
+.tbl{margin:30px 0;overflow-x:auto}
+.tbl .cap{font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin-bottom:9px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;background:var(--card)}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.08em;color:#fff;background:#2f2b26;font-weight:500;white-space:nowrap}
+tbody tr:nth-child(even){background:#f7f4ec}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 数字卡 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:30px 0}
+.stat{padding:18px 16px;background:var(--card);border:1px solid var(--rule);text-align:center}
+.stat .v{font-size:30px;font-weight:600;color:var(--accent);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:6px;letter-spacing:.05em}
+/* 图书卡 */
+.books{display:grid;gap:14px;margin:28px 0}
+.bk{padding:18px 20px;background:var(--card);border:1px solid var(--rule)}
+.bk .t{font-size:17px;font-weight:600;margin-bottom:4px}
+.bk .m{font-size:13px;color:var(--muted);letter-spacing:.03em}
+.bk .d{font-size:14.5px;color:var(--ink-soft);margin-top:8px;line-height:1.8}
+/* 引语条 */
+.pull{margin:36px 0;padding:26px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  text-align:center;font-size:21px;line-height:1.8;color:#2b2823}
+.pull span{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.12em;margin-top:12px}
+/* 图 */
+figure{margin:34px 0}
+figure svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--rule)}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.04em;line-height:1.7}
+/* 脚注 */
+.notes-box{margin-top:80px;padding-top:28px;border-top:2px solid var(--ink);font-size:14px;color:var(--ink-soft)}
+.notes-box h2{font-size:13px;letter-spacing:.26em;color:var(--muted);font-weight:500;margin:0 0 16px}
+.notes-box p{margin:0 0 9px;line-height:1.8}
+.foot{margin:70px 0 0;padding-top:24px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.top{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border:1px solid var(--rule);
+  background:var(--card);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;
+  font-size:15px;cursor:pointer;border-radius:2px}
+.top:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:640px){
+  body{font-size:16px}
+  .cover{padding:64px 0 40px}.cover h1{font-size:31px}.cover .sub{font-size:16px}
+  .partist .pn{font-size:58px}.partist h2{font-size:23px}
+  .sec h3{font-size:21px}blockquote{font-size:16.5px}.pull{font-size:18px}
+  .wrap{padding:0 18px 96px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="wrap">
+<header class="cover">
+  <div class="series"><!--pnid:OG2a8bdF4gBu2nXymRfIDZ-->书籍长文 · 单文件阅读版</div>
+  <h1><!--pnid:8qw6AFBbFBmLloG1J0u57Y-->魔鬼经济学</h1>
+  <p class="sub"><!--pnid:hximfB8LKIiv2LjG78KWQR-->全四册：把动机、数据与反常思维连成一条线</p>
+  <div class="byline"><!--pnid:BFI74q6jAP2i9q8DdxAx2Q-->史蒂芬·列维特　史蒂芬·都伯纳</div>
+  <div class="meta"><span><!--pnid:gkliQTlos1nMgtZidToyVw-->中信出版社 · 合集</span><span><!--pnid:9IGPbwt1hJesqkAZIItWxq-->源文 544,231 字符</span><span><!--pnid:PRubn15hZhUw8s2iZi0qce-->4 册 · 37 章</span><span><!--pnid:TnHct0sX4gYYxyYBCxfTab-->生成于 2026-10-30</span></div>
+</header>
+<div class="lead">
+<p><!--pnid:wpksE7kJEaTlB9b3fYWzax-->这套书有一个很容易被误读的名声：它讲的是「冷知识」——相扑力士会不会放水、毒贩为什么和母亲同住、房地产中介的话术藏着什么暗号。读完之后你确实能记住一堆段子，但如果只记住段子，就等于把一套推理工具当成了消遣读物。</p>
+<p><!--pnid:imloV8V8WzA2eEqioY936K-->两位作者的自我定位其实很克制：他们不提供政策建议，也不宣称找到了世界的答案，只反复做一件事——<strong><!--pnid:w7WWunWCCmVGzAm0QGNk8J-->把「大家都这么说」拿到数据面前过一遍</strong><!--pnid:rb5Ed1UzMMwMYmIdCqBQei-->。经济学在这里不是关于 GDP 和利率的学问，而是一门研究动机的学科：人会为了什么改变行为，改变到什么程度，以及当正式规则和道德直觉冲突时，哪一边会赢。</p>
+<p><!--pnid:y29Mqp9Rrqkobu1i8sfmwo-->四册书的分工也因此不同。第一册建立母题：动机、信息、传统智慧的反面。第二册把同一套方法推到更极端的场景：全球变暖、恐怖分子、卖淫与人口贩运。第三册转向方法论本身，回答「怎么才能这样想」。第四册是十年博客的精选，回到日常琐事：油价、赌场、抢银行的最佳时机、性和一日火箭。</p>
+<p><!--pnid:34MuoAXeZPUC89GR8ClciT-->下面按十三个切口把这四册书串起来读。凡涉及具体数字与案例的，都标了出处；凡是我做的归纳，也尽量标明是我的归纳。</p>
+</div>
+<div class="toc"><h2><!--pnid:xXDbmphGKesEWOBH2MTFbi-->目录</h2><ol>
+<li class="part"><!--pnid:PYCBB0uce5dxs9KomBM3dt-->第一册</li>
+<li class="item"><span class="n"><!--pnid:7MHxAhTgkjHG7I7xGynU0E-->01</span><a href="#motivation"><!--pnid:Q8nTYQ4JqAtI6E3ku8LKze-->托儿所罚款实验：当道德义务被标上价格</a></li>
+<li class="item"><span class="n"><!--pnid:quseopmdBIj5JAT5nawZVd-->02</span><a href="#info"><!--pnid:WMNVLnSmzQVddNTFEScyYi-->三K党与房地产中介：信息是一种武器</a></li>
+<li class="item"><span class="n"><!--pnid:ai8rf5T3DYuQZx2uttZBck-->03</span><a href="#drug"><!--pnid:eQQ12yJee6Lva1elPx0KOJ-->毒贩为什么和母亲住在一起</a></li>
+<li class="item"><span class="n"><!--pnid:6rzCaQgb0Aq30a7hKcPVoC-->04</span><a href="#crime"><!--pnid:CgFALfT2N9WwJggBxVRaBV-->罪犯都去哪儿了：一场跨了二十年的因果追踪</a></li>
+<li class="item"><span class="n"><!--pnid:jEAjQU5njobfXXtvOmrCK0-->05</span><a href="#parenting"><!--pnid:Cb2bOvmW7ilU5ORHDETirL-->完美父母的神话：父母是谁，比父母做了什么更重要</a></li>
+<li class="item"><span class="n"><!--pnid:125RnONs7v8Soij5HjbaqJ-->06</span><a href="#bk1-close"><!--pnid:fsLVGGY4Faz2QBCVqtajJX-->第一册留下的三件工具</a></li>
+<li class="part"><!--pnid:P8lGaunXZz6RtCPdbvItG3-->第二册</li>
+<li class="item"><span class="n"><!--pnid:72AHVo3ThV7HkAb80luizu-->07</span><a href="#climate"><!--pnid:E7QgIsRcQlAzCMll33N4Qg-->遏制气候变暖：为什么不试试火山和一根 18 英里的管子</a></li>
+<li class="item"><span class="n"><!--pnid:y0oX33qtMQg907NmLgb5re-->08</span><a href="#bk2-method"><!--pnid:VJmy12KWy8CEZG30U8U3L1-->第二册的方法论：把场景推到极端，让机制显形</a></li>
+<li class="part"><!--pnid:5y5qZXnZOazschxMih2WSg-->第三册</li>
+<li class="item"><span class="n"><!--pnid:hTxHH1oHbvDz7IckeuIcWn-->09</span><a href="#think"><!--pnid:O0exZgwkW9oPQ7JHIPh8Uk-->什么是「魔鬼式思考」：先拆掉对错框架</a></li>
+<li class="item"><span class="n"><!--pnid:z7BNWkGzXn283PW5cc9laI-->10</span><a href="#persuade"><!--pnid:ZVEjKWhYNGEqdcPSRWZEyy-->所罗门王与放弃的艺术</a></li>
+<li class="part"><!--pnid:cmNgYkY7HHGgeNwLurcZ6X-->第四册</li>
+<li class="item"><span class="n"><!--pnid:tsRNeaBYaGvxur7K5J54pU-->11</span><a href="#blog"><!--pnid:GuuD2j7w7n36JOy0Ty22OE-->从八千篇帖子里筛出的十二章</a></li>
+<li class="item"><span class="n"><!--pnid:16wgqhCfoBjh7pXQINRjET-->12</span><a href="#bk4-close"><!--pnid:IzbBVc17tXwXvHTKYqbkeZ-->博客体的价值：允许结论彼此矛盾</a></li>
+<li class="part"><!--pnid:aYSjMCROhaNmTX3WfPHT7C-->总纲</li>
+<li class="item"><span class="n"><!--pnid:YHYD6hHLMGEk7jfv7Firwb-->13</span><a href="#method"><!--pnid:STvjlsBqtRtm3iJdGR9Cue-->从「大家都这么说」走到「数据只允许这么说」</a></li>
+</ol></div>
+<div class="partist" id="part1"><div class="pn"><!--pnid:1seeqIAXICJeiSwRL633lD-->01</div><h2><!--pnid:GzmdrQoniW75fufxS7AXLY-->《魔鬼经济学》</h2><p class="pd"><!--pnid:OjsAvVb4Bd7r8BgVKyvIMo-->母题在这里被一次立完：动机有明暗两面，信息是不对称的武器，传统智慧经常是错的，而因果藏在很远的过去。</p></div>
+<section class="sec" id="motivation">
+<div class="kicker"><!--pnid:T5kU8kGrsoQTK3dUKlso8z-->第一册 · 01</div>
+<h3><!--pnid:abjXk6Uv1Q3LMKQv2rstPp-->托儿所罚款实验：当道德义务被标上价格</h3>
+<p class="dek"><!--pnid:5NllCGv2emlCOemfM8KbBX-->第一册第一章就用一个 20 周的小实验，把整本书的立场摆了出来：动机不是只有一种。</p>
+<p><!--pnid:HKuwFnauKa9FLzXzZIPLML-->以色列海法市有 10 家托儿所参与了一项为期 20 周的调查。规定很清楚：孩子下午 4 点前必须接走。但总有家长迟到，教师只能留下来等。经济学家提出的方案听上去毫无破绽——迟到就罚款。</p>
+<p><!--pnid:16m0iyN4ZbpycdMJr3pFoH-->实验设计是这样的：前 4 周只记录不罚款，<strong><!--pnid:i6RdG3THNL4smquVWa6Udf-->每家托儿所每周平均有 8 位家长迟到</strong><!--pnid:xnpExKlWqVOnSIB4vPWsM2-->；到第 5 周，罚款启动，迟到 10 分钟以上，每名儿童每次罚 <strong><!--pnid:waZXm1KshvszOSBioYhBOn-->3 美元</strong><!--pnid:XUdx7txvyYEs7CxVEu1Cfv-->，计入每月托管费，而基本托管费约 <strong><!--pnid:E1uMyMQETZzD6eqthHNEbg-->每月 380 美元</strong><!--pnid:yFdbK7oAbAxjppK0ONBNME-->。</p>
+<p><!--pnid:DUwzf2NLFneN6DuTxtifN2-->结果与预期完全相反：罚款一生效，迟到人数立刻上升，不久后<strong><!--pnid:vZvjElGExeZCmmMcKfPDTw-->每周迟到家长增至约 20 人次，比原先翻了一倍以上</strong><!--pnid:5t1r3mSsZb2M9xf6cQmEbd-->。</p>
+<figure><svg aria-label="动机挤出效应示意" role="img" viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fffdf8" height="300" width="700"/>
+<g stroke="#d8d2c4" stroke-width="1">
+<line x1="70" x2="650" y1="240" y2="240"/><line x1="70" x2="70" y1="240" y2="40"/>
+</g>
+<g fill="#847e72" font-family="Georgia,serif" font-size="12">
+<text x="70" y="262"><!--pnid:NdgoTMKGLSb7Xz9FcZYyvS-->第4周</text><text x="250" y="262"><!--pnid:i2UzFaXy9rdXS3k0xTUfUi-->第5周（罚款开始）</text><text x="470" y="262"><!--pnid:nTBpRwuhZDBXGLkQWWUddo-->第6周起</text>
+</g>
+<text fill="#847e72" font-family="Georgia,serif" font-size="12" x="20" y="46"><!--pnid:9UKX605nlhaGfJtFL0YFZU-->迟到家长</text>
+<text fill="#847e72" font-family="Georgia,serif" font-size="12" x="20" y="62"><!--pnid:K6PFyPrSt6cUgVkkX16vyV-->人次/周</text>
+<g>
+<rect fill="#c9c2b2" height="35" width="46" x="120" y="205"/>
+<rect fill="#8c2f1f" height="88" width="46" x="300" y="152"/>
+<rect fill="#8c2f1f" height="88" opacity=".55" width="46" x="360" y="152"/>
+<rect fill="#8c2f1f" height="100" opacity=".85" width="46" x="520" y="140"/>
+</g>
+<g fill="#1d1c1a" font-family="Georgia,serif" font-size="13">
+<text x="126" y="198"><!--pnid:oeSEkRjYmwq6aMDU4ZuKSG-->8</text><text x="300" y="145"><!--pnid:3k4UbTmAq9XMZtWM7a26eV-->20</text><text x="520" y="133"><!--pnid:iCo1xFyJj8leIXAVdJUaTB-->≈20+</text>
+</g>
+<path d="M166 222 L300 222" stroke="#8c2f1f" stroke-dasharray="3 4" stroke-width="1"/>
+<text fill="#8c2f1f" font-family="Georgia,serif" font-size="13" x="404" y="90"><!--pnid:E1AhStpDEK2QUU5cK5GoCn-->罚款把「道德义务」重新定价为「可购买的服务」</text>
+<text fill="#847e72" font-family="Georgia,serif" font-size="12" x="404" y="112"><!--pnid:HPlTQINm2P2hNXQ134T7vU-->3 美元 / 次 对 380 美元 / 月 的托管费</text>
+</svg><figcaption><!--pnid:jfYC4BvoHt4U3c4kZHZq87-->图 1：罚款引入前后迟到人次的变化（据原书第一章叙述绘制，柱高为示意比例）。</figcaption></figure>
+<h4><!--pnid:NHjHEIaX60HgHHiemh1NDu-->三种动机，不能互相兑换</h4>
+<p><!--pnid:fkxWtYosd5af9mzAB2nih6-->作者的解释是，人做事的动机至少有三类：<strong><!--pnid:dPwtxyNSwQeTEhtN6a7sPq-->经济动机</strong><!--pnid:dcOS25uieX374gdxb96iuw-->（钱）、<strong><!--pnid:UNVZETCyTlZeuOS5RZpz6M-->社会动机</strong><!--pnid:0lVquum2XIgDI1vcGWhsD7-->（别人怎么看）、<strong><!--pnid:P0FUKIzvXIJAZOodahiu7f-->道德动机</strong><!--pnid:DNKjN6wpon7Jw8zxDLyPPE-->（自己怎么看自己）。罚款之前，家长迟到要付出的是道德成本——让老师白等、让孩子最后一个被接走，这份内疚很贵；罚款之后，这件事被重新定价了：3 美元一次，便宜、可支付、无需内疚。道德义务被转换成一笔交易，而交易一旦成立，人就会像买任何服务一样买它。</p>
+<blockquote><!--pnid:rJKNCAjrSFjqEUcobcJ36F-->罚款措施实施以后，家长迟到次数立即增加了，没过多久，每周迟到的家长便增加到了 20 人次，较原先翻了一倍以上。这项惩罚性措施显然适得其反。<cite><!--pnid:xAb3DlvY2Ip5p0KCUWrOen-->《魔鬼经济学》第一章</cite></blockquote>
+<p><!--pnid:BN0GjV5qDQYry3bP5wdctK-->这个实验之所以被放在全书最前面，是因为它示范了后面所有章节的推理姿势：<strong><!--pnid:UZmdS5MJblq6EPqR24YZCm-->不要问「人应该怎样」，要问「在给定的动机结构下，人会怎样」</strong><!--pnid:KDfQDiNe4uJNTczjCXDQii-->。同一批家长，同样的孩子，同样的迟到，只因为惩罚的货币形式变了，行为就反向了。</p>
+<div class="note"><div class="nt"><!--pnid:61T7TGxyxj2fuitILFz7Kz-->推论</div><p><!--pnid:qEoIqjldLGLrWBUUUy113t-->任何激励设计都要问一句：这项正式的、可计量的惩罚，会不会把原本靠内疚与声誉维持的行为挤出？罚款、KPI、积分、评分，都是同一类工具。</p></div>
+<h4><!--pnid:vFcoeplIvKzo1v3EHw5ABp-->作弊是动机的另一面</h4>
+<p><!--pnid:7UXvlZu3GDX2httNyiAVDC-->同章继续把动机推到阴暗面：<strong><!--pnid:muq0YWUdJw9XksaPumDhNZ-->谁会作弊？几乎人人都会</strong><!--pnid:MoKYNuL8ZZZY3Pcf8IxAuy-->，只要收益足够大、被抓住的概率足够小。作者给出的样本横跨芝加哥公立学校的教师、日本相扑力士、以及一位卖百吉饼的商人。</p>
+<p><!--pnid:IjHCmIiDH9ZyvVTgPQrkQL-->教师作弊的证据来自数据的「指纹」：学生成绩在某个年级出现不该有的跳升，而下一学年又整齐回落——只有成年人在替孩子答题，才会留下这种形状。相扑的逻辑则更朴素：当一位力士已经拿到足够胜场、而对手急需一胜时，放水的成本最低，于是「关键场次」的胜负分布会偏离随机。</p>
+<p><!--pnid:IhLlYrToCPxxip0Vv7XdCv-->最有趣的是百吉饼商人的数据：他把饼放在办公室茶水间，附一个收钱盒，让人自取自付。多年记录显示，<strong><!--pnid:yPPUhynemivF0vYAEcZWli-->人类实际的诚实程度远高于经济学模型的预测</strong><!--pnid:hzC2zWTGpAlhstemRcMWAU-->——绝大多数人照价付钱。同一个物种，在无人监督时相当诚实，在有明确激励时学会了作弊：这正是本章想留下的张力。</p>
+</section>
+<section class="sec" id="info">
+<div class="kicker"><!--pnid:rLNxdm1Dfl1zkzpXQWv6RA-->第一册 · 02</div>
+<h3><!--pnid:wUWAFXqsRMCZreILybpqa7-->三K党与房地产中介：信息是一种武器</h3>
+<p class="dek"><!--pnid:Nxn5ZXOqCf3mESLe7LINPB-->第二章的论证是全书最锋利的一篇：专家之所以能占你便宜，不是因为他更聪明，而是因为他知道你不知道的事。</p>
+<p><!--pnid:k59kz4KZEB8DAe8V8kH2fU-->三K党在 20 世纪 20 年代再度兴起时，成员遍布政界与警界，暴力的成本极低。真正让它崩塌的不是枪炮，而是<strong><!--pnid:UxSiqVeOnyxivbxBp10WM6-->信息的泄漏</strong><!--pnid:ujLPWq4eeiwW0sXf5XFaVL-->：一位叫斯泰森·肯尼迪的人把三K党的内部暗语、等级称谓、仪式细节交给了电台与报纸，孩子们在街头模仿这些「秘密」的称呼，成年人发现所谓神秘组织不过是一群穿床单的邻居。神秘感一旦被广播，恐吓能力就归零。</p>
+<p><!--pnid:iHnx1QfCo0VQ4rHyPxY9fp-->作者把这个模型平移到了房地产中介身上。中介比你懂两件事：房子的真实市场价值，以及「什么时候该劝你成交」。他把房子描述成「保养良好」（well-maintained），这个词在行业里的实际含义接近「没什么可夸的」；他劝你降价的理由永远充分，因为<strong><!--pnid:kzXTwvDn9KtJYFZoAgndtZ-->成交速度决定他的佣金到账速度，而价格只影响他佣金的百分之几</strong><!--pnid:DJS3oxMVNezhG9eTQLBEAl-->。</p>
+<div class="stats"><div class="stat"><div class="v"><!--pnid:MheW8kxO11Cim6FYyiPEoo-->6%</div><div class="l"><!--pnid:GTrfx7m8Ngxyb2N4y6pMj0-->典型卖方佣金</div></div><div class="stat"><div class="v"><!--pnid:M3WklAKWl38rtJdETp9ul6-->≈ 数千美元</div><div class="l"><!--pnid:bFhuRITy3r1EMxRqfV5P1G-->快速成交与最优价格之间的差额落到中介手上的部分</div></div><div class="stat"><div class="v"><!--pnid:XkbKfcmGvTvwWPNbm2Mxyj-->0</div><div class="l"><!--pnid:uVDNI0aJYeUDYTd6qi5ohT-->你拥有的议价信息量</div></div></div>
+<p><!--pnid:wrAd23sv78IfOnrKgshRPZ-->作者算过这笔账：假设房子能卖 30 万美元，中介佣金 6% 即 1.8 万美元；若多等一段时间能多卖 1 万美元，中介多拿 600 美元。为了 600 美元多跑十趟带看，对他不划算。于是他的最优策略和你的最优策略，在这里分岔——<strong><!--pnid:9WTmhCxt18go5lFosleaos-->不是因为他不诚实，而是因为激励不对称</strong><!--pnid:2cnoIXqbjT9GJ7Zem0quNp-->。</p>
+<h4><!--pnid:sF38lhA3tMXkfTYVA4h1tj-->互联网是解药</h4>
+<p><!--pnid:WuDQ4h3THnoGKV0Jux0KF2-->第二章给出的答案不是道德呼吁，而是技术：当房源价格、成交历史、评估记录被搬到网上，专家的信息租金就消失了。作者对这一变化的评价相当高，认为它比许多监管措施更有效——因为它改变的不是人的品行，而是信息分布。</p>
+<blockquote><!--pnid:mC9NPAjRK9n7yZpIpcg09x-->本章论证了信息的力量无可比拟，这种力量一旦遭到滥用，则更显露无疑。<cite><!--pnid:mXd00uVqNiq2GEFizfebty-->《魔鬼经济学》第二章引言</cite></blockquote>
+<p><!--pnid:Z7QzGPRH3aEw1uJdIBfBek-->同一逻辑还解释了「新车一落地就贬值」：车本身没变，变的是买家掌握的信息——他只知道你要卖，却不知道你为什么卖，于是默认其中有坏消息，用折价来保护自己。二手市场的折价，本质上是<strong><!--pnid:l0HVnCVamjbCZLObgwHEA6-->信息不对称的保险费</strong><!--pnid:k8VZraDXFIgF56tX7EUgAq-->。</p>
+</section>
+<section class="sec" id="drug">
+<div class="kicker"><!--pnid:XYSOV9rO7YskjyH2d0slIi-->第一册 · 03</div>
+<h3><!--pnid:wDflc9pjtaaAxsywXuJ2SU-->毒贩为什么和母亲住在一起</h3>
+<p class="dek"><!--pnid:1gsCp8HeO4OYhEEyeNPBeN-->第三章是全书最漂亮的「用数据推翻常识」：街头毒贩的组织结构，和麦当劳的加盟体系高度同构。</p>
+<p><!--pnid:hH6rNOS0DEULWdnLeTIik6-->问题本身像一句冷笑话：街头毒贩看上去现金滚滚，为什么还住在母亲家里？作者之一通过长年田野调查拿到了一手账本——一个中层帮派的完整收支记录，包括成员名单、工资、弹药开支、以及「丧葬费」科目。</p>
+<p><!--pnid:l9FD65TxfOpyEkrkNTxENW-->账本显示的结论是：<strong><!--pnid:NOkByfhqpLh65WD8Tvfnxb-->帮派是一个高度层级化的组织，顶端少数人拿走绝大部分收入，底层成员的收入低于法定最低工资，还要承担最高的死亡风险</strong><!--pnid:mUUIzH2T3shwzQObb5y4PQ-->。这几乎是「赛事」或「锦标赛」结构的教科书样本：底层接受低薪与高风险，是因为把这份工作当成进入高层的门票——和法学院毕业生做无薪实习、和年轻演员跑龙套是同一个模型。</p>
+<p><!--pnid:N4LSnKIb6dghSfWXgjzlyk-->所以住在母亲家里不是悖论，而是算术结果：底层成员根本付不起独立租房的租金。真正被高估的是「毒贩很有钱」这个印象——它是<strong><!--pnid:GjBPyYsVYu37bGWjbFdvE0-->幸存者偏差</strong><!--pnid:JpeJcOZqln9lcEZLX7G4Sd-->的产物：你看到的豪车与金链属于顶层，看不到的底层在母亲家的地下室里数着低于最低工资的周薪。</p>
+<div class="note"><div class="nt"><!--pnid:ot7MlzWKbFf8Jlo0D4a9DI-->方法</div><p><!--pnid:ZFcCEvYNvs6wSfpk6bVnoN-->这一章的推理链条值得抄下来：① 找一个反常识现象；② 拿到别人没有的微观数据；③ 用数据还原真实的激励结构；④ 结论与直觉冲突时，先怀疑直觉。</p></div>
+</section>
+<section class="sec" id="crime">
+<div class="kicker"><!--pnid:UxYngr3yL5YGZNKDT1DDuT-->第一册 · 04</div>
+<h3><!--pnid:UBaPjHgIgjTacS7YJwmxrF-->罪犯都去哪儿了：一场跨了二十年的因果追踪</h3>
+<p class="dek"><!--pnid:shnTSP4zsp9xC6qH8qe2MA-->第四章是这套书最出名、也最有争议的一篇：1990 年代美国犯罪率的暴跌，主要功劳可能属于二十年前的一纸判决。</p>
+<p><!--pnid:qwN9U4m3HSdUY4ol89pUDN-->先看一个反例。1966 年，齐奥塞斯库就任罗马尼亚共产党总书记一年后宣布堕胎违法，理由是「胎儿是全社会的财产」。此前罗马尼亚是全世界堕胎政策最宽松的国家之一，<strong><!--pnid:BkeyykvcYQEQKpJLDMNNYK-->堕胎与婴儿出生比例约为 4∶1</strong><!--pnid:uE4IzrrK34N01L8BlkAYuz-->。禁令生效后，避孕与性教育一并取缔，被戏称为「经期警察」的政府特工定期到工厂给女工验孕，屡次未孕者要缴「独身税」。</p>
+<p><!--pnid:YxaTi9gblm1GrnbepqBG48-->出生率确实上去了，但上去的是<strong><!--pnid:WxleZooQK6YUhzdcye1f0c-->最没有能力抚养孩子的那部分家庭的出生率</strong><!--pnid:q4SQkeBVQyf399TU1YmyAX-->。二十年后，罗马尼亚出现了一代在匮乏与忽视中长大的青年，犯罪率与街头儿童数量同步恶化。作者把这个自然实验当作镜子，照向美国。</p>
+<h4><!--pnid:ECtIaajw0BpOfOPB8ZaJsU-->1973 年的判决与 1990 年代的曲线</h4>
+<p><!--pnid:syO1lhJzY7GyMnqhsKuWrS-->美国 1973 年「罗诉韦德案」之后，堕胎在全美合法化。作者的核心论断是：<strong><!--pnid:9EJrfM8xThnkPEh45GWH5k-->这一判决改变了「哪些孩子会被生下来」的构成</strong><!--pnid:2kJPCXuvhDtHmrYGXwSIZG-->——意外怀孕、未成年、贫困、无力抚养的情况，最可能选择终止妊娠；而这些恰恰是日后犯罪风险最高的成长环境。等到这批「没有被生下来的孩子」本该进入犯罪高发年龄的 1990 年代初，犯罪率开始了一轮谁也没预测到的持续下降。</p>
+<p><!--pnid:JrOgDudAYWItkebYLnoOi5-->作者没有把这当作唯一原因，而是逐一清点候选解释：枪支管制、警察数量增加、监狱人口膨胀、人口老龄化、死刑威慑、以及 1990 年代的经济繁荣。他们的判断是：<strong><!--pnid:aMwl3pAticiIBFXmZc7eiA-->经济繁荣基本不是原因</strong><!--pnid:YVaJOvtkEAmEWoyEoDUf0w-->（萧条年代犯罪率也曾下降）；死刑的威慑效果找不到证据；警察与监禁确有作用但量级不足；真正被低估的，是那批从未出生的人。</p>
+<blockquote><!--pnid:Tt8xnagPc0Y6WdIL5Bvs1v-->为何死刑起不到震慑罪犯的作用……警察究竟是否能降低犯罪率？……犯罪终结者简·罗：堕胎合法化如何颠覆一切。<cite><!--pnid:OshRnJjwHjvCfL8gmrSG0r-->《魔鬼经济学》第四章引言</cite></blockquote>
+<div class="note warn"><div class="nt"><!--pnid:EumAH9MaDOVeGrwulkK5or-->争议提示</div><p><!--pnid:BoiYIJ6K7oXPf5B0Wfo74n-->这一结论在原书出版后遭遇了大量学术质疑，争点集中在：各国堕胎合法化的时点与犯罪率下降的时点是否严格对应、以及是否存在更强的替代解释（如含铅汽油）。本文只转述原书论证，不代表对因果关系的确认。</p></div>
+</section>
+<section class="sec" id="parenting">
+<div class="kicker"><!--pnid:VjWTBWWs8KSmavU65SbXlb-->第一册 · 05</div>
+<h3><!--pnid:OG7tAWz2AEqSw1agfxzRJ3-->完美父母的神话：父母是谁，比父母做了什么更重要</h3>
+<p class="dek"><!--pnid:g5thGHALt7QX9uvZkMkdWz-->第五章把统计工具对准了最让人焦虑的领域：孩子的考试成绩到底由什么决定。</p>
+<p><!--pnid:QNIK5mdbuVvkxg7awljzK8-->这一章处理的是一个典型的「相关不等于因果」问题。数据里能观察到大量与孩子成绩相关的因素，但其中很多只是同一个原因的两种表现：受过良好教育的父母，既会给孩子读书，也本身拥有更高的收入与更好的基因。</p>
+<p><!--pnid:6EjStZAMPzttaj06p6oqCg-->作者的做法是把候选因素切成两组：一组描述<strong><!--pnid:VZFUn7H0yXWTbOlJAIdetf-->父母是谁</strong><!--pnid:PbRncGcMEzMCn7z7pAMdFK-->（学历、社会经济地位、生育年龄、家庭构成等），一组描述<strong><!--pnid:SX8Y6JJElZ8rAIOSqDlHrO-->父母做了什么</strong><!--pnid:elrh61tnZrMR4YPAcxmoRK-->（是否给孩子读书、是否搬家到好学区、是否参加早教项目、母亲是否全职在家等）。结论是前者对成绩的解释力远强于后者——<strong><!--pnid:VX303EUK5bMyKiK9lrU2Iz-->「是什么样的人」比「做了什么样的事」更能预测孩子的学业表现</strong><!--pnid:unut3WC5XnxilJmf5TQ20R-->。</p>
+<p><!--pnid:rBd1CNuKnoI56RdpzDt6EE-->这个结论很容易被误读成宿命论。作者的用意恰好相反：它免除了父母的大部分罪责——那些被育儿书反复强调的动作，效果被高估了；而那些你无法改变的东西（你的学历、你的年龄、你家庭的资源），效果被低估了。对一个正在为孩子成绩焦虑的家长来说，这其实是个解脱性的结论。</p>
+<h4><!--pnid:Juc15SqEHA9bSg0oT2Qlgf-->名字能决定命运吗</h4>
+<p><!--pnid:X4pMvGO9T9SEoGbngdIj6i-->同一册里还有一篇关于命名的研究：把同名同姓的人拉出来比对，看名字是否影响人生轨迹。结论是<strong><!--pnid:fwZj3OTiJ8iDzurxUeys6D-->名字几乎不影响成年后的收入与教育水平</strong><!--pnid:1lW1QYjhEKZxPgC8bjdR1m-->，但它强烈反映了父母的阶层与文化偏好——名字是阶层的标签，而不是阶层的原因。</p>
+<p><!--pnid:Klo8tJ9EOoVugyM3znHiWl-->这也是全书方法论的又一次自我示范：当你看到一个「名字很差的人混得不好」的案例时，你看到的是标签与结果的相关，而不是标签对结果的因果。</p>
+</section>
+<section class="sec" id="bk1-close">
+<div class="kicker"><!--pnid:CisWAdaWM5avzLgu45lWmS-->第一册 · 06</div>
+<h3><!--pnid:D5Xd78cfOgNAfjwTpEpjm9-->第一册留下的三件工具</h3>
+<p class="dek"><!--pnid:NqcbTZIWghgDtdv5YacZPh-->读完前六章，可以收起三个可复用的动作。</p>
+<ol class="pts"><li><strong><!--pnid:QiFwKqYtaBGLhk4ItdjkB6-->动机定生死</strong><!--pnid:sT6E2uFH0LOGXSny7A8Yjx-->：任何政策、制度、KPI 的效果，取决于它改变了哪一类动机。当正式惩罚取代道德约束，被挤出的往往正是你想要的那部分行为（托儿所罚款）。</li><li><strong><!--pnid:uplK0RJnlAQtNasruM3CH9-->信息即权力</strong><!--pnid:9QxUdIlSuexrOHQe85UL3J-->：专家相对于你的优势，多半是信息差而不是智力差。降低信息差（互联网、公开数据）比提高道德水平更有效（三K党、房产中介）。</li><li><strong><!--pnid:sO2pFpCRJo5IVEUjB8844s-->因果要往远处找</strong><!--pnid:epWHiAej5ThDo1Maquvnbf-->：当下的社会现象，其原因可能藏在二十年前的一次规则变更里；而当事人的自述、专家的预测、媒体的解释，几乎都是事后叙述（堕胎与犯罪率）。</li></ol>
+<div class="pull"><!--pnid:yPpTQpDwFDPsXsfKU0mu46-->经济学是一门研究动机的学科<span><!--pnid:uEbXgGbZdhrPxJRMJ03voX-->第一册的立论句</span></div>
+</section>
+<div class="partist" id="part2"><div class="pn"><!--pnid:bc8OjBM1Qm7qLSzmUTrAMS-->02</div><h2><!--pnid:iUmgvMt7jKf6PPmh0LhY2O-->《魔鬼经济学 2》</h2><p class="pd"><!--pnid:RsqcHvyTbnDGxPYmi307Ia-->同一套方法被搬到更烫手的场景：全球变暖、恐怖主义、卖淫与器官市场。方法没变，赌注变大了。</p></div>
+<section class="sec" id="climate">
+<div class="kicker"><!--pnid:J1cdf2HjQJKCjiQOCqPrkK-->第二册 · 07</div>
+<h3><!--pnid:71XcNWcE1hifHH1IlbWCGT-->遏制气候变暖：为什么不试试火山和一根 18 英里的管子</h3>
+<p class="dek"><!--pnid:abLjX1Q7cpALr79imPrjsS-->第二册第一章是全套书里最像工程手册的一章：它不问「谁该负责」，只问「如果必须降温，物理上能怎么做」。</p>
+<p><!--pnid:tksEvBpoVGw5SbVAstoJqp-->章节标题就把三个方案并排放在一起：<strong><!--pnid:k5512LfrskKnBJvoAA6SkV-->火山爆发、用烟囱捅破天、还是架一根 18 英里长的管子</strong><!--pnid:WMHchR34TfU95si02mfZj9-->。这不像环保文章的写法，倒像一份绝望工程师的备选清单。而这正是作者的策略：把气候问题从道德辩论里拽出来，当成一个工程问题来处理。</p>
+<p><!--pnid:cIxyb88dZNWoOLYdrUakHA-->三个方案的共同逻辑是「地球工程」（geoengineering）——不去减少排放，而是直接干预辐射平衡。火山方案来自自然界的既有实验：大型火山喷发把硫化物送入平流层，全球气温会在随后一两年内明显下降。人造版本就是用飞机或气球把同类气溶胶送到高空。烟囱方案是改造现有工业设施的排气管，把废气送到足够高的高度。长管子方案更极端：一根十几英里高的管子，把空气往上抽，改变大气的垂直结构。</p>
+<p><!--pnid:nqWZ1aefw1LZYjj4yELOBc-->作者的用意不是推荐某个方案，而是指出一个被话语结构掩盖的事实：<strong><!--pnid:B8LQy38SnsJPXknYBCk55a-->当减排的政治成本高到无法推进时，工程学选项就会被重新拿出来讨论</strong><!--pnid:EF8zkc6As6cMl0Cx6bP5vk-->，哪怕它在生态上风险巨大、在治理上近乎不可逆。</p>
+<div class="note"><div class="nt"><!--pnid:93ozDPZdsLbFI2zs7Tag1Q-->读法</div><p><!--pnid:3YnmAEwrFtEbN9lbi8z6QD-->这一章真正的教益在方法层面：把「应该做什么」（规范问题）暂时悬置，先问「物理与激励允许做什么」（实证问题）。这不是价值中立的胜利，而是让你看清各方案的真实代价。</p></div>
+<p><!--pnid:d7ICOmy4m5v5fscClPbL6q-->同一册还处理了另一个极端场景：<strong><!--pnid:tiBI9w09gj054rBuNB4Chm-->恐怖分子能不能被数据认出来</strong><!--pnid:Bggqu9jsDN7dIMQN15lYW4-->。作者的思路是找「逆向特征」——正常人在金融系统里会留下大量痕迹（储蓄账户、保险、按揭、刷卡记录），而某些类型的行动者反而刻意不留痕迹。于是「没有痕迹」本身成了信号。这类推理的美感在于它完全反直觉：不是找「谁可疑」，而是找「谁异常地干净」。</p>
+<blockquote><!--pnid:pkD4ufcB2KWKJbTCyuqEN7-->魔鬼经济学2，你就会相信这一点，这部书写到了卖淫者、恐怖分子、全球变暖引起的恐慌和唯利是图的肿瘤科医生。<cite><!--pnid:b3jteQXyyLpLc18UZ50Kar-->《魔鬼经济学 2》前言</cite></blockquote>
+</section>
+<section class="sec" id="bk2-method">
+<div class="kicker"><!--pnid:GTE4zUK0aMy64YKjT44v2w-->第二册 · 08</div>
+<h3><!--pnid:BqaOqgWstbwV4gViAjObu0-->第二册的方法论：把场景推到极端，让机制显形</h3>
+<p class="dek"><!--pnid:hDtXhodLCMTtUKhtnj0Rn0-->为什么同一套工具，在第一册里显得机巧，在第二册里显得冒犯？</p>
+<p><!--pnid:jrZJbEaGY9OQz88DgxPCsn-->第一册的案例大多落在日常尺度：托儿所、房产中介、学校考试。第二册把镜头推到了社会最不愿意用经济学语言谈论的地方：性交易的价格结构、器官供给的短缺、恐怖袭击的筛查、气候的工程干预。</p>
+<p><!--pnid:1caamlohRCTMSOSZi3WjMF-->这种位移不是猎奇，而是一种研究方法：<strong><!--pnid:6MfLJNuGqNY6OYJCVwqbov-->当一个机制被推到极端，它的形状反而更清楚</strong><!--pnid:6jilUbCFxYx4i9QRCcesKg-->。以性交易为例，作者关心的是价格歧视如何运作——同一个服务，对不同顾客、不同时段、不同风险等级，价格可以差出数倍；节日期间价格上涨，和航空公司、酒店的定价逻辑完全一致。把「道德上难以启齿的行业」翻译成「定价问题」之后，它和任何一个服务市场共享同一套分析框架。</p>
+<p><!--pnid:T7fuBFrMBE9iJT8DYKTYNm-->代价是：这类研究极易被读成「为不道德行为开脱」。作者在第二册前言里专门回应了这种反应——他们坚持的边界是<strong><!--pnid:aTZCNB3FseitUNN9uStXel-->描述而非辩护</strong><!--pnid:kVIo7qIkPgI7JuJdtahBwN-->：解释一件事为什么这样发生，不等于说它应该这样发生。</p>
+<ol class="pts"><li><strong><!--pnid:bNYY1Kow7evYF49K4GY9Wy-->换计量单位</strong><!--pnid:8swhgscKnZhzyiLRx1Yvl9-->：把「道德问题」换算成「价格 / 概率 / 数量」，机制才会显形。</li><li><strong><!--pnid:H8CJRIGr3bRRJrsxHcVK3I-->找异常样本</strong><!--pnid:DwvcO0nJflOZeCsq5YskXR-->：正常样本告诉你常态，异常样本告诉你边界条件（不留金融痕迹的人、节日涨价的性服务）。</li><li><strong><!--pnid:q0bRS23fBsL4HrCbNa5z9f-->承认描述与规范的分离</strong><!--pnid:cPLzitEeyi8DIU4OgCsEzm-->：能解释不等于能辩护，这一步必须自己守住。</li></ol>
+</section>
+<div class="partist" id="part3"><div class="pn"><!--pnid:UfdSvKqyeZufteXjh5UFZH-->03</div><h2><!--pnid:jpmzsEaLUnvXmMDrAAdIKR-->《魔鬼经济学 3：用反常思维解决问题》</h2><p class="pd"><!--pnid:HLUgV4MVbrkuxKheZ6pd6q-->前两册教你怎么看世界，第三册教你怎么想问题——它是一本方法论手册，案例退到了辅助位置。</p></div>
+<section class="sec" id="think">
+<div class="kicker"><!--pnid:jQVCKeChJhptJ4CUxHpmmQ-->第三册 · 09</div>
+<h3><!--pnid:yofHg9qDsrAsDSnXDp3TT5-->什么是「魔鬼式思考」：先拆掉对错框架</h3>
+<p class="dek"><!--pnid:OaRWkTyMS3PvKNWCQmeMHd-->开篇第一章就放弃了前两册的「案例 + 反转」结构，直接给方法。</p>
+<p><!--pnid:Jv2maU9xeZjNDtEBrHAvpg-->第一章的第一段几乎是宣言：</p>
+<blockquote><!--pnid:HQenIEqfMcK4n57zYvryMS-->我们想要抹去解决问题的方式有对与错、聪明与愚蠢、红与蓝之分的观念。当今世界需要我们以更有效、更具创造力、更理智的方式来思考。我们要换一种角度、换一系列机制、换一份期待去思考。思考时需要抛却好恶、盲目的乐观或刻薄的怀疑。也就是说，我们要像魔鬼一样思考。<cite><!--pnid:Q7Imjbr2G7T4npmcRj0q5N-->《魔鬼经济学 3》第一章</cite></blockquote>
+<p><!--pnid:3Q4uH1Ztg6difyvf3HITFc-->这段话里的关键动词是「抹去」。多数争论之所以僵持，不是因为证据不足，而是因为双方已经预设了「对/错」的位置，剩下的动作只是为立场找论据。魔鬼式思考的第一步，是<strong><!--pnid:Zs42fjbqhmfYH4G4wmOlbx-->把「谁对」换成「什么条件下会怎样」</strong><!--pnid:epmLK5TTd697N7zA9vt3iL-->。</p>
+<p><!--pnid:UXc17HFBj8ExX7TvajS8Id-->紧接着是第二章「承认自己不知道」。这一章读起来近乎反常识：在一个奖励确定性的环境里，公开说「我不知道」是昂贵的。但作者的论证是，<strong><!--pnid:4jivdkQ9wxVIXZyTpHLLQB-->绝大多数错误决策的起点，是把猜测伪装成知识</strong><!--pnid:ol7f48yiKA3HGPbekC7nWE-->；承认无知不是终点，而是把问题重新打开的开关。</p>
+<h4><!--pnid:OeienktQwasSFwHw8RXTNH-->重新定义问题</h4>
+<p><!--pnid:HA9h7BFUYGKEWgDokGhSJQ-->第三章「你的问题是什么？」和第四章「真相在问题的根源」构成了一个连续动作：先确认你问的是不是真问题，再往下挖到根源。作者举的例子大多是日常困境——不是「怎么让孩子多吃蔬菜」，而是「孩子为什么在这个时间点不想吃」；问题一旦被重新定义，解法往往自动出现。</p>
+<p><!--pnid:dKniyUaQD2SG1G2B4zpjkh-->第五章「像孩子一样思考」是这一册最有画面感的一章：孩子不受「这件事该怎么做」的成规约束，因此会提出成年人不敢提的方案。成年人的专业知识在这里反而是负担——<strong><!--pnid:p0zCrac2nYFzujmvwH4lJC-->你知道太多「不可能」，于是不再尝试</strong><!--pnid:acKUqjHV6O1Ngs5s8xM4fE-->。</p>
+</section>
+<section class="sec" id="persuade">
+<div class="kicker"><!--pnid:INboKv0A4x8kR9DLgOS03J-->第三册 · 10</div>
+<h3><!--pnid:G6Pe92g01cB1IcoNywtItG-->所罗门王与放弃的艺术</h3>
+<p class="dek"><!--pnid:whPSTAifUBfOGPJnlRr9x0-->第七章到第九章：怎么让人说真话，怎么说服不想被说服的人，以及为什么放弃是最被低估的能力。</p>
+<p><!--pnid:hVPdodhqrGSg6mDXnjlKwq-->第七章的标题是个古怪的配对：<strong><!--pnid:gg5ik5jGgBAG0WKlEFffjB-->所罗门王和大卫·李·罗斯有什么共同点</strong><!--pnid:CgxBV27y6hM8Utp1vAXq5n-->。所罗门王的著名判决——把婴儿劈成两半，一人一半——之所以有效，不是因为残忍，而是因为它重新设计了激励：真正的母亲会放弃自己的那一半以保全孩子，冒充者则会接受分割。这是一个<strong><!--pnid:mf2rQkIrlbWSLO28EbFcTv-->用极端选项暴露偏好</strong><!--pnid:JxxkOkRzWGSkiS1f9luCX1-->的机制设计。</p>
+<p><!--pnid:fllAJBekaB7SYABlmq18Pb-->大卫·李·罗斯（Van Halen 主唱）的传说则是同一逻辑的商业版本：演出合同里塞进一条荒谬的条款（后台必须有一碗 M&amp;M 豆，且不许有棕色豆），目的不是刁难，而是<strong><!--pnid:v2IMWSBIh77zS5vgzfGfTa-->快速检测主办方有没有认真读完整本合同</strong><!--pnid:9Imnvmh2mIjyV3TAfPFLHn-->——如果连这一条都没做到，舞台承重、电力负荷这些真正致命的条款大概率也被忽略了。</p>
+<p><!--pnid:WWZOQfWBXQJxuWcPiGKnaw-->第八章「如何说服不想被说服的人」给出的答案几乎是反直觉的：<strong><!--pnid:GCQzYsIWmLNwWXud9UGvEv-->不要先讲道理</strong><!--pnid:ccnpsbUy31VwT90ETO8dST-->。人对立场的维护是身份性的，直接攻击立场等于攻击身份。有效的顺序是先承认对方的关切、再提供一个不要求他否认自己的新解释。</p>
+<p><!--pnid:6p7iPKmUfZ7o9lBHWccUju-->第九章「放弃的好处」是整册最实用的一章。作者指出，<strong><!--pnid:3myhAWB71bRfdbnnbxkx1N-->放弃在教育体系里被系统性地污名化了</strong><!--pnid:Pf16dOYSGWNlw4Bem65naU-->——「坚持」被当成美德，「放弃」被当成失败。但从期望值的角度看，继续投入一个已经证明无效的项目，只是在为沉没成本追加投入。真正的能力不是永不放弃，而是<strong><!--pnid:O1XoX46OF0Y0syL8zb5ksk-->知道什么时候该停</strong><!--pnid:z8aI80SZM01oEaHmPS9bHA-->，并且把停下来的资源转到下一个尝试上。</p>
+<blockquote><!--pnid:vvOMmZVWrco2Vu811Db91M-->放弃是魔鬼思考的核心。如果这个词依然令你恐惧，那么让我们用「放下」一词代替吧。<cite><!--pnid:5kQzc4mFQ0QqaZpVOLu9bg-->第九章 放弃的好处</cite></blockquote>
+<div class="note"><div class="nt"><!--pnid:TZ9lwL1Ef35HFVaYTknlLF-->迁移</div><p><!--pnid:Oo5jEh3oPh6FtboPP9WsNw-->这三章可以合成一条操作序列：用极端选项测出真实偏好（所罗门王）→ 用低成本探针检测对方是否认真（M&amp;M 豆）→ 承认对方身份再给新解释（说服）→ 设定放弃条件并执行（止损）。</p></div>
+</section>
+<div class="partist" id="part4"><div class="pn"><!--pnid:KDE5WDrGLTDr6MOogqXgtm-->04</div><h2><!--pnid:AaVxaRqlyjas5DShPP37ID-->《魔鬼经济学 4》</h2><p class="pd"><!--pnid:QfxJcwjqCyTnaFoRTmkp2g-->十年博客的精选结集。它不再论证一个大结论，而是展示同一种思维在琐碎日常里的样子。</p></div>
+<section class="sec" id="blog">
+<div class="kicker"><!--pnid:CH4tXz4LZmAGFJSbqagK2M-->第四册 · 11</div>
+<h3><!--pnid:msY6wlpR2EUgasC9dKVhdT-->从八千篇帖子里筛出的十二章</h3>
+<p class="dek"><!--pnid:4cb3Nyqd8fkNpQeViMkb0c-->第四册的来历写在引言里：博客写了十年，被读者反复要求结集，作者原本觉得这主意蠢透了。</p>
+<p><!--pnid:rjnRgvuWRqAcy1EcED4RJM-->转折点很日常：都伯纳送孩子去缅因州参加夏令营，在一个偏僻的地方遇到一家大型瓶装水工厂。人们愿意花高价买一瓶在别处几乎免费的水，这个市场的年消费额高达千亿美元量级。于是他想通了——<strong><!--pnid:RvK5MU1yhRtgJONbHbikym-->把免费获取的东西装瓶出售，这件事在商业上从来都成立</strong><!--pnid:I1l7WuCH9wDOu4fB6Gy3Me-->。博客结集出版，不过是加入了这一传统。</p>
+<p><!--pnid:ipyTvLNcAU572gE5Q0o8qX-->筛选过程是诚实的：作者说自己不厌其烦读完了所有帖子，从约八千篇里挑出精华，做了校订与更新，再按主题分章。这解释了第四册的质地——它没有前两册那种精心搭建的论证链，而是<strong><!--pnid:RVPEgNjZJjrhyBbHbbtbIe-->一个个独立的探针</strong><!--pnid:NOhtAn5hEVD37QTn9iDLCO-->，密度不均，但平均命中率不低。</p>
+<div class="tbl"><div class="cap"><!--pnid:oC6ZcKG97L3jHi43ySCTGc-->表 1：《魔鬼经济学 4》主要章节与主题（据原书目录整理，节选）</div><table><thead><tr><th><!--pnid:shROQBDPZW5ATSItQR2Qi9-->章</th><th><!--pnid:U9Ao8fEUCIJGyGfb2vtjwu-->标题</th><th><!--pnid:6IsvTitnXEkuHuzawFDrvo-->主题</th></tr></thead><tbody><tr><td><!--pnid:Lpzu2mJbfR1Pl9Joid1bec-->第一章</td><td><!--pnid:3odbclp4MnmKUJZkL69Fie-->我们只是想帮忙</td><td><!--pnid:UZzb9M1BNXbVh52TGIGGxp-->终身教职、民主的替代方案、如何像恐怖分子一样思考</td></tr><tr><td><!--pnid:WFYzuPX8MAOkKCcZv0a7rk-->第二章</td><td><!--pnid:QfeBQ0N8EtBbo8IS77unuU-->手淫者林伯翰与灾星韦恩</td><td><!--pnid:r4Dim3KjdOjwZcfv22igmC-->奇特的名字、恰当的名字、既奇特又恰当的名字</td></tr><tr><td><!--pnid:WIsdBAYnX60LRhjOUI4roo-->第三章</td><td><!--pnid:WkTgxrGBFco6Xu9Cobs5NH-->高油价万岁！</td><td><!--pnid:JA71R5a1YxLLDXjRGbldau-->价格信号与行为改变</td></tr><tr><td><!--pnid:R2eAP4yLUwQyDV0O90I4CS-->第五章</td><td><!--pnid:Hp8TyiIM9fFXyngS664vBh-->如何杞人忧天</td><td><!--pnid:gOwfBp0BCDeBl0fAUBUGWu-->风险感知与概率</td></tr><tr><td><!--pnid:8MtChRRRi0loINPFzOsCW1-->第六章</td><td><!--pnid:61tLsqRina2EWES7jdAA9d-->没有作弊，就意味着没有努力</td><td><!--pnid:LTJntTWNYTLydJHLq9J6Pv-->作弊的普遍性</td></tr><tr><td><!--pnid:XaDdwRnV8xRqOXaRNrx4Wi-->第八章</td><td><!--pnid:jD6UmcMQYvdPtI5n1jHqqC-->痛失 21 点</td><td><!--pnid:5zTiGfP9oqn3rJTbMkrgrY-->赌场里的概率与自控</td></tr><tr><td><!--pnid:mB1fXvOuSZ3y93fsTIdXdX-->第九章</td><td><!--pnid:jAB5UqtwvtYeevEM5QK33F-->何日宜抢银行</td><td><!--pnid:0DnZvNvcsPGjjGBivGW7MK-->犯罪的时间选择与收益计算</td></tr><tr><td><!--pnid:9ODsqbusGcVmKSWgeUosDj-->第十章</td><td><!--pnid:hnPpDyArK3MKHRrEt4lMZN-->性事宜多谈，我们可是经济学家</td><td><!--pnid:piQ3XfircxPcfW3pMTfZGD-->用经济学语言谈性</td></tr><tr><td><!--pnid:k49k6YqFlU8kqvbETCh7P5-->第十二章</td><td><!--pnid:k86oe7e1w1EhWoWrWsvx5H-->一日火箭……</td><td><!--pnid:ZGDzXDgCCng5d25i0srhsh-->从配方奶粉到变质鸡肉的杂食式分析</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="bk4-close">
+<div class="kicker"><!--pnid:OOUho7XLwDVJE7v2kzDL8h-->第四册 · 12</div>
+<h3><!--pnid:0RLesqJagtXL8KikrHEeHq-->博客体的价值：允许结论彼此矛盾</h3>
+<p class="dek"><!--pnid:1hHUhYCLvDMLZxFLXlsuJA-->第四册最不像「一本书」，而这恰好是它最诚实的地方。</p>
+<p><!--pnid:De4UYcgWcRPhSUPR3pw8zA-->书是要有统一立场的，博客不用。同一批作者在不同年份、不同议题上写下的判断，彼此之间会有张力——有时偏向自由市场，有时支持政府干预；有时强调激励万能，有时承认文化惯性更硬。</p>
+<p><!--pnid:xvrqjPlQFR9pGqU8estRIA-->把这些帖子并置在一起读，反而暴露了前两册刻意隐去的东西：<strong><!--pnid:icOzzJaLlV6YjzQQ6Hr7Jg-->这套方法并不产出统一的意识形态</strong><!--pnid:5Zto5pvwnBPJHdWLFw4C6M-->。它只在每一步要求你回到数据与机制，而不保证结论落在某个政治位置上。</p>
+<blockquote><!--pnid:I6Giqnl7g3h2aXKBtD4mSy-->我们对帖子进行了必要的校订和更新，划分成不同章节，结集成一本像样的书。<cite><!--pnid:htzRZafSQR4K8u70DJNotZ-->《魔鬼经济学 4》</cite></blockquote>
+<div class="pull"><!--pnid:DP17tcO6mjN6SjdqXUrag1-->如果你一开始就具备经济学家的思维，就很难再改弦易辙了。<span><!--pnid:uHmxaGKS3z8diEFSuIWpNl-->《魔鬼经济学 4》引言</span></div>
+</section>
+<div class="partist" id="part5"><div class="pn"><!--pnid:1Xu2EtKYX9HYeOTviOZhnf-->05</div><h2><!--pnid:kQfR19ZoN6Q2fH9X9uLdh4-->四册合起来怎么用</h2><p class="pd"><!--pnid:efweOvLsK32d0XJBvE6Rk9-->把 37 章压缩成一条可执行的流水线。</p></div>
+<section class="sec" id="method">
+<div class="kicker"><!--pnid:87oaNwkYLu8XjNErp0OQnz-->总纲 · 13</div>
+<h3><!--pnid:sEgqQ6OiipZpUpZ1yMuaJD-->从「大家都这么说」走到「数据只允许这么说」</h3>
+<p class="dek"><!--pnid:iC3uUIo4MhYpBwiH6XKC3t-->如果只带走一样东西，带走这条流水线。</p>
+<figure><svg aria-label="数据思维漏斗" role="img" viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#fffdf8" height="250" width="700"/>
+<g font-family="Georgia,serif" text-anchor="middle">
+<rect fill="#f0e4dd" height="60" stroke="#d8d2c4" width="140" x="30" y="40"/>
+<text fill="#1d1c1a" font-size="13" x="100" y="66"><!--pnid:oxLOg0LxcP2N6PWbT4hLUq-->直觉 / 常识</text>
+<text fill="#847e72" font-size="11" x="100" y="84"><!--pnid:ZwW447LU076S52hQCHOVrq-->「人人都知道」</text>
+<rect fill="#f7f4ec" height="60" stroke="#d8d2c4" width="140" x="200" y="40"/>
+<text fill="#1d1c1a" font-size="13" x="270" y="66"><!--pnid:IeP7q538modI6N8UfoT7vV-->可疑的相关</text>
+<text fill="#847e72" font-size="11" x="270" y="84"><!--pnid:vA0cPTrtZu4oF34YklpilS-->先找异常值</text>
+<rect fill="#f7f4ec" height="60" stroke="#d8d2c4" width="140" x="370" y="40"/>
+<text fill="#1d1c1a" font-size="13" x="440" y="66"><!--pnid:QSgdg27M3b76P58oIWz2jm-->自然实验</text>
+<text fill="#847e72" font-size="11" x="440" y="84"><!--pnid:dth8q4xedQPwsIv1MfHahp-->规则变更即切口</text>
+<rect fill="#2f2b26" height="60" width="130" x="540" y="40"/>
+<text fill="#fff" font-size="13" x="605" y="66"><!--pnid:EWySFs0nMHVZbn8XSI46xe-->动机反推</text>
+<text fill="#d8d2c4" font-size="11" x="605" y="84"><!--pnid:oG8lmCQAhi8uCecco3pkiH-->谁会因此获益</text>
+</g>
+<g fill="none" stroke="#8c2f1f" stroke-width="1.2">
+<path d="M174 70 L196 70"/><path d="M344 70 L366 70"/><path d="M514 70 L536 70"/>
+<path d="M174 62 l6 8 -6 8"/><path d="M344 62 l6 8 -6 8"/><path d="M514 62 l6 8 -6 8"/>
+</g>
+<text fill="#847e72" font-family="Georgia,serif" font-size="12.5" text-anchor="middle" x="350" y="150"><!--pnid:i9adCNoq8gNNR24fwDg0io-->四册书反复走的就是这条流水线：从「大家都这么说」走到「数据只允许这么说」</text>
+<g stroke="#d8d2c4" stroke-dasharray="2 4" stroke-width="1">
+<line x1="100" x2="605" y1="185" y2="185"/>
+</g>
+<text fill="#847e72" font-family="Georgia,serif" font-size="11.5" text-anchor="middle" x="350" y="210"><!--pnid:1MVlQj4QK7tto5sgESnpED-->全四册 · 约 54.4 万字符 · 37 章 + 博客文集</text>
+</svg><figcaption><!--pnid:ZoTsbEzIuEzby8rMw9KaTQ-->图 2：四册书反复执行的推理流水线。</figcaption></figure>
+<p><!--pnid:nOuyxmImGIswoYYOHjcnoM-->第一步，<strong><!--pnid:rqqYeR3wpJwUMrLj2JTWaI-->把常识当作待检验的假设</strong><!--pnid:yosv7xOfsq2BMZl0pNHsEJ-->。第一步之所以难，是因为常识自带情绪保护：质疑它会被读成冒犯。「毒贩很有钱」「堕胎禁令能提升国力」「中介和你利益一致」——这些话之所以流行，不是因为它们被验证过，而是因为它们符合直觉与道德秩序。</p>
+<p><!--pnid:sm6aoAMAF89rxxFuHl3UwK-->第二步，<strong><!--pnid:cz4EYytJV4xK0cD5YmeWho-->找异常值，而不是平均值</strong><!--pnid:ywhYy1J06DmSbeWuKoaCrg-->。平均值会掩盖机制：托儿所迟到的平均值看不出罚款前后的断裂；教师作弊的证据藏在某个年级的跳升里；中介的真实激励藏在他自己卖房与帮你卖房的价格差里。</p>
+<p><!--pnid:w8fKSb9Jeq3cCYgB9XB75N-->第三步，<strong><!--pnid:0Z1rrevIgyqOyDcfm4mwcm-->寻找自然实验</strong><!--pnid:0UGC4IWThgvjrXk7TeLf3c-->。「罗诉韦德案」是一次规则的突然变更，「齐奥塞斯库的堕胎禁令」也是。规则变更会把人群切成前后两组，这是社会科学里最接近对照实验的东西。</p>
+<p><!--pnid:GQTj6IetRWuZpCCPyqJgVZ-->第四步，<strong><!--pnid:jHelbiLeA0cRF0Xsb2BL8D-->用动机反推行为</strong><!--pnid:UmrvFJAV3wYyOhaBGeeKMR-->。谁承担成本，谁获得收益，谁的风险被外部化。这个动作能解释大量看似不理性的行为：底层毒贩接受低薪是因为买的是晋升期权；中介劝你降价是因为他的边际收益太低；家长迟到是因为道德成本被 3 美元买断了。</p>
+<div class="note"><div class="nt"><!--pnid:w9rg8NRfUAbtbXMyox8bS9-->边界</div><p><!--pnid:8TossWcQLH704zX16YsMB0-->这套方法有三条明确的边界：①它能告诉你机制如何运作，不能替你决定价值取舍；②自然实验的因果结论随时可能被更强的替代解释推翻（见第四章的争议）；③「反直觉」本身不是正确性证据，只是一个值得继续查的信号。</p></div>
+<p><!--pnid:BUOy9sWjI86XkYzseehAaA-->四册读到最后，最该留下的不是那些段子，而是一种耐受力：<strong><!--pnid:wAKozzsC7h5fmXWeVCGRpX-->能忍受「我还不知道」，并且愿意为了知道而去拿数据</strong><!--pnid:4m4FEt4xMCIxlQahrqVcQZ-->。这也是第三册第二章那个看似最软弱的建议——承认自己不知道——其实是全套书里最硬的一条技术要求。</p>
+<div class="pull"><!--pnid:qD49KWv8qlI2F6V4xmYSvB-->几乎每个问题都有数据可查，只要你愿意先承认自己不知道答案。<span><!--pnid:7mBIdHry1zFqiM9hzU5zmG-->全书方法的浓缩</span></div>
+</section>
+<div class="notes-box">
+<h2><!--pnid:XHSYq6NJ9yEIfQ9PVMm5dr-->关于这份文本</h2>
+<p><!--pnid:Fi1j9oLZC3PcSQRHvuG5in-->本文档基于本地 EPUB《魔鬼经济学合集（共4册）》（levitt-freakonomics-series.epub）抽取的正文（约 54.4 万字符）撰写，引文与数字均取自该文本，章节名以原书目录为准。</p><p><!--pnid:kIQoQl8PEyohOp24YrOdgh-->书中案例的统计口径由原作者给出，本文只做转述与串联，未作二次核算；涉及因果推断的结论在原书中均附有方法与争议说明，此处为叙述便利作了压缩，不构成对因果关系的独立确认。</p><p><!--pnid:tAapZTfrTmGqrP0grlxXr0-->全文 13 节，按四册的自然顺序编排。第一册 6 节、第二册 2 节、第三册 2 节、第四册 2 节，末节为跨册的方法总纲。</p>
+</div>
+<div class="foot"><span><!--pnid:kg3jISFfrvP9D3iAsYKxeo-->魔鬼经济学 · 全四册长文</span><span><!--pnid:1e2yrEMyoHKExPNFoxkxk4-->共 12 节 · 单文件 HTML</span></div>
+</div>
+<div class="top" id="toTop"><!--pnid:IqVWCtl2VWNqsKSHMx7Xtz-->↑</div>
+<script>
+(function(){
+  var bar=document.getElementById('pg');
+  function up(){var h=document.documentElement;
+    var p=(h.scrollTop||document.body.scrollTop)/((h.scrollHeight-h.clientHeight)||1);
+    bar.style.width=(p*100).toFixed(2)+'%';}
+  window.addEventListener('scroll',up,{passive:true});up();
+  document.getElementById('toTop').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
