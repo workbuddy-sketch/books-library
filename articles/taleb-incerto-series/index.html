@@ -114,6 +114,139 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
   .wrap{padding:0 18px 96px}
 }
 </style>
+<style id="lab-fig-style" data-lab="R1">
+/* ===== 书库精读 · 四类原生可视化组件（R1 产物级注入，零依赖） ===== */
+.lab-fig{
+  --lab-ink:var(--ra-color-text, var(--ink, #1b1b1a));
+  --lab-soft:var(--ra-color-muted, var(--ink-soft, #5c5550));
+  --lab-rule:var(--ra-color-border, var(--rule, #d8d2c2));
+  --lab-accent:var(--ra-color-accent, var(--accent, #3e4a5c));
+  --lab-surface:var(--ra-color-surface, var(--card, #f7f6f3));
+  --lab-head:var(--ra-color-heading, var(--ink, #111110));
+  --lab-serif:var(--ra-font-body, "Source Han Serif SC", "Songti SC", Georgia, serif);
+  --lab-sans:var(--ra-font-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif);
+  margin:2.6rem 0 2.2rem;
+  padding:1.1rem 0 0;
+  border-top:1px solid var(--lab-rule);
+  font-family:var(--lab-serif);
+  color:var(--lab-ink);
+  max-width:100%;
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+}
+.lab-fig *{box-sizing:border-box}
+.lab-fig button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;max-width:100%}
+.lab-fig button:focus-visible{outline:2px solid var(--lab-accent);outline-offset:3px}
+.lab-fig__tag{display:inline-block;font-family:var(--lab-sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lab-accent);border:1px solid var(--lab-accent);border-radius:999px;padding:.1rem .5rem;line-height:1.5}
+.lab-fig__title{font-family:var(--lab-serif);font-size:1.06rem;line-height:1.4;font-weight:700;color:var(--lab-head);margin:.55rem 0 .35rem}
+.lab-fig__intro{font-size:.92rem;line-height:1.7;color:var(--lab-soft);margin:0 0 .9rem;max-width:44em}
+.lab-fig__cap{font-size:.84rem;line-height:1.7;color:var(--lab-ink);border-left:2px solid var(--lab-accent);padding:.1rem 0 .1rem .7rem;margin:1rem 0 .3rem;max-width:46em}
+.lab-fig__foot{font-size:.76rem;line-height:1.6;color:var(--lab-soft);margin:0;max-width:48em}
+.lab-fig__hint{font-size:.76rem;color:var(--lab-soft);margin:.5rem 0 0}
+
+/* ---------- MindMap ---------- */
+.lab-mm{max-width:100%}
+.lab-mm__list{list-style:none;margin:0;padding:0 0 0 .95rem;border-left:1px solid var(--lab-rule)}
+.lab-mm__list--root{padding-left:0;border-left:0}
+.lab-mm__node{margin:0;padding:.12rem 0}
+.lab-mm__row{display:flex;align-items:flex-start;gap:.4rem;flex-wrap:wrap;min-width:0}
+.lab-mm__tw{flex:0 0 auto;width:1.15rem;height:1.15rem;line-height:1.05rem;text-align:center;font-family:var(--lab-sans);font-size:.85rem;border:1px solid var(--lab-rule);border-radius:50%;color:var(--lab-accent);margin-top:.12rem}
+.lab-mm__tw:hover{border-color:var(--lab-accent)}
+.lab-mm__dot{flex:0 0 auto;width:.42rem;height:.42rem;border-radius:50%;background:var(--lab-accent);opacity:.55;margin:.55rem 0 0 .38rem}
+.lab-mm__label{font-size:.95rem;line-height:1.55;font-weight:700;color:var(--lab-head);min-width:0}
+.lab-mm__note{font-size:.82rem;line-height:1.6;color:var(--lab-soft);min-width:0;flex:1 1 12rem}
+.lab-mm__list:not(.lab-mm__list--root)>.lab-mm__node>.lab-mm__row>.lab-mm__label{font-weight:600;font-size:.9rem}
+
+/* ---------- Fishbone ---------- */
+.lab-fb{max-width:100%;overflow:hidden;padding:.2rem 0}
+.lab-fb__row{display:flex;gap:.9rem;align-items:stretch}
+.lab-fb__row--up{padding-bottom:1.1rem}
+.lab-fb__row--down{padding-top:1.1rem}
+.lab-fb__bone{position:relative;flex:1 1 8rem;min-width:0}
+.lab-fb__hit{display:block;width:100%;border:1px solid var(--lab-rule);background:var(--lab-surface);padding:.5rem .6rem;border-radius:2px;transition:border-color .18s}
+.lab-fb__hit:hover{border-color:var(--lab-accent)}
+.lab-fb__bone.is-open .lab-fb__hit{border-color:var(--lab-accent)}
+.lab-fb__kind{display:block;font-family:var(--lab-sans);font-size:.68rem;letter-spacing:.1em;color:var(--lab-accent);margin-bottom:.18rem}
+.lab-fb__cause{display:block;font-size:.86rem;line-height:1.5;color:var(--lab-head);font-weight:600}
+.lab-fb__ask{display:block;font-size:.74rem;line-height:1.5;color:var(--lab-soft);margin-top:.22rem}
+.lab-fb__detail{margin-top:.4rem;padding:.45rem .6rem;border-left:2px solid var(--lab-accent);background:var(--lab-surface)}
+.lab-fb__det{margin:0;font-size:.78rem;line-height:1.65;color:var(--lab-ink)}
+.lab-fb__row--up .lab-fb__bone::after{content:"";position:absolute;left:0;bottom:-1.1rem;width:100%;height:1px;background:var(--lab-rule);transform-origin:left bottom;transform:rotate(-6deg)}
+.lab-fb__row--down .lab-fb__bone::after{content:"";position:absolute;left:0;top:-1.1rem;width:100%;height:1px;background:var(--lab-rule);transform-origin:left top;transform:rotate(6deg)}
+.lab-fb__spine{display:flex;align-items:center;gap:.7rem}
+.lab-fb__spine::before{content:"";flex:1 1 auto;height:1px;background:var(--lab-accent);opacity:.65}
+.lab-fb__effect{flex:0 1 auto;border:1px solid var(--lab-accent);background:var(--lab-surface);padding:.45rem .7rem;max-width:62%}
+.lab-fb__effect b{display:block;font-size:.9rem;line-height:1.45;color:var(--lab-head)}
+.lab-fb__effect span{display:block;font-size:.74rem;line-height:1.5;color:var(--lab-soft);margin-top:.15rem}
+
+/* ---------- FlowSteps ---------- */
+.lab-flow{list-style:none;margin:0;padding:0;max-width:100%}
+.lab-flow__step{position:relative;padding:0 0 .75rem 0}
+.lab-flow__hit{display:flex;align-items:flex-start;gap:.6rem;width:100%;border:1px solid var(--lab-rule);padding:.55rem .65rem;background:var(--lab-surface);transition:border-color .18s}
+.lab-flow__hit:hover{border-color:var(--lab-accent)}
+.lab-flow__step.is-open .lab-flow__hit{border-color:var(--lab-accent)}
+.lab-flow__n{flex:0 0 auto;width:1.5rem;height:1.5rem;line-height:1.4rem;text-align:center;border-radius:50%;border:1px solid var(--lab-accent);color:var(--lab-accent);font-family:var(--lab-sans);font-size:.76rem}
+.lab-flow__body{min-width:0;flex:1 1 auto}
+.lab-flow__t{display:block;font-size:.92rem;font-weight:700;line-height:1.5;color:var(--lab-head)}
+.lab-flow__q{display:block;font-size:.78rem;line-height:1.6;color:var(--lab-soft);margin-top:.15rem}
+.lab-flow__det{padding:.5rem .6rem .1rem 2.75rem}
+.lab-flow__det .lab-flow__p{margin:0;font-size:.8rem;line-height:1.7;color:var(--lab-ink)}
+.lab-flow__step::after{content:"↓";position:absolute;left:.62rem;bottom:.02rem;font-family:var(--lab-sans);font-size:.72rem;color:var(--lab-soft);opacity:.6}
+.lab-flow__step:last-child::after{display:none}
+
+/* ---------- Quiz ---------- */
+.lab-quiz{max-width:100%}
+.lab-quiz__bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;border-bottom:1px dashed var(--lab-rule);padding-bottom:.45rem;margin-bottom:.7rem}
+.lab-quiz__score{font-family:var(--lab-sans);font-size:.78rem;color:var(--lab-soft);letter-spacing:.02em}
+.lab-quiz__reset{font-family:var(--lab-sans);font-size:.74rem;border:1px solid var(--lab-rule);padding:.12rem .5rem;color:var(--lab-accent)}
+.lab-quiz__reset:hover{border-color:var(--lab-accent)}
+.lab-quiz__item{border-top:1px solid var(--lab-rule);padding:.75rem 0 .55rem}
+.lab-quiz__item:first-of-type{border-top:0}
+.lab-quiz__q{display:flex;gap:.5rem;font-size:.9rem;line-height:1.65;color:var(--lab-head);font-weight:600;margin:0 0 .5rem}
+.lab-quiz__qn{flex:0 0 auto;font-family:var(--lab-sans);font-size:.72rem;color:var(--lab-accent);border:1px solid var(--lab-accent);border-radius:50%;width:1.25rem;height:1.25rem;line-height:1.15rem;text-align:center;margin-top:.18rem}
+.lab-quiz__opts{display:grid;gap:.32rem;margin:0 0 0 1.75rem}
+.lab-quiz__opt{border:1px solid var(--lab-rule);padding:.4rem .55rem;font-size:.84rem;line-height:1.6;color:var(--lab-ink);background:transparent;max-width:100%}
+.lab-quiz__opt:hover:not(:disabled){border-color:var(--lab-accent)}
+.lab-quiz__opt:disabled{cursor:default;opacity:.9}
+.lab-quiz__opt.is-right{border-color:#2f6b4f;background:rgba(47,107,79,.08)}
+.lab-quiz__opt.is-wrong{border-color:#9a4a3c;background:rgba(154,74,60,.07)}
+.lab-quiz__opt b{font-family:var(--lab-sans);font-weight:600;margin-right:.4rem;color:var(--lab-accent)}
+.lab-quiz__exp{margin:.5rem 0 0 1.75rem;font-size:.79rem;line-height:1.7;color:var(--lab-ink);border-left:2px solid var(--lab-accent);padding:.1rem 0 .1rem .6rem}
+.lab-quiz__exp em{font-style:normal;font-family:var(--lab-sans);font-size:.72rem;color:var(--lab-soft);display:block;margin-top:.15rem}
+
+/* ---------- 移动端适配（375×667 无横向滚动） ---------- */
+@media (max-width:700px){
+  .lab-fig{margin:2rem 0 1.6rem;padding-top:.9rem}
+  .lab-fig__title{font-size:1rem}
+  .lab-fig__intro{font-size:.88rem}
+  .lab-mm__note{flex:1 1 100%}
+  .lab-fb__row{flex-direction:column;gap:.55rem}
+  .lab-fb__row--up{padding-bottom:.3rem}
+  .lab-fb__row--down{padding-top:.3rem}
+  .lab-fb__bone::after{display:none!important}
+  .lab-fb__spine{flex-direction:column;align-items:stretch;gap:.4rem;margin:.35rem 0}
+  .lab-fb__spine::before{display:none}
+  .lab-fb__effect{max-width:100%}
+  .lab-fb__row--up .lab-fb__bone{padding-bottom:0}
+  .lab-flow__det{padding-left:0}
+  .lab-quiz__opts{margin-left:0}
+  .lab-quiz__exp{margin-left:0}
+}
+
+/* ---------- 打印：展开被折叠的内容，避免破版 ---------- */
+@media print{
+  .lab-fig{break-inside:avoid;page-break-inside:avoid}
+  .lab-fig [hidden]{display:block!important}
+  .lab-mm__tw,.lab-quiz__reset{display:none!important}
+  .lab-fb__hit,.lab-flow__hit,.lab-quiz__opt{background:none!important;border:0!important;border-radius:0!important;padding:0!important;cursor:auto!important;color:inherit!important;text-align:left!important;width:100%!important;display:block!important}
+  .lab-fb__hit::before,.lab-flow__hit::before{content:none!important}
+  .lab-mm__list{padding-left:.8rem}
+  .lab-fb__row{flex-direction:column}
+  .lab-fb__bone{width:100%!important}
+  .lab-fb__bone::after{display:none!important}
+}
+
+</style>
 </head>
 <body>
 <div class="progress" id="pg"></div>
@@ -346,6 +479,293 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
   document.getElementById('toTop').addEventListener('click',function(){
     window.scrollTo({top:0,behavior:'smooth'});});
 })();
+</script>
+<script id="lab-fig-run" data-lab="R1">
+/* 书库精读 · 四类原生可视化组件运行器（零依赖 / 独立 IIFE / 不写全局变量） */
+(function () {
+  'use strict';
+  var CFG = {"book":"taleb-incerto-series","figs":[{"kind":"mindmap","anchorId":"order","tag":"看骨架","title":"五部曲：出版顺序和阅读顺序正好相反","intro":"这一节把整套书的依赖关系摆明了：概念是一条链，从随机性走到「谁承担后果」。按出版顺序读会先撞上最难的一本，按依赖顺序读才是上坡。","data":{"defaultDepth":1,"hint":"点 + 展开每本书负责哪一环；建议顺序是《非对称风险》→《反脆弱》→《黑天鹅》→《随机漫步的傻瓜》→《智慧与魔咒》。","root":{"label":"五部曲的概念链","note":"随机性 → 极端事件 → 结构性应对 → 谁承担后果","children":[{"label":"《非对称风险》","note":"入口：先问谁承担损失","children":[{"label":"风险共担：收益归己、亏损归人就是反面典型"},{"label":"最不宽容者获胜：3% 的绝对拒绝决定菜单"}]},{"label":"《反脆弱》","note":"结构上怎么应对","children":[{"label":"三元结构：脆弱 / 强韧 / 反脆弱"},{"label":"杠铃策略：压两端，清空中间"},{"label":"林迪：预期剩余寿命与已存活寿命成正比"}]},{"label":"《黑天鹅》","note":"极端事件长什么样","children":[{"label":"三特征：稀有、极大冲击、事后可预测"},{"label":"叙述谬误与沉默证据"}]},{"label":"《随机漫步的傻瓜》","note":"噪音与幸存者","children":[{"label":"平均斯坦 vs 极端斯坦"},{"label":"猴子与打字机：别从结果反推才华"}]},{"label":"《智慧与魔咒》","note":"格言与边界","children":[{"label":"普罗克拉斯提斯之床：别把未知削成已知的形状"}]}]}},"caption":"这套思想不是预测方法：它教的是在不可预测中不被淘汰。所以入口是「谁承担后果」，不是「怎么预测」。","footnote":"依赖顺序、阅读建议与五个核心概念均取自这一节原文；各书要点按对应章节归纳。"},{"kind":"flow","anchorId":"barbell","tag":"看步骤","title":"造一副杠铃：四步，从识别脆弱到接受试错","intro":"杠铃策略常被讲成「85% 安全 + 15% 冒险」，那只是结果。真正可操作的是这一节给的四步，顺序有依赖：不先识别脆弱，压两端就是瞎压。","data":{"hint":"点每一步展开；第三步「否定法」是这套方法里最容易被跳过的一步。","steps":[{"k":"一","title":"先识别脆弱","ask":"这件事是凸的还是凹的","detail":"脆弱的东西怕波动：冲击越大，它越糟。识别方式是问「小概率大损失在哪」——找不到下行，就谈不上防。"},{"k":"二","title":"把资源压到两个极端，清空中间","ask":"哪一端极安全，哪一端高凸性","detail":"金融上是 85%–90% 极安全 + 10%–15% 高凸性押注；职业上是稳定主业 + 高波动副业；健康上是稳定基础作息 + 短期极端压力。中间地带看起来稳，其实是上行被截断、下行全保留。"},{"k":"三","title":"用否定法筛掉不该碰的","ask":"哪些是「明显有害」，先删掉","detail":"不靠预测什么会成功，而靠排除已知的伤害源。这一步之所以重要，是因为在不可预测的世界里，「知道什么不要做」比「知道什么会赢」可靠得多。"},{"k":"四","title":"接受试错，让凸性自己工作","ask":"能不能承受多次小损失去换一次大收益","detail":"杠铃的收益来自不对称：小损失可承受、大收益不封顶。所以试错要小、要多、要能活下来——活不下来的人拿不到凸性的后半段。"}]},"caption":"四步的落点不是「更稳」，是「更不怕」。中间地带之所以危险，是因为它看起来像稳定，实际把上行裁掉了。","footnote":"四步与三个领域的杠铃配置均取自这一节原文；医疗的凸性/凹性判断见同节讨论。"},{"kind":"fishbone","anchorId":"narrative","tag":"看归因","title":"为什么从成功案例里学不到东西","intro":"这一节把「读成功学」这件事拆开了。四条机制各自独立，合起来才解释得通：为什么最生动的故事，往往信息量最低。点鱼骨看每一条怎么骗人。","data":{"effect":{"label":"结果：从存活下来的样本里，读出一个看似可靠的因果故事","note":"故事越完整，越可能是在事后编出来的"},"hint":"点鱼骨展开：这四条不是四个错误，是四种「数据本身被筛过」的方式。","bones":[{"dir":"up","kind":"机制一","cause":"叙述谬误","ask":"这个故事是被讲顺的，还是本来就顺","detail":"把无关事实编成因果故事。人脑偏爱有因果、有主角、有转折的版本，而真实过程往往是一堆没有关联的事件。"},{"dir":"up","kind":"机制二","cause":"沉默证据","ask":"谁没能进入样本","detail":"死于战争的人写不了回忆录，破产的基金没有净值曲线，失败的创业者不会去开成功学讲座。看到的是被筛选过的样本，看不到的那部分才是分母。"},{"dir":"down","kind":"机制三","cause":"幸存者偏差","ask":"同样的做法在失败者身上长什么样","detail":"金融业几千家基金、几十万交易员、数百万次决策，连续五年跑赢市场几乎必然存在——不需要任何人特别聪明。媒体的生产函数就是放大幸存者。"},{"dir":"down","kind":"机制四","cause":"噪音被当成信号（火鸡）","ask":"这些「规律」熬过一次意外了吗","detail":"火鸡被喂了 1000 天，第 1001 天是感恩节。它前 1000 天观察到的规律一天比一天更可信，直到规律失效的那一天。小样本里稳定的东西，可能只是还没遇到那个拐点。"}]},"caption":"四条机制的共同点是：它们都作用在「你看到什么」这一步，而不是「你怎么推理」这一步。所以再严谨的推理也救不回来。","footnote":"四个概念与火鸡、基金、创业者的例子均取自这一节原文；概率盲部分另见后节。"},{"kind":"quiz","anchorId":"triad","tag":"自测","title":"三元结构五问：脆弱、强韧、反脆弱怎么分","intro":"这一节给的是整套书最基本的一把尺子。五题都在这把尺子上：先分清物体是哪一类，再谈策略。","data":{"questions":[{"q":"按这一节的三元划分，达摩克利斯之剑、凤凰、九头蛇怪分别对应什么？","options":[{"t":"强韧、脆弱、反脆弱","ok":false},{"t":"脆弱、强韧、反脆弱","ok":true},{"t":"脆弱、反脆弱、强韧","ok":false},{"t":"反脆弱、脆弱、强韧","ok":false}],"explain":"达摩克利斯之剑随时会落下，是脆弱；凤凰烧了再生成原样，是强韧；九头蛇怪砍一头长两头，是反脆弱。三者不是程度差别，是面对冲击的形状差别。","src":"「三元结构」节的达摩克利斯 / 凤凰 / 九头蛇怪比喻"},{"q":"冲击强度增加时，三类事物的表现是？","options":[{"t":"三类都变差，只是程度不同","ok":false},{"t":"脆弱越糟、强韧不变好、反脆弱越强","ok":true},{"t":"脆弱与强韧都不变，只有反脆弱变强","ok":false},{"t":"三类先变差后变好","ok":false}],"explain":"强韧的定义就是「不变」——它不因冲击而改善，只求不被摧毁。所以强韧不是最高目标，反脆弱才是。","src":"「三元结构」节关于冲击强度的比较"},{"q":"「医源性损伤」指的是什么？","options":[{"t":"医疗费用过高造成的经济负担","ok":false},{"t":"因治疗本身造成的伤害","ok":true},{"t":"医生与患者之间的信息不对称","ok":false},{"t":"药物研发失败带来的损失","ok":false}],"explain":"字面就是「由医生带来的伤害」：干预本身成了伤害源。它是「不干预」主张的核心证据之一——但注意，作者说的是不确定时别动，不是永远别动。","src":"「三元结构」节医源性损伤的定义"},{"q":"关于「不确定时别动」，符合本节原意的是？","options":[{"t":"不干预等于什么都不做、放弃责任","ok":false},{"t":"不干预 ≠ 不作为：在无法判断时，忍住干预本身是一种动作","ok":true},{"t":"任何时候都应该积极干预，避免错过窗口","ok":false},{"t":"只要结果不好，就说明当初该干预","ok":false}],"explain":"作者特意区分了这两个词：不干预是一种主动选择，需要判断力和克制；而事后用结果倒推「当初该不该动手」，正是他反复批评的事后归因。","src":"「三元结构」节对不干预的说明"},{"q":"关于「整体反脆弱」，这一节的说法是？","options":[{"t":"整体反脆弱就意味着每个组成部分都反脆弱","ok":false},{"t":"整体反脆弱常常取决于组成部分的脆弱性：小的、可承受的破碎换来整体的强韧","ok":true},{"t":"整体与组成部分的脆弱性总是同向变化","ok":false},{"t":"只要有一个组成部分脆弱，整体必然脆弱","ok":false}],"explain":"这是杠铃策略的理论根：局部可碎、整体受益。所以设计系统时要问的不是「哪块最脆弱」，而是「这块碎了会不会拖垮整体」。","src":"「三元结构」节关于整体与局部脆弱性的讨论"}]},"caption":"五题依次：三类怎么分、冲击下怎么动、医源性损伤是什么、不干预是什么意思、整体和局部的关系。","footnote":"解析均取自本节原文表述；杠铃与林迪的具体操作见下一节。"}]};
+  if (document.documentElement.getAttribute('data-lab-boot') === CFG.book) { return; }
+  document.documentElement.setAttribute('data-lab-boot', CFG.book);
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (txt !== undefined && txt !== null) { n.textContent = txt; }
+    return n;
+  }
+
+  /* ---------------- MindMap ---------------- */
+  function mmNode(n, depth, maxDepth) {
+    var li = el('li', 'lab-mm__node');
+    var row = el('div', 'lab-mm__row');
+    var kids = n.children || [];
+    var tw = null, sub = null;
+    if (kids.length) {
+      tw = el('button', 'lab-mm__tw');
+      tw.type = 'button';
+      tw.setAttribute('aria-expanded', 'false');
+      tw.appendChild(el('span', null, '+'));
+      row.appendChild(tw);
+    } else {
+      row.appendChild(el('span', 'lab-mm__dot'));
+    }
+    row.appendChild(el('span', 'lab-mm__label', n.label));
+    if (n.note) { row.appendChild(el('span', 'lab-mm__note', n.note)); }
+    li.appendChild(row);
+    if (kids.length) {
+      sub = el('ul', 'lab-mm__list');
+      for (var i = 0; i < kids.length; i++) { sub.appendChild(mmNode(kids[i], depth + 1, maxDepth)); }
+      li.appendChild(sub);
+      (function (tw, sub) {
+        function setOpen(open) {
+          sub.hidden = !open;
+          tw.setAttribute('aria-expanded', open ? 'true' : 'false');
+          tw.firstChild.textContent = open ? '\u2212' : '+';
+        }
+        if (depth < maxDepth) { setOpen(true); } else { sub.hidden = true; }
+        tw.addEventListener('click', function () { setOpen(sub.hidden); });
+      })(tw, sub);
+    }
+    return li;
+  }
+  function buildMindMap(d) {
+    var wrap = el('div', 'lab-mm');
+    var ul = el('ul', 'lab-mm__list lab-mm__list--root');
+    ul.appendChild(mmNode(d.root, 0, d.defaultDepth || 1));
+    wrap.appendChild(ul);
+    if (d.hint) { wrap.appendChild(el('p', 'lab-fig__hint', d.hint)); }
+    return wrap;
+  }
+
+  /* ---------------- Fishbone ---------------- */
+  function fbRow(list, dir) {
+    var row = el('div', 'lab-fb__row lab-fb__row--' + dir);
+    for (var i = 0; i < list.length; i++) {
+      (function (b) {
+        var bone = el('div', 'lab-fb__bone');
+        var btn = el('button', 'lab-fb__hit');
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.appendChild(el('span', 'lab-fb__kind', b.kind));
+        btn.appendChild(el('span', 'lab-fb__cause', b.cause));
+        if (b.ask) { btn.appendChild(el('span', 'lab-fb__ask', b.ask)); }
+        var det = el('div', 'lab-fb__detail');
+        det.hidden = true;
+        det.appendChild(el('p', 'lab-fb__det', b.detail));
+        btn.addEventListener('click', function () {
+          det.hidden = !det.hidden;
+          btn.setAttribute('aria-expanded', det.hidden ? 'false' : 'true');
+          if (det.hidden) { bone.classList.remove('is-open'); } else { bone.classList.add('is-open'); }
+        });
+        bone.appendChild(btn);
+        bone.appendChild(det);
+        row.appendChild(bone);
+      })(list[i]);
+    }
+    return row;
+  }
+  function buildFishbone(d) {
+    var wrap = el('div', 'lab-fb');
+    var ups = [], downs = [];
+    for (var i = 0; i < d.bones.length; i++) {
+      if (d.bones[i].dir === 'down') { downs.push(d.bones[i]); } else { ups.push(d.bones[i]); }
+    }
+    wrap.appendChild(fbRow(ups, 'up'));
+    var spine = el('div', 'lab-fb__spine');
+    var eff = el('div', 'lab-fb__effect');
+    eff.appendChild(el('b', null, d.effect.label));
+    if (d.effect.note) { eff.appendChild(el('span', null, d.effect.note)); }
+    spine.appendChild(eff);
+    wrap.appendChild(spine);
+    wrap.appendChild(fbRow(downs, 'down'));
+    if (d.hint) { wrap.appendChild(el('p', 'lab-fig__hint', d.hint)); }
+    return wrap;
+  }
+
+  /* ---------------- FlowSteps ---------------- */
+  function buildFlow(d) {
+    var ol = el('ol', 'lab-flow');
+    for (var i = 0; i < d.steps.length; i++) {
+      (function (s, idx) {
+        var li = el('li', 'lab-flow__step');
+        var btn = el('button', 'lab-flow__hit');
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.appendChild(el('span', 'lab-flow__n', s.k || String(idx + 1)));
+        var body = el('span', 'lab-flow__body');
+        body.appendChild(el('span', 'lab-flow__t', s.title));
+        if (s.ask) { body.appendChild(el('span', 'lab-flow__q', s.ask)); }
+        btn.appendChild(body);
+        var det = el('div', 'lab-flow__det');
+        det.hidden = true;
+        det.appendChild(el('p', 'lab-flow__p', s.detail));
+        btn.addEventListener('click', function () {
+          det.hidden = !det.hidden;
+          btn.setAttribute('aria-expanded', det.hidden ? 'false' : 'true');
+          if (det.hidden) { li.classList.remove('is-open'); } else { li.classList.add('is-open'); }
+        });
+        li.appendChild(btn);
+        li.appendChild(det);
+        ol.appendChild(li);
+      })(d.steps[i], i);
+    }
+    if (d.hint) { ol.appendChild(el('li', 'lab-fig__hint', d.hint)); }
+    return ol;
+  }
+
+  /* ---------------- Quiz ---------------- */
+  function buildQuiz(d) {
+    var wrap = el('div', 'lab-quiz');
+    var bar = el('div', 'lab-quiz__bar');
+    var score = el('span', 'lab-quiz__score', '答对 0 / ' + d.questions.length);
+    bar.appendChild(score);
+    var reset = el('button', 'lab-quiz__reset', '重做');
+    reset.type = 'button';
+    bar.appendChild(reset);
+    wrap.appendChild(bar);
+
+    var groups = [];
+    for (var i = 0; i < d.questions.length; i++) {
+      (function (q, idx) {
+        var item = el('div', 'lab-quiz__item');
+        var qt = el('p', 'lab-quiz__q');
+        qt.appendChild(el('span', 'lab-quiz__qn', String(idx + 1)));
+        qt.appendChild(el('span', null, q.q));
+        item.appendChild(qt);
+        var opts = el('div', 'lab-quiz__opts');
+        var exp = el('div', 'lab-quiz__exp');
+        exp.hidden = true;
+        var btns = [];
+        var done = false;
+        for (var j = 0; j < q.options.length; j++) {
+          (function (o, k) {
+            var b = el('button', 'lab-quiz__opt');
+            b.type = 'button';
+            b.appendChild(el('b', null, String.fromCharCode(65 + k)));
+            b.appendChild(el('span', null, o.t));
+            b.addEventListener('click', function () {
+              if (done) { return; }
+              done = true;
+              for (var m = 0; m < btns.length; m++) {
+                btns[m].disabled = true;
+                btns[m].classList.remove('is-right', 'is-wrong');
+              }
+              b.classList.add(o.ok ? 'is-right' : 'is-wrong');
+              if (!o.ok) {
+                for (var n = 0; n < q.options.length; n++) {
+                  if (q.options[n].ok) { btns[n].classList.add('is-right'); }
+                }
+              }
+              exp.hidden = false;
+              wrap.__right = (wrap.__right || 0) + (o.ok ? 1 : 0);
+              wrap.__done = (wrap.__done || 0) + 1;
+              score.textContent = '答对 ' + wrap.__right + ' / ' + d.questions.length;
+            });
+            btns.push(b);
+            opts.appendChild(b);
+          })(q.options[j], j);
+        }
+        item.appendChild(opts);
+        var p = el('p', null, q.explain);
+        exp.appendChild(p);
+        if (q.src) { exp.appendChild(el('em', null, '原文依据：' + q.src)); }
+        item.appendChild(exp);
+        groups.push({ btns: btns, exp: exp, reset: function () { done = false; exp.hidden = true; for (var m = 0; m < btns.length; m++) { btns[m].disabled = false; btns[m].classList.remove('is-right', 'is-wrong'); } } });
+        wrap.appendChild(item);
+      })(d.questions[i], i);
+    }
+    reset.addEventListener('click', function () {
+      for (var i = 0; i < groups.length; i++) { groups[i].reset(); }
+      wrap.__right = 0; wrap.__done = 0;
+      score.textContent = '答对 0 / ' + d.questions.length;
+    });
+    return wrap;
+  }
+
+  var BUILD = { mindmap: buildMindMap, fishbone: buildFishbone, flow: buildFlow, quiz: buildQuiz };
+
+  function mkFigure(id, p, node) {
+    var fig = el('figure', 'lab-fig');
+    fig.setAttribute('data-lab-fig', id);
+    fig.appendChild(el('span', 'lab-fig__tag', p.tag));
+    fig.appendChild(el('h3', 'lab-fig__title', p.title));
+    if (p.intro) { fig.appendChild(el('p', 'lab-fig__intro', p.intro)); }
+    fig.appendChild(node);
+    if (p.caption) { fig.appendChild(el('figcaption', 'lab-fig__cap', p.caption)); }
+    if (p.footnote) { fig.appendChild(el('p', 'lab-fig__foot', p.footnote)); }
+    return fig;
+  }
+
+  function norm(s) { return (s || '').replace(/\s+/g, ''); }
+
+  function findAnchor(p) {
+    // 强校验：锚点必须唯一命中 1 个宿主，否则报错并放弃挂载
+    if (p.anchorId) {
+      var byId = document.querySelectorAll('[id="' + p.anchorId + '"]');
+      if (byId.length === 1) { return byId[0]; }
+      if (byId.length === 0) { return null; }  // 宿主尚未渲染，等 MutationObserver 重挂
+      console.error('[lab-fig] anchorId 匹配数=' + byId.length + '（要求 1）: ' + p.anchorId);
+      return null;
+    }
+    var list = document.querySelectorAll(p.anchorSel || '[data-ra-title]');
+    if (!list.length) { return null; }  // 宿主尚未渲染，等 MutationObserver 重挂
+    var target = norm(p.match);
+    if (!target) {
+      console.error('[lab-fig] 缺少 anchorId / match 配置: ' + p.kind);
+      return null;
+    }
+    var hit = [];
+    for (var i = 0; i < list.length; i++) {
+      var t = norm(list[i].getAttribute('data-ra-title'));
+      if (t.indexOf(target) !== -1) { hit.push(list[i]); }
+    }
+    if (hit.length === 1) { return hit[0]; }
+    console.error('[lab-fig] match 匹配数=' + hit.length + '（要求 1）: ' + target);
+    return null;
+  }
+
+  function hostOf(sec) {
+    return sec.querySelector('.ra-section__body') || sec.querySelector('.sec__body') || sec;
+  }
+
+  function mount() {
+    var added = 0;
+    for (var i = 0; i < CFG.figs.length; i++) {
+      var p = CFG.figs[i];
+      var id = CFG.book + '-' + p.kind + '-' + (i + 1);
+      if (document.querySelector('[data-lab-fig="' + id + '"]')) { continue; }
+      var sec = findAnchor(p);
+      if (!sec) { continue; }
+      var host = hostOf(sec);
+      var node = BUILD[p.kind](p.data);
+      host.appendChild(mkFigure(id, p, node));
+      added++;
+    }
+    return added;
+  }
+
+  var queued = false;
+  function schedule() {
+    if (queued) { return; }
+    queued = true;
+    var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+    raf(function () {
+      queued = false;
+      try { mount(); } catch (e) { /* 静默：注入失败不影响正文 */ }
+    });
+  }
+
+  try { mount(); } catch (e) {}
+  if (document.body) {
+    if (window.MutationObserver) {
+      new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    }
+    document.addEventListener('DOMContentLoaded', schedule);
+    window.addEventListener('load', schedule);
+  }
+})();
+
 </script>
 </body>
 </html>

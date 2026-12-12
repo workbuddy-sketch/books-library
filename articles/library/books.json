@@ -1,788 +1,867 @@
 {
-  "generated": "2026-12-08 19:40:00",
-  "total": 59,
-  "categories": [
-    "投资与理财",
-    "经济与社会",
-    "商业与营销",
-    "风险与不确定性",
-    "心理与自我",
-    "思维与学习",
-    "哲学与人生",
-    "历史与制度",
-    "思维与认知",
-    "写作与方法"
-  ],
-  "books": [
-    {
-      "slug": "graham-intelligent-investor",
-      "title": "聪明的投资者",
-      "author": "本杰明·格雷厄姆",
-      "category": "投资与理财",
-      "note": "安全边际与市场先生：价值投资的原始文本。",
-      "tags": [
-        "价值投资",
-        "安全边际"
-      ],
-      "href": "../graham-intelligent-investor/index.html"
-    },
-    {
-      "slug": "fisher-common-stocks",
-      "title": "怎样选择成长股",
-      "author": "菲利普·费雪",
-      "category": "投资与理财",
-      "note": "十五要点与「闲聊法」：成长股研究的调研手册。",
-      "tags": [
-        "成长股",
-        "调研"
-      ],
-      "href": "../fisher-common-stocks/index.html"
-    },
-    {
-      "slug": "fisher-paths-to-wealth",
-      "title": "费雪论成长股获利",
-      "author": "菲利普·费雪",
-      "category": "投资与理财",
-      "note": "从选股到持有的完整链条，强调长期与集中。",
-      "tags": [
-        "成长股",
-        "长期持有"
-      ],
-      "href": "../fisher-paths-to-wealth/index.html"
-    },
-    {
-      "slug": "marks-most-important-thing",
-      "title": "投资最重要的事",
-      "author": "霍华德·马克斯",
-      "category": "投资与理财",
-      "note": "第二层思维、周期定位与风险的真实含义。",
-      "tags": [
-        "周期",
-        "风险"
-      ],
-      "href": "../marks-most-important-thing/index.html"
-    },
-    {
-      "slug": "marks-mastering-market-cycle",
-      "title": "周期",
-      "author": "霍华德·马克斯",
-      "category": "投资与理财",
-      "note": "把市场看作钟摆：识别位置比预测拐点更可行。",
-      "tags": [
-        "周期",
-        "钟摆"
-      ],
-      "href": "../marks-mastering-market-cycle/index.html"
-    },
-    {
-      "slug": "soros-alchemy-of-finance",
-      "title": "金融炼金术",
-      "author": "乔治·索罗斯",
-      "category": "投资与理财",
-      "note": "反身性理论：认知与现实互相塑造的市场观。",
-      "tags": [
-        "反身性",
-        "宏观"
-      ],
-      "href": "../soros-alchemy-of-finance/index.html"
-    },
-    {
-      "slug": "mark-douglas-trading-in-the-zone",
-      "title": "交易心理分析",
-      "author": "马克·道格拉斯",
-      "category": "投资与理财",
-      "note": "把交易当作概率游戏：一致性与心理框架。",
-      "tags": [
-        "交易心理",
-        "概率思维"
-      ],
-      "href": "../mark-douglas-trading-in-the-zone/index.html"
-    },
-    {
-      "slug": "kiyosaki-rich-dad-series",
-      "title": "富爸爸穷爸爸系列",
-      "author": "罗伯特·清崎",
-      "category": "投资与理财",
-      "note": "资产与负债的重新定义，现金流视角的入门读物。",
-      "tags": [
-        "财商",
-        "现金流"
-      ],
-      "href": "../kiyosaki-rich-dad-series/index.html"
-    },
-    {
-      "slug": "luo-guoqing-index-fund",
-      "title": "指数基金投资指南",
-      "author": "银行螺丝钉（罗国庆）",
-      "category": "投资与理财",
-      "note": "估值定投的实操手册，适合建立纪律化配置习惯。",
-      "tags": [
-        "指数基金",
-        "定投"
-      ],
-      "href": "../luo-guoqing-index-fund/index.html"
-    },
-    {
-      "slug": "money-psychology",
-      "title": "金钱心理学",
-      "author": "摩根·豪泽尔",
-      "category": "投资与理财",
-      "note": "用故事讲清：理财成功更多取决于行为而非知识。",
-      "tags": [
-        "行为金融",
-        "长期主义"
-      ],
-      "href": "../money-psychology/index.html"
-    },
-    {
-      "slug": "lan-government-and-economy",
-      "title": "置身事内",
-      "author": "兰小欢",
-      "category": "经济与社会",
-      "note": "地方政府如何参与经济：土地财政、债务与增长逻辑。",
-      "tags": [
-        "中国经济",
-        "地方财政"
-      ],
-      "href": "../lan-government-and-economy/index.html"
-    },
-    {
-      "slug": "zhou-fiscal-relations",
-      "title": "以利为利",
-      "author": "周飞舟",
-      "category": "经济与社会",
-      "note": "财政关系如何塑造地方政府行为与社会结构。",
-      "tags": [
-        "财政社会学",
-        "地方政府"
-      ],
-      "href": "../zhou-fiscal-relations/index.html"
-    },
-    {
-      "slug": "wen-tiejun-eight-crises",
-      "title": "八次危机",
-      "author": "温铁军",
-      "category": "经济与社会",
-      "note": "以危机与成本转嫁为线索，重述新中国经济史。",
-      "tags": [
-        "经济史",
-        "危机"
-      ],
-      "href": "../wen-tiejun-eight-crises/index.html"
-    },
-    {
-      "slug": "schiff-how-an-economy-grows",
-      "title": "小岛经济学",
-      "author": "彼得·希夫 / 安德鲁·希夫",
-      "category": "经济与社会",
-      "note": "用一座小岛的寓言讲储蓄、信贷与增长的因果。",
-      "tags": [
-        "通俗经济",
-        "寓言"
-      ],
-      "href": "../schiff-how-an-economy-grows/index.html"
-    },
-    {
-      "slug": "levitt-freakonomics-series",
-      "title": "魔鬼经济学系列",
-      "author": "史蒂芬·列维特 / 史蒂芬·都伯纳",
-      "category": "经济与社会",
-      "note": "用数据追问激励与隐秘动机，训练反直觉的归因。",
-      "tags": [
-        "激励",
-        "数据分析"
-      ],
-      "href": "../levitt-freakonomics-series/index.html"
-    },
-    {
-      "slug": "perez-technological-revolutions-financial-capital",
-      "title": "技术革命与金融资本",
-      "author": "卡萝塔·佩蕾丝",
-      "category": "经济与社会",
-      "note": "技术—金融的范式周期：泡沫为何总在安装期出现。",
-      "tags": [
-        "技术周期",
-        "金融资本"
-      ],
-      "href": "../perez-technological-revolutions-financial-capital/index.html"
-    },
-    {
-      "slug": "banerjee-duflo-poor-economics",
-      "title": "贫穷的本质",
-      "author": "阿比吉特·班纳吉 / 埃斯特·迪弗洛",
-      "category": "经济与社会",
-      "note": "用随机对照实验拆解贫困的真实约束与政策细节。",
-      "tags": [
-        "发展经济",
-        "RCT"
-      ],
-      "href": "../banerjee-duflo-poor-economics/index.html"
-    },
-    {
-      "slug": "mankiw-micro-7e",
-      "title": "经济学原理（微观）第7版",
-      "author": "N. 格里高利·曼昆",
-      "category": "经济与社会",
-      "note": "微观经济学主干：供求、弹性、市场结构与福利分析。",
-      "tags": [
-        "教材",
-        "微观经济学"
-      ],
-      "href": "../mankiw-micro-7e/index.html"
-    },
-    {
-      "slug": "mankiw-micro-5e-study-guide",
-      "title": "曼昆《微观经济学》学习精要",
-      "author": "曼昆 配套",
-      "category": "经济与社会",
-      "note": "教材配套精要：概念梳理与习题训练。",
-      "tags": [
-        "教材辅导",
-        "微观"
-      ],
-      "href": "../mankiw-micro-5e-study-guide/index.html"
-    },
-    {
-      "slug": "mankiw-macro-5e-study-guide",
-      "title": "曼昆《宏观经济学》学习精要",
-      "author": "曼昆 配套",
-      "category": "经济与社会",
-      "note": "教材配套精要：增长、通胀、财政与货币的框架。",
-      "tags": [
-        "教材辅导",
-        "宏观"
-      ],
-      "href": "../mankiw-macro-5e-study-guide/index.html"
-    },
-    {
-      "slug": "milk-cola-economics-series",
-      "title": "牛奶可乐经济学（全4册）",
-      "author": "罗伯特·弗兰克",
-      "category": "经济与社会",
-      "note": "从生活现象问答到教科书，再到公共议题与达尔文式竞争的自我批判：四册一套成本收益尺子。",
-      "tags": [
-        "成本效益",
-        "机会成本",
-        "边际分析",
-        "套装精读"
-      ],
-      "href": "../milk-cola-economics-series/index.html"
-    },
-    {
-      "slug": "positioning",
-      "title": "定位",
-      "author": "艾·里斯 / 杰克·特劳特",
-      "category": "商业与营销",
-      "note": "在心智中占据一个词的竞争方法论。",
-      "tags": [
-        "营销",
-        "心智"
-      ],
-      "href": "../positioning/index.html"
-    },
-    {
-      "slug": "zero-to-one",
-      "title": "从0到1",
-      "author": "彼得·蒂尔",
-      "category": "商业与营销",
-      "note": "垄断优于竞争：如何建立不可复制的优势。",
-      "tags": [
-        "创业",
-        "垄断"
-      ],
-      "href": "../zero-to-one/index.html"
-    },
-    {
-      "slug": "taleb-incerto-series",
-      "title": "塔勒布「不确定性」五部曲",
-      "author": "纳西姆·尼古拉斯·塔勒布",
-      "category": "风险与不确定性",
-      "note": "从黑天鹅到反脆弱：如何与未知共处并从中获益。",
-      "tags": [
-        "黑天鹅",
-        "反脆弱"
-      ],
-      "href": "../taleb-incerto-series/index.html"
-    },
-    {
-      "slug": "peck-road-less-traveled",
-      "title": "少有人走的路",
-      "author": "M. 斯科特·派克",
-      "category": "心理与自我",
-      "note": "成熟始于面对痛苦：自律、爱与恩典的心理学。",
-      "tags": [
-        "心理学",
-        "成长"
-      ],
-      "href": "../peck-road-less-traveled/index.html"
-    },
-    {
-      "slug": "covey-seven-habits",
-      "title": "高效能人士的七个习惯",
-      "author": "史蒂芬·柯维",
-      "category": "心理与自我",
-      "note": "从依赖到独立再到互赖的个人管理框架。",
-      "tags": [
-        "自我管理",
-        "领导力"
-      ],
-      "href": "../covey-seven-habits/index.html"
-    },
-    {
-      "slug": "atomic-habits",
-      "title": "掌控习惯",
-      "author": "詹姆斯·克利尔",
-      "category": "心理与自我",
-      "note": "身份驱动的微小改变：四定律与系统化习惯设计。",
-      "tags": [
-        "习惯",
-        "行为设计"
-      ],
-      "href": "../atomic-habits/index.html"
-    },
-    {
-      "slug": "scarcity",
-      "title": "稀缺",
-      "author": "塞德希尔·穆来纳森 / 埃尔德·沙菲尔",
-      "category": "心理与自我",
-      "note": "稀缺俘获注意力，导致带宽税与贫困的自我强化。",
-      "tags": [
-        "行为经济",
-        "带宽"
-      ],
-      "href": "../scarcity/index.html"
-    },
-    {
-      "slug": "dopamine-nation",
-      "title": "贪婪的多巴胺",
-      "author": "丹尼尔·利伯曼 / 迈克尔·E. 朗",
-      "category": "心理与自我",
-      "note": "想要与喜欢的分离：多巴胺如何驱动追求与永不满足。",
-      "tags": [
-        "神经科学",
-        "动机"
-      ],
-      "href": "../dopamine-nation/index.html"
-    },
-    {
-      "slug": "talking-to-strangers",
-      "title": "陌生人效应",
-      "author": "马尔科姆·格拉德威尔",
-      "category": "心理与自我",
-      "note": "默认信任、透明假设与耦合效应：我们为什么误判他人。",
-      "tags": [
-        "社会心理",
-        "判断"
-      ],
-      "href": "../talking-to-strangers/index.html"
-    },
-    {
-      "slug": "gaslight-effect",
-      "title": "煤气灯效应",
-      "author": "罗宾·斯特恩",
-      "category": "心理与自我",
-      "note": "识别情感控制：探戈结构、三阶段与退出路径。",
-      "tags": [
-        "关系心理",
-        "情感控制"
-      ],
-      "href": "../gaslight-effect/index.html"
-    },
-    {
-      "slug": "jin-guantao-cybernetics-methodology",
-      "title": "控制论与科学方法论",
-      "author": "金观涛 / 华国凡",
-      "category": "思维与学习",
-      "note": "用控制论与系统视角重建科学方法论的基本框架。",
-      "tags": [
-        "方法论",
-        "系统论"
-      ],
-      "href": "../jin-guantao-cybernetics-methodology/index.html"
-    },
-    {
-      "slug": "feynman-learning",
-      "title": "费曼学习法",
-      "author": "尹红心 / 李伟",
-      "category": "思维与学习",
-      "note": "以输出倒逼输入：从选材到简化吸收的完整闭环。",
-      "tags": [
-        "学习方法",
-        "输出"
-      ],
-      "href": "../feynman-learning/index.html"
-    },
-    {
-      "slug": "mckinsey-structured-strategy",
-      "title": "麦肯锡结构化战略思维",
-      "author": "周国元",
-      "category": "思维与学习",
-      "note": "四大原则与五步法：把模糊问题变成可交付结论。",
-      "tags": [
-        "结构化",
-        "战略"
-      ],
-      "href": "../mckinsey-structured-strategy/index.html"
-    },
-    {
-      "slug": "thinking-strategically",
-      "title": "策略思维",
-      "author": "阿维纳什·迪克西特 / 巴里·奈尔伯夫",
-      "category": "思维与学习",
-      "note": "博弈论入门：优势策略、可信承诺、边缘政策与议价。",
-      "tags": [
-        "博弈论",
-        "决策"
-      ],
-      "href": "../thinking-strategically/index.html"
-    },
-    {
-      "slug": "deliberate-practice",
-      "title": "刻意练习",
-      "author": "安德斯·艾利克森 / 罗伯特·普尔",
-      "category": "思维与学习",
-      "note": "把「练过」和「练对」分开：目标、专注、反馈与舒适区。",
-      "tags": [
-        "刻意练习",
-        "反馈",
-        "心理表征"
-      ],
-      "href": "../deliberate-practice/index.html"
-    },
-    {
-      "slug": "tao-te-ching",
-      "title": "道德经",
-      "author": "老子",
-      "category": "哲学与人生",
-      "note": "以无为与自然为轴的中国式思维原点。",
-      "tags": [
-        "中国哲学",
-        "老子"
-      ],
-      "href": "../tao-te-ching/index.html"
-    },
-    {
-      "slug": "inamori-how-to-live",
-      "title": "活法",
-      "author": "稻盛和夫",
-      "category": "哲学与人生",
-      "note": "以心性与利他为核心的经营哲学与人生准则。",
-      "tags": [
-        "经营哲学",
-        "心性"
-      ],
-      "href": "../inamori-how-to-live/index.html"
-    },
-    {
-      "slug": "the-will-to-work",
-      "title": "干法",
-      "author": "稻盛和夫",
-      "category": "哲学与人生",
-      "note": "把工作重新定义为磨炼心志的场所，并用「思维方式×热情×能力」收束全书。",
-      "tags": [
-        "劳动观",
-        "心性",
-        "经营"
-      ],
-      "href": "../the-will-to-work/index.html"
-    },
-    {
-      "slug": "naval-almanack",
-      "title": "纳瓦尔宝典",
-      "author": "埃里克·乔根森（编）",
-      "category": "哲学与人生",
-      "note": "财富、判断力与幸福：把「睡觉时也在赚钱」讲成机制，而不是口号。",
-      "tags": [
-        "财富",
-        "幸福"
-      ],
-      "href": "../naval-almanack/index.html"
-    },
-    {
-      "slug": "nonviolent-communication",
-      "title": "非暴力沟通",
-      "author": "马歇尔·卢森堡",
-      "category": "心理与自我",
-      "note": "四要素与四组区分：把评判换成事实，把指责换成需要，并指出它的适用边界。",
-      "tags": [
-        "沟通",
-        "冲突",
-        "需要"
-      ],
-      "href": "../nonviolent-communication/index.html"
-    },
-    {
-      "slug": "flow-series",
-      "title": "心流+发现心流（套装全2册）",
-      "author": "米哈里·契克森米哈赖",
-      "category": "心理与自我",
-      "note": "精神熵与注意力：套装一篇读完两册——第一册讲心流为什么只在挑战与技巧的窄门里出现，第二册把同一套概念压成一天该怎么安排。",
-      "tags": [
-        "心流",
-        "注意力",
-        "体验品质"
-      ],
-      "href": "../flow-series/index.html"
-    },
-    {
-      "slug": "behavior-design-series",
-      "title": "行为设计学（全4册）",
-      "author": "奇普·希思、丹·希思",
-      "category": "思维与学习",
-      "note": "四册一条流水线：让观点被记住（黏性六原则）、让时刻被记住（峰终与四类决定性时刻）、让改变真的发生（骑象人·大象·路径）、让选择少走弯路（WRAP）。",
-      "tags": [
-        "黏性",
-        "峰值体验",
-        "行为改变",
-        "决策"
-      ],
-      "href": "../behavior-design-series/index.html"
-    },
-    {
-      "slug": "mckinsey-strategy-collection",
-      "title": "麦肯锡企业管理战略合集（全5册）",
-      "author": "大前研一 等",
-      "category": "商业与营销",
-      "note": "五册一条经营主线：成熟期用差异化守住位置（五个革命、差异化四层、技术/销售/成本三条路），低成长期重新找增长（技术攻守、创造性商品、流通、外力、海外与组织活化），再用 PMS/PPM/PIP/OVA/SFM/TPM 六套手法把判断变成工具，变革期按不连续与同时性从零重排组织，无边界时代在放松管制、欧洲重组、并购、金融、SIS、R&D 与行政效率上重新检验能力。",
-      "tags": [
-        "差异化",
-        "经营战略",
-        "投资组合",
-        "变革",
-        "无边界竞争"
-      ],
-      "href": "../mckinsey-strategy-collection/index.html"
-    },
-    {
-      "slug": "critical-thinking-series",
-      "title": "批判性思维套装（全6册）",
-      "author": "斯科特·扬、尼尔·布朗、斯图尔特·基利、文森特·瑞安·拉吉罗、加里·西伊、苏珊娜·努切泰利、于尔根·沃尔夫、理查德·保罗、琳达·埃尔德",
-      "category": "思维与学习",
-      "note": "六册一条链：如何高效学习先把知识装成有结构、可调用的网络（结构/模型/高速公路、六步流程、五类信息、费曼技巧）；逻辑思维简易入门给论证的判据（重构论证、有效性=保真、真值表、谬误三病灶）；思考的艺术处理使用判据的人这一侧（思考是习惯、真理与因果、批判性阅读倾听观察、创新四阶段）；学会提问把判据压成可执行动作（海绵式 vs 淘金式、十个关键问题、证据强度、替代原因、数据欺骗、省略信息）；专注力解决落实不下去（80/20 减法、真正目标节点、删掉 80% 障碍、第二自我、3D 准则）；批判性思维工具回到品格与结构（公正思考者七个特质、八个元素 × 九个标准、自我中心/社会中心、熟练操纵者与公正批判者、策略性思维与道德推理）。并与《简单的逻辑学》《思辨与立场》等单本明确分工。",
-      "tags": [
-        "批判性思维",
-        "论证评估",
-        "谬误",
-        "提问清单",
-        "专注力",
-        "公正性"
-      ],
-      "href": "../critical-thinking-series/index.html"
-    },
-    {
-      "slug": "mba-easy-read-series",
-      "title": "MBA轻松读（全6册）",
-      "author": "顾彼思商学院（嶋田毅、青井博幸、佐藤刚、星野优）",
-      "category": "商业与营销",
-      "note": "六册不是六个学科，是同一家公司的六个镜头：市场营销造出让人持续愿意买的机制（问题解决型/心灵满足型价值、STP 与本田哈雷、4P 与品牌资产、ABCD 与营销 3.0）；经营战略造出持续胜利的条件（PEST/5F/3C、规模经济与规格标准、水平垂直差异化、蓝海六种创新、创造性组织）；逻辑思维给判断以形状（结论明确四原则、MECE/逻辑树/矩阵/流程/关系图、框架陷阱、金字塔与逻辑三角形、问题解决四步）；组织管理把人当创造性个体（内在动力、技术与组织形态、经理是让人工作的人、总经理三件事与解冻变化再冻结、心理契约新动向）；管理会计给判断装仪表（KPI 从战略开始、固定变动与盈亏平衡、ABC、产量会计与瓶颈、BSC 与 PDCA、评价会改变行动）；金融学把一切换成同一时点的钱（PV/NPV、贴现率即风险定价、资本成本、剩余价值三口径、营运资本与期限匹配、杠杆与投资组合、公司属于承担风险的所有人）。六册之间有四处正面张力：蓝海入口、差异化出路、人要不要被精细评价、要不要冒险。",
-      "tags": [
-        "市场营销",
-        "经营战略",
-        "逻辑思维",
-        "组织管理",
-        "管理会计",
-        "金融学",
-        "套装精读"
-      ],
-      "href": "../mba-easy-read-series/index.html"
-    },
-    {
-      "slug": "startup-trilogy",
-      "title": "创业维艰 · 从0到1 · 支付战争（全3册）",
-      "author": "本·霍洛维茨 / 彼得·蒂尔 / 埃里克·杰克逊",
-      "category": "商业与营销",
-      "note": "同一次互联网创业的三个机位：霍洛维茨讲崩盘后 CEO 怎么活下来（实话实说、裁高管、怪诞星期五），蒂尔把同一段经历抽象成判断框架（垄断优于竞争、幂次法则、还有秘密），杰克逊按月份记下 PayPal 从分摊账单到 15 亿美元卖给 eBay 的内战、监管与外部围剿。",
-      "tags": [
-        "创业",
-        "套装精读",
-        "硅谷",
-        "PayPal",
-        "领导力"
-      ],
-      "href": "../startup-trilogy/index.html"
-    },
-    {
-      "slug": "zizhi-tongjian",
-      "title": "资治通鉴（柏杨版）",
-      "author": "司马光 撰 · 柏杨 译述",
-      "category": "历史与制度",
-      "note": "一千三百年的权力交接现场：名分、才德、用人与记录权，以及五次修补如何留下新债。",
-      "tags": [
-        "资治通鉴",
-        "柏杨",
-        "权力交接",
-        "制度成本"
-      ],
-      "href": "../zizhi-tongjian/index.html"
-    },
-    {
-      "slug": "wanli-fifteen",
-      "title": "万历十五年（增订本）",
-      "author": "黄仁宇",
-      "category": "历史与制度",
-      "note": "一个没有大事的年份，装下一次总失败：六个位置的制度困境，与「以道德代替法制」这条命题的成立与边界。",
-      "tags": [
-        "万历十五年",
-        "黄仁宇",
-        "大历史观",
-        "制度困境",
-        "数目字管理"
-      ],
-      "href": "../wanli-fifteen/index.html"
-    },
-    {
-      "slug": "china-political-tradition",
-      "title": "中国历代政治得失",
-      "author": "钱穆",
-      "category": "历史与制度",
-      "note": "汉唐宋明清五朝的政府组织、选举考试、赋税、兵役四维横切：制度须与人事相配、须自生长，以及「中国历代皆专制黑暗」这一判断的成立范围与立场偏向。",
-      "tags": [
-        "中国历代政治得失",
-        "钱穆",
-        "汉唐宋明清",
-        "制度史",
-        "部族政权",
-        "士人政府"
-      ],
-      "href": "../china-political-tradition/index.html"
-    },
-    {
-      "slug": "logic-of-the-world",
-      "title": "世界的逻辑",
-      "author": "大卫·哈维",
-      "category": "思维与认知",
-      "note": "从三年 66.51 亿吨水泥出发：资本过度积累、用时间消灭空间、城市化作为吸收装置、城市企业主义、掠夺式积累与金融危机的城市根源。",
-      "tags": [
-        "世界的逻辑",
-        "大卫·哈维",
-        "资本积累",
-        "城市化",
-        "掠夺式积累",
-        "金融危机"
-      ],
-      "href": "../logic-of-the-world/index.html"
-    },
-    {
-      "slug": "game-theory-von-neumann",
-      "title": "博弈论",
-      "author": "约翰·冯·诺依曼（刘霞 译）",
-      "category": "思维与认知",
-      "note": "把冲突写成数学：从局中人、着、策略与情报的零件定义，到二人零和的最小最大解与混合策略，再到三人合伙、勒索、联盟的值、归责系统与 n 人博弈的「算不动」。与《策略思维》等应用入门分工明确——那几本讲怎么走下一步，这本讲这一局在什么条件下才有答案。",
-      "tags": [
-        "博弈论",
-        "冯·诺依曼",
-        "零和博弈",
-        "最小最大定理",
-        "混合策略",
-        "联盟的值",
-        "归责系统",
-        "公理化方法"
-      ],
-      "href": "../game-theory-von-neumann/index.html"
-    },
-    {
-      "slug": "games-of-strategy",
-      "title": "妙趣横生博弈论",
-      "author": "阿维纳什·迪克西特 / 巴里·奈尔伯夫",
-      "category": "思维与认知",
-      "note": "十四个策略故事串起逆推归纳、纳什均衡、囚徒困境与合作、边缘政策、信号与拍卖：把「他也会这么想」变成可执行的动作。",
-      "tags": [
-        "博弈论",
-        "策略思维",
-        "谈判"
-      ],
-      "href": "../games-of-strategy/index.html"
-    },
-    {
-      "slug": "critical-thinking-paul-elder",
-      "title": "思辨与立场",
-      "author": "理查德·保罗、琳达·埃尔德",
-      "category": "思维与认知",
-      "note": "八要素定位故障、九标准衡量质量、八特质约束动机：把批判性思维变成可每天自查的流程。",
-      "tags": [
-        "批判性思维",
-        "思维要素",
-        "理智标准"
-      ],
-      "href": "../critical-thinking-paul-elder/index.html"
-    },
-    {
-      "slug": "being-logical",
-      "title": "简单的逻辑学",
-      "author": "D·Q·麦克伦尼",
-      "category": "思维与认知",
-      "note": "观念要钉住所指，词义要钉住对象；四条基本原理撑住论证的可能，真实性与有效性要分开评；28 种非形式谬误是一张先照自己的清单，不是反驳的替代品。",
-      "tags": [
-        "逻辑学",
-        "非形式谬误",
-        "三段论",
-        "论证评估"
-      ],
-      "href": "../being-logical/index.html"
-    },
-    {
-      "slug": "how-to-take-smart-notes",
-      "title": "卡片笔记写作法",
-      "author": "申克·阿伦斯（Sönke Ahrens）",
-      "category": "写作与方法",
-      "note": "把写作从「表达环节」改回「思考媒介」：闪念、文献、永久三类笔记各有寿命与淘汰规则，编号只负责定位、链接才负责意义、索引只做入口；题目不先定，而是从笔记集群里长出来。与「先定大纲再填充」的真正差别不在效率，在方向归谁所有。与阅读方法书分工明确——那些书解决「读懂并记住」，这本解决「怎么把读到的变成自己的论点」。",
-      "tags": [
-        "卡片笔记",
-        "卢曼",
-        "永久笔记",
-        "自下而上",
-        "写作即思考",
-        "笔记系统"
-      ],
-      "href": "../how-to-take-smart-notes/index.html"
-    },
-    {
-      "slug": "how-to-read-a-book",
-      "title": "如何有效阅读一本书：超实用笔记读书法",
-      "author": "奥野宣之",
-      "category": "写作与方法",
-      "note": "用一本普通笔记本管住读书全流程：一元化（全记一处、按时间顺序、不分类）先把写入阻力降到零，购书清单把选书主动权拿回来，三阶段折角筛选后只抄真正打动自己的一两句，葱鲔火锅式用○摘抄、☆评论交替留下「原文＋当时的判断」，再用索引六项与固定场景重读把存量调出来，最后靠输出把笔记变成资产。与《卡片笔记写作法》是两段流水线：这本解决「留住一本」，那本解决「长出论点」。",
-      "tags": [
-        "一元化笔记本",
-        "葱鲔火锅式",
-        "购书清单",
-        "枢纽书",
-        "重读与索引",
-        "把书变成资产"
-      ],
-      "href": "../how-to-read-a-book/index.html"
-    },
-    {
-      "slug": "how-to-write-anything",
-      "title": "完全写作指南：从提笔就怕到什么都能写",
-      "author": "劳拉·布朗",
-      "category": "写作与方法",
-      "note": "把「提笔就怕」诊断为流程问题而非能力问题：写作不是流水线，是六个可以任选起点的格子——目标、读者、头脑风暴、组织、写初稿、修改；六个都要做一遍，但顺序自由，只有修改不宜作起点。第三部分按场合铺开一百多个文体，每个条目固定四层（目的与读者、示范提纲、这样做／不要做、改前改后），用模板卸载记忆负担、防漏、传规、立标。它的边界同样清楚：保证写得对，不保证写得好；句子层面几乎不谈。与《卡片笔记写作法》管论点生长、《如何有效阅读一本书》管输入留存相对，这本管末端交付成文。",
-      "tags": [
-        "写作转盘",
-        "目标与读者",
-        "反向提纲",
-        "示范提纲",
-        "刊登测试",
-        "模板的边界"
-      ],
-      "href": "../how-to-write-anything/index.html"
-    },
-    {
-      "slug": "mit-deep-thinking",
-      "title": "麻省理工深度思考法：从模型及动力机制来思考现象",
-      "author": "平井孝志",
-      "category": "思维与认知",
-      "note": "把「深度思考」从形容词拆成四步动作：先用一张纸画出构成要素与因果回路（输入源、输出点、竞争关系、合作关系、影响者），再把图放到时间轴上解读动力机制（成长、趋近目标、S 形生命周期，以及存量与流量之分），然后找那个以小力撬动整张图的支点，最后用行动和预期去驳回自己的假设。全书最硬的一句是「本质＝模型×动力机制」：只改现象治不了根，改模型才有回路级别的效果。它的案例几乎都是事后讲述的成功故事，支点环节尤其缺对照组；模型选哪一层、放哪五个要素，也全靠判断力——这套方法给的是提问顺序，不是结论保证。",
-      "tags": [
-        "本质思考",
-        "模型与动力机制",
-        "因果循环",
-        "存量与流量",
-        "支点",
-        "假说验证"
-      ],
-      "href": "../mit-deep-thinking/index.html"
-    }
-  ]
+ "generated": "2026-12-11 09:20:00",
+ "total": 64,
+ "categories": [
+  "投资与理财",
+  "经济与社会",
+  "商业与营销",
+  "风险与不确定性",
+  "心理与自我",
+  "心理与人际",
+  "思维与学习",
+  "哲学与人生",
+  "历史与制度",
+  "思维与认知",
+  "写作与方法"
+ ],
+ "books": [
+  {
+   "slug": "graham-intelligent-investor",
+   "title": "聪明的投资者",
+   "author": "本杰明·格雷厄姆",
+   "category": "投资与理财",
+   "note": "安全边际与市场先生：价值投资的原始文本。",
+   "tags": [
+    "价值投资",
+    "安全边际"
+   ],
+   "href": "../graham-intelligent-investor/index.html"
+  },
+  {
+   "slug": "fisher-common-stocks",
+   "title": "怎样选择成长股",
+   "author": "菲利普·费雪",
+   "category": "投资与理财",
+   "note": "十五要点与「闲聊法」：成长股研究的调研手册。",
+   "tags": [
+    "成长股",
+    "调研"
+   ],
+   "href": "../fisher-common-stocks/index.html"
+  },
+  {
+   "slug": "fisher-paths-to-wealth",
+   "title": "费雪论成长股获利",
+   "author": "菲利普·费雪",
+   "category": "投资与理财",
+   "note": "从选股到持有的完整链条，强调长期与集中。",
+   "tags": [
+    "成长股",
+    "长期持有"
+   ],
+   "href": "../fisher-paths-to-wealth/index.html"
+  },
+  {
+   "slug": "marks-most-important-thing",
+   "title": "投资最重要的事",
+   "author": "霍华德·马克斯",
+   "category": "投资与理财",
+   "note": "第二层思维、周期定位与风险的真实含义。",
+   "tags": [
+    "周期",
+    "风险"
+   ],
+   "href": "../marks-most-important-thing/index.html"
+  },
+  {
+   "slug": "marks-mastering-market-cycle",
+   "title": "周期",
+   "author": "霍华德·马克斯",
+   "category": "投资与理财",
+   "note": "把市场看作钟摆：识别位置比预测拐点更可行。",
+   "tags": [
+    "周期",
+    "钟摆"
+   ],
+   "href": "../marks-mastering-market-cycle/index.html"
+  },
+  {
+   "slug": "soros-alchemy-of-finance",
+   "title": "金融炼金术",
+   "author": "乔治·索罗斯",
+   "category": "投资与理财",
+   "note": "反身性理论：认知与现实互相塑造的市场观。",
+   "tags": [
+    "反身性",
+    "宏观"
+   ],
+   "href": "../soros-alchemy-of-finance/index.html"
+  },
+  {
+   "slug": "mark-douglas-trading-in-the-zone",
+   "title": "交易心理分析",
+   "author": "马克·道格拉斯",
+   "category": "投资与理财",
+   "note": "把交易当作概率游戏：一致性与心理框架。",
+   "tags": [
+    "交易心理",
+    "概率思维"
+   ],
+   "href": "../mark-douglas-trading-in-the-zone/index.html"
+  },
+  {
+   "slug": "kiyosaki-rich-dad-series",
+   "title": "富爸爸穷爸爸系列",
+   "author": "罗伯特·清崎",
+   "category": "投资与理财",
+   "note": "资产与负债的重新定义，现金流视角的入门读物。",
+   "tags": [
+    "财商",
+    "现金流"
+   ],
+   "href": "../kiyosaki-rich-dad-series/index.html"
+  },
+  {
+   "slug": "luo-guoqing-index-fund",
+   "title": "指数基金投资指南",
+   "author": "银行螺丝钉（罗国庆）",
+   "category": "投资与理财",
+   "note": "估值定投的实操手册，适合建立纪律化配置习惯。",
+   "tags": [
+    "指数基金",
+    "定投"
+   ],
+   "href": "../luo-guoqing-index-fund/index.html"
+  },
+  {
+   "slug": "money-psychology",
+   "title": "金钱心理学",
+   "author": "摩根·豪泽尔",
+   "category": "投资与理财",
+   "note": "用故事讲清：理财成功更多取决于行为而非知识。",
+   "tags": [
+    "行为金融",
+    "长期主义"
+   ],
+   "href": "../money-psychology/index.html"
+  },
+  {
+   "slug": "lan-government-and-economy",
+   "title": "置身事内",
+   "author": "兰小欢",
+   "category": "经济与社会",
+   "note": "地方政府如何参与经济：土地财政、债务与增长逻辑。",
+   "tags": [
+    "中国经济",
+    "地方财政"
+   ],
+   "href": "../lan-government-and-economy/index.html"
+  },
+  {
+   "slug": "zhou-fiscal-relations",
+   "title": "以利为利",
+   "author": "周飞舟",
+   "category": "经济与社会",
+   "note": "财政关系如何塑造地方政府行为与社会结构。",
+   "tags": [
+    "财政社会学",
+    "地方政府"
+   ],
+   "href": "../zhou-fiscal-relations/index.html"
+  },
+  {
+   "slug": "wen-tiejun-eight-crises",
+   "title": "八次危机",
+   "author": "温铁军",
+   "category": "经济与社会",
+   "note": "以危机与成本转嫁为线索，重述新中国经济史。",
+   "tags": [
+    "经济史",
+    "危机"
+   ],
+   "href": "../wen-tiejun-eight-crises/index.html"
+  },
+  {
+   "slug": "schiff-how-an-economy-grows",
+   "title": "小岛经济学",
+   "author": "彼得·希夫 / 安德鲁·希夫",
+   "category": "经济与社会",
+   "note": "用一座小岛的寓言讲储蓄、信贷与增长的因果。",
+   "tags": [
+    "通俗经济",
+    "寓言"
+   ],
+   "href": "../schiff-how-an-economy-grows/index.html"
+  },
+  {
+   "slug": "levitt-freakonomics-series",
+   "title": "魔鬼经济学系列",
+   "author": "史蒂芬·列维特 / 史蒂芬·都伯纳",
+   "category": "经济与社会",
+   "note": "用数据追问激励与隐秘动机，训练反直觉的归因。",
+   "tags": [
+    "激励",
+    "数据分析"
+   ],
+   "href": "../levitt-freakonomics-series/index.html"
+  },
+  {
+   "slug": "perez-technological-revolutions-financial-capital",
+   "title": "技术革命与金融资本",
+   "author": "卡萝塔·佩蕾丝",
+   "category": "经济与社会",
+   "note": "技术—金融的范式周期：泡沫为何总在安装期出现。",
+   "tags": [
+    "技术周期",
+    "金融资本"
+   ],
+   "href": "../perez-technological-revolutions-financial-capital/index.html"
+  },
+  {
+   "slug": "banerjee-duflo-poor-economics",
+   "title": "贫穷的本质",
+   "author": "阿比吉特·班纳吉 / 埃斯特·迪弗洛",
+   "category": "经济与社会",
+   "note": "用随机对照实验拆解贫困的真实约束与政策细节。",
+   "tags": [
+    "发展经济",
+    "RCT"
+   ],
+   "href": "../banerjee-duflo-poor-economics/index.html"
+  },
+  {
+   "slug": "mankiw-micro-7e",
+   "title": "经济学原理（微观）第7版",
+   "author": "N. 格里高利·曼昆",
+   "category": "经济与社会",
+   "note": "微观经济学主干：供求、弹性、市场结构与福利分析。",
+   "tags": [
+    "教材",
+    "微观经济学"
+   ],
+   "href": "../mankiw-micro-7e/index.html"
+  },
+  {
+   "slug": "mankiw-micro-5e-study-guide",
+   "title": "曼昆《微观经济学》学习精要",
+   "author": "曼昆 配套",
+   "category": "经济与社会",
+   "note": "教材配套精要：概念梳理与习题训练。",
+   "tags": [
+    "教材辅导",
+    "微观"
+   ],
+   "href": "../mankiw-micro-5e-study-guide/index.html"
+  },
+  {
+   "slug": "mankiw-macro-5e-study-guide",
+   "title": "曼昆《宏观经济学》学习精要",
+   "author": "曼昆 配套",
+   "category": "经济与社会",
+   "note": "教材配套精要：增长、通胀、财政与货币的框架。",
+   "tags": [
+    "教材辅导",
+    "宏观"
+   ],
+   "href": "../mankiw-macro-5e-study-guide/index.html"
+  },
+  {
+   "slug": "milk-cola-economics-series",
+   "title": "牛奶可乐经济学（全4册）",
+   "author": "罗伯特·弗兰克",
+   "category": "经济与社会",
+   "note": "从生活现象问答到教科书，再到公共议题与达尔文式竞争的自我批判：四册一套成本收益尺子。",
+   "tags": [
+    "成本效益",
+    "机会成本",
+    "边际分析",
+    "套装精读"
+   ],
+   "href": "../milk-cola-economics-series/index.html"
+  },
+  {
+   "slug": "positioning",
+   "title": "定位",
+   "author": "艾·里斯 / 杰克·特劳特",
+   "category": "商业与营销",
+   "note": "在心智中占据一个词的竞争方法论。",
+   "tags": [
+    "营销",
+    "心智"
+   ],
+   "href": "../positioning/index.html"
+  },
+  {
+   "slug": "zero-to-one",
+   "title": "从0到1",
+   "author": "彼得·蒂尔",
+   "category": "商业与营销",
+   "note": "垄断优于竞争：如何建立不可复制的优势。",
+   "tags": [
+    "创业",
+    "垄断"
+   ],
+   "href": "../zero-to-one/index.html"
+  },
+  {
+   "slug": "taleb-incerto-series",
+   "title": "塔勒布「不确定性」五部曲",
+   "author": "纳西姆·尼古拉斯·塔勒布",
+   "category": "风险与不确定性",
+   "note": "从黑天鹅到反脆弱：如何与未知共处并从中获益。",
+   "tags": [
+    "黑天鹅",
+    "反脆弱"
+   ],
+   "href": "../taleb-incerto-series/index.html"
+  },
+  {
+   "slug": "peck-road-less-traveled",
+   "title": "少有人走的路",
+   "author": "M. 斯科特·派克",
+   "category": "心理与自我",
+   "note": "成熟始于面对痛苦：自律、爱与恩典的心理学。",
+   "tags": [
+    "心理学",
+    "成长"
+   ],
+   "href": "../peck-road-less-traveled/index.html"
+  },
+  {
+   "slug": "covey-seven-habits",
+   "title": "高效能人士的七个习惯",
+   "author": "史蒂芬·柯维",
+   "category": "心理与自我",
+   "note": "从依赖到独立再到互赖的个人管理框架。",
+   "tags": [
+    "自我管理",
+    "领导力"
+   ],
+   "href": "../covey-seven-habits/index.html"
+  },
+  {
+   "slug": "atomic-habits",
+   "title": "掌控习惯",
+   "author": "詹姆斯·克利尔",
+   "category": "心理与自我",
+   "note": "身份驱动的微小改变：四定律与系统化习惯设计。",
+   "tags": [
+    "习惯",
+    "行为设计"
+   ],
+   "href": "../atomic-habits/index.html"
+  },
+  {
+   "slug": "scarcity",
+   "title": "稀缺",
+   "author": "塞德希尔·穆来纳森 / 埃尔德·沙菲尔",
+   "category": "心理与自我",
+   "note": "稀缺俘获注意力，导致带宽税与贫困的自我强化。",
+   "tags": [
+    "行为经济",
+    "带宽"
+   ],
+   "href": "../scarcity/index.html"
+  },
+  {
+   "slug": "dopamine-nation",
+   "title": "贪婪的多巴胺",
+   "author": "丹尼尔·利伯曼 / 迈克尔·E. 朗",
+   "category": "心理与自我",
+   "note": "想要与喜欢的分离：多巴胺如何驱动追求与永不满足。",
+   "tags": [
+    "神经科学",
+    "动机"
+   ],
+   "href": "../dopamine-nation/index.html"
+  },
+  {
+   "slug": "talking-to-strangers",
+   "title": "陌生人效应",
+   "author": "马尔科姆·格拉德威尔",
+   "category": "心理与自我",
+   "note": "默认信任、透明假设与耦合效应：我们为什么误判他人。",
+   "tags": [
+    "社会心理",
+    "判断"
+   ],
+   "href": "../talking-to-strangers/index.html"
+  },
+  {
+   "slug": "gaslight-effect",
+   "title": "煤气灯效应",
+   "author": "罗宾·斯特恩",
+   "category": "心理与自我",
+   "note": "识别情感控制：探戈结构、三阶段与退出路径。",
+   "tags": [
+    "关系心理",
+    "情感控制"
+   ],
+   "href": "../gaslight-effect/index.html"
+  },
+  {
+   "slug": "jin-guantao-cybernetics-methodology",
+   "title": "控制论与科学方法论",
+   "author": "金观涛 / 华国凡",
+   "category": "思维与学习",
+   "note": "用控制论与系统视角重建科学方法论的基本框架。",
+   "tags": [
+    "方法论",
+    "系统论"
+   ],
+   "href": "../jin-guantao-cybernetics-methodology/index.html"
+  },
+  {
+   "slug": "feynman-learning",
+   "title": "费曼学习法",
+   "author": "尹红心 / 李伟",
+   "category": "思维与学习",
+   "note": "以输出倒逼输入：从选材到简化吸收的完整闭环。",
+   "tags": [
+    "学习方法",
+    "输出"
+   ],
+   "href": "../feynman-learning/index.html"
+  },
+  {
+   "slug": "mckinsey-structured-strategy",
+   "title": "麦肯锡结构化战略思维",
+   "author": "周国元",
+   "category": "思维与学习",
+   "note": "四大原则与五步法：把模糊问题变成可交付结论。",
+   "tags": [
+    "结构化",
+    "战略"
+   ],
+   "href": "../mckinsey-structured-strategy/index.html"
+  },
+  {
+   "slug": "thinking-strategically",
+   "title": "策略思维",
+   "author": "阿维纳什·迪克西特 / 巴里·奈尔伯夫",
+   "category": "思维与学习",
+   "note": "博弈论入门：优势策略、可信承诺、边缘政策与议价。",
+   "tags": [
+    "博弈论",
+    "决策"
+   ],
+   "href": "../thinking-strategically/index.html"
+  },
+  {
+   "slug": "deliberate-practice",
+   "title": "刻意练习",
+   "author": "安德斯·艾利克森 / 罗伯特·普尔",
+   "category": "思维与学习",
+   "note": "把「练过」和「练对」分开：目标、专注、反馈与舒适区。",
+   "tags": [
+    "刻意练习",
+    "反馈",
+    "心理表征"
+   ],
+   "href": "../deliberate-practice/index.html"
+  },
+  {
+   "slug": "tao-te-ching",
+   "title": "道德经",
+   "author": "老子",
+   "category": "哲学与人生",
+   "note": "以无为与自然为轴的中国式思维原点。",
+   "tags": [
+    "中国哲学",
+    "老子"
+   ],
+   "href": "../tao-te-ching/index.html"
+  },
+  {
+   "slug": "inamori-how-to-live",
+   "title": "活法",
+   "author": "稻盛和夫",
+   "category": "哲学与人生",
+   "note": "以心性与利他为核心的经营哲学与人生准则。",
+   "tags": [
+    "经营哲学",
+    "心性"
+   ],
+   "href": "../inamori-how-to-live/index.html"
+  },
+  {
+   "slug": "the-will-to-work",
+   "title": "干法",
+   "author": "稻盛和夫",
+   "category": "哲学与人生",
+   "note": "把工作重新定义为磨炼心志的场所，并用「思维方式×热情×能力」收束全书。",
+   "tags": [
+    "劳动观",
+    "心性",
+    "经营"
+   ],
+   "href": "../the-will-to-work/index.html"
+  },
+  {
+   "slug": "naval-almanack",
+   "title": "纳瓦尔宝典",
+   "author": "埃里克·乔根森（编）",
+   "category": "哲学与人生",
+   "note": "财富、判断力与幸福：把「睡觉时也在赚钱」讲成机制，而不是口号。",
+   "tags": [
+    "财富",
+    "幸福"
+   ],
+   "href": "../naval-almanack/index.html"
+  },
+  {
+   "slug": "nonviolent-communication",
+   "title": "非暴力沟通",
+   "author": "马歇尔·卢森堡",
+   "category": "心理与自我",
+   "note": "四要素与四组区分：把评判换成事实，把指责换成需要，并指出它的适用边界。",
+   "tags": [
+    "沟通",
+    "冲突",
+    "需要"
+   ],
+   "href": "../nonviolent-communication/index.html"
+  },
+  {
+   "slug": "flow-series",
+   "title": "心流+发现心流（套装全2册）",
+   "author": "米哈里·契克森米哈赖",
+   "category": "心理与自我",
+   "note": "精神熵与注意力：套装一篇读完两册——第一册讲心流为什么只在挑战与技巧的窄门里出现，第二册把同一套概念压成一天该怎么安排。",
+   "tags": [
+    "心流",
+    "注意力",
+    "体验品质"
+   ],
+   "href": "../flow-series/index.html"
+  },
+  {
+   "slug": "behavior-design-series",
+   "title": "行为设计学（全4册）",
+   "author": "奇普·希思、丹·希思",
+   "category": "思维与学习",
+   "note": "四册一条流水线：让观点被记住（黏性六原则）、让时刻被记住（峰终与四类决定性时刻）、让改变真的发生（骑象人·大象·路径）、让选择少走弯路（WRAP）。",
+   "tags": [
+    "黏性",
+    "峰值体验",
+    "行为改变",
+    "决策"
+   ],
+   "href": "../behavior-design-series/index.html"
+  },
+  {
+   "slug": "mckinsey-strategy-collection",
+   "title": "麦肯锡企业管理战略合集（全5册）",
+   "author": "大前研一 等",
+   "category": "商业与营销",
+   "note": "五册一条经营主线：成熟期用差异化守住位置（五个革命、差异化四层、技术/销售/成本三条路），低成长期重新找增长（技术攻守、创造性商品、流通、外力、海外与组织活化），再用 PMS/PPM/PIP/OVA/SFM/TPM 六套手法把判断变成工具，变革期按不连续与同时性从零重排组织，无边界时代在放松管制、欧洲重组、并购、金融、SIS、R&D 与行政效率上重新检验能力。",
+   "tags": [
+    "差异化",
+    "经营战略",
+    "投资组合",
+    "变革",
+    "无边界竞争"
+   ],
+   "href": "../mckinsey-strategy-collection/index.html"
+  },
+  {
+   "slug": "critical-thinking-series",
+   "title": "批判性思维套装（全6册）",
+   "author": "斯科特·扬、尼尔·布朗、斯图尔特·基利、文森特·瑞安·拉吉罗、加里·西伊、苏珊娜·努切泰利、于尔根·沃尔夫、理查德·保罗、琳达·埃尔德",
+   "category": "思维与学习",
+   "note": "六册一条链：如何高效学习先把知识装成有结构、可调用的网络（结构/模型/高速公路、六步流程、五类信息、费曼技巧）；逻辑思维简易入门给论证的判据（重构论证、有效性=保真、真值表、谬误三病灶）；思考的艺术处理使用判据的人这一侧（思考是习惯、真理与因果、批判性阅读倾听观察、创新四阶段）；学会提问把判据压成可执行动作（海绵式 vs 淘金式、十个关键问题、证据强度、替代原因、数据欺骗、省略信息）；专注力解决落实不下去（80/20 减法、真正目标节点、删掉 80% 障碍、第二自我、3D 准则）；批判性思维工具回到品格与结构（公正思考者七个特质、八个元素 × 九个标准、自我中心/社会中心、熟练操纵者与公正批判者、策略性思维与道德推理）。并与《简单的逻辑学》《思辨与立场》等单本明确分工。",
+   "tags": [
+    "批判性思维",
+    "论证评估",
+    "谬误",
+    "提问清单",
+    "专注力",
+    "公正性"
+   ],
+   "href": "../critical-thinking-series/index.html"
+  },
+  {
+   "slug": "mba-easy-read-series",
+   "title": "MBA轻松读（全6册）",
+   "author": "顾彼思商学院（嶋田毅、青井博幸、佐藤刚、星野优）",
+   "category": "商业与营销",
+   "note": "六册不是六个学科，是同一家公司的六个镜头：市场营销造出让人持续愿意买的机制（问题解决型/心灵满足型价值、STP 与本田哈雷、4P 与品牌资产、ABCD 与营销 3.0）；经营战略造出持续胜利的条件（PEST/5F/3C、规模经济与规格标准、水平垂直差异化、蓝海六种创新、创造性组织）；逻辑思维给判断以形状（结论明确四原则、MECE/逻辑树/矩阵/流程/关系图、框架陷阱、金字塔与逻辑三角形、问题解决四步）；组织管理把人当创造性个体（内在动力、技术与组织形态、经理是让人工作的人、总经理三件事与解冻变化再冻结、心理契约新动向）；管理会计给判断装仪表（KPI 从战略开始、固定变动与盈亏平衡、ABC、产量会计与瓶颈、BSC 与 PDCA、评价会改变行动）；金融学把一切换成同一时点的钱（PV/NPV、贴现率即风险定价、资本成本、剩余价值三口径、营运资本与期限匹配、杠杆与投资组合、公司属于承担风险的所有人）。六册之间有四处正面张力：蓝海入口、差异化出路、人要不要被精细评价、要不要冒险。",
+   "tags": [
+    "市场营销",
+    "经营战略",
+    "逻辑思维",
+    "组织管理",
+    "管理会计",
+    "金融学",
+    "套装精读"
+   ],
+   "href": "../mba-easy-read-series/index.html"
+  },
+  {
+   "slug": "startup-trilogy",
+   "title": "创业维艰 · 从0到1 · 支付战争（全3册）",
+   "author": "本·霍洛维茨 / 彼得·蒂尔 / 埃里克·杰克逊",
+   "category": "商业与营销",
+   "note": "同一次互联网创业的三个机位：霍洛维茨讲崩盘后 CEO 怎么活下来（实话实说、裁高管、怪诞星期五），蒂尔把同一段经历抽象成判断框架（垄断优于竞争、幂次法则、还有秘密），杰克逊按月份记下 PayPal 从分摊账单到 15 亿美元卖给 eBay 的内战、监管与外部围剿。",
+   "tags": [
+    "创业",
+    "套装精读",
+    "硅谷",
+    "PayPal",
+    "领导力"
+   ],
+   "href": "../startup-trilogy/index.html"
+  },
+  {
+   "slug": "zizhi-tongjian",
+   "title": "资治通鉴（柏杨版）",
+   "author": "司马光 撰 · 柏杨 译述",
+   "category": "历史与制度",
+   "note": "一千三百年的权力交接现场：名分、才德、用人与记录权，以及五次修补如何留下新债。",
+   "tags": [
+    "资治通鉴",
+    "柏杨",
+    "权力交接",
+    "制度成本"
+   ],
+   "href": "../zizhi-tongjian/index.html"
+  },
+  {
+   "slug": "wanli-fifteen",
+   "title": "万历十五年（增订本）",
+   "author": "黄仁宇",
+   "category": "历史与制度",
+   "note": "一个没有大事的年份，装下一次总失败：六个位置的制度困境，与「以道德代替法制」这条命题的成立与边界。",
+   "tags": [
+    "万历十五年",
+    "黄仁宇",
+    "大历史观",
+    "制度困境",
+    "数目字管理"
+   ],
+   "href": "../wanli-fifteen/index.html"
+  },
+  {
+   "slug": "china-political-tradition",
+   "title": "中国历代政治得失",
+   "author": "钱穆",
+   "category": "历史与制度",
+   "note": "汉唐宋明清五朝的政府组织、选举考试、赋税、兵役四维横切：制度须与人事相配、须自生长，以及「中国历代皆专制黑暗」这一判断的成立范围与立场偏向。",
+   "tags": [
+    "中国历代政治得失",
+    "钱穆",
+    "汉唐宋明清",
+    "制度史",
+    "部族政权",
+    "士人政府"
+   ],
+   "href": "../china-political-tradition/index.html"
+  },
+  {
+   "slug": "logic-of-the-world",
+   "title": "世界的逻辑",
+   "author": "大卫·哈维",
+   "category": "思维与认知",
+   "note": "从三年 66.51 亿吨水泥出发：资本过度积累、用时间消灭空间、城市化作为吸收装置、城市企业主义、掠夺式积累与金融危机的城市根源。",
+   "tags": [
+    "世界的逻辑",
+    "大卫·哈维",
+    "资本积累",
+    "城市化",
+    "掠夺式积累",
+    "金融危机"
+   ],
+   "href": "../logic-of-the-world/index.html"
+  },
+  {
+   "slug": "game-theory-von-neumann",
+   "title": "博弈论",
+   "author": "约翰·冯·诺依曼（刘霞 译）",
+   "category": "思维与认知",
+   "note": "把冲突写成数学：从局中人、着、策略与情报的零件定义，到二人零和的最小最大解与混合策略，再到三人合伙、勒索、联盟的值、归责系统与 n 人博弈的「算不动」。与《策略思维》等应用入门分工明确——那几本讲怎么走下一步，这本讲这一局在什么条件下才有答案。",
+   "tags": [
+    "博弈论",
+    "冯·诺依曼",
+    "零和博弈",
+    "最小最大定理",
+    "混合策略",
+    "联盟的值",
+    "归责系统",
+    "公理化方法"
+   ],
+   "href": "../game-theory-von-neumann/index.html"
+  },
+  {
+   "slug": "games-of-strategy",
+   "title": "妙趣横生博弈论",
+   "author": "阿维纳什·迪克西特 / 巴里·奈尔伯夫",
+   "category": "思维与认知",
+   "note": "十四个策略故事串起逆推归纳、纳什均衡、囚徒困境与合作、边缘政策、信号与拍卖：把「他也会这么想」变成可执行的动作。",
+   "tags": [
+    "博弈论",
+    "策略思维",
+    "谈判"
+   ],
+   "href": "../games-of-strategy/index.html"
+  },
+  {
+   "slug": "critical-thinking-paul-elder",
+   "title": "思辨与立场",
+   "author": "理查德·保罗、琳达·埃尔德",
+   "category": "思维与认知",
+   "note": "八要素定位故障、九标准衡量质量、八特质约束动机：把批判性思维变成可每天自查的流程。",
+   "tags": [
+    "批判性思维",
+    "思维要素",
+    "理智标准"
+   ],
+   "href": "../critical-thinking-paul-elder/index.html"
+  },
+  {
+   "slug": "being-logical",
+   "title": "简单的逻辑学",
+   "author": "D·Q·麦克伦尼",
+   "category": "思维与认知",
+   "note": "观念要钉住所指，词义要钉住对象；四条基本原理撑住论证的可能，真实性与有效性要分开评；28 种非形式谬误是一张先照自己的清单，不是反驳的替代品。",
+   "tags": [
+    "逻辑学",
+    "非形式谬误",
+    "三段论",
+    "论证评估"
+   ],
+   "href": "../being-logical/index.html"
+  },
+  {
+   "slug": "how-to-take-smart-notes",
+   "title": "卡片笔记写作法",
+   "author": "申克·阿伦斯（Sönke Ahrens）",
+   "category": "写作与方法",
+   "note": "把写作从「表达环节」改回「思考媒介」：闪念、文献、永久三类笔记各有寿命与淘汰规则，编号只负责定位、链接才负责意义、索引只做入口；题目不先定，而是从笔记集群里长出来。与「先定大纲再填充」的真正差别不在效率，在方向归谁所有。与阅读方法书分工明确——那些书解决「读懂并记住」，这本解决「怎么把读到的变成自己的论点」。",
+   "tags": [
+    "卡片笔记",
+    "卢曼",
+    "永久笔记",
+    "自下而上",
+    "写作即思考",
+    "笔记系统"
+   ],
+   "href": "../how-to-take-smart-notes/index.html"
+  },
+  {
+   "slug": "how-to-read-a-book",
+   "title": "如何有效阅读一本书：超实用笔记读书法",
+   "author": "奥野宣之",
+   "category": "写作与方法",
+   "note": "用一本普通笔记本管住读书全流程：一元化（全记一处、按时间顺序、不分类）先把写入阻力降到零，购书清单把选书主动权拿回来，三阶段折角筛选后只抄真正打动自己的一两句，葱鲔火锅式用○摘抄、☆评论交替留下「原文＋当时的判断」，再用索引六项与固定场景重读把存量调出来，最后靠输出把笔记变成资产。与《卡片笔记写作法》是两段流水线：这本解决「留住一本」，那本解决「长出论点」。",
+   "tags": [
+    "一元化笔记本",
+    "葱鲔火锅式",
+    "购书清单",
+    "枢纽书",
+    "重读与索引",
+    "把书变成资产"
+   ],
+   "href": "../how-to-read-a-book/index.html"
+  },
+  {
+   "slug": "how-to-write-anything",
+   "title": "完全写作指南：从提笔就怕到什么都能写",
+   "author": "劳拉·布朗",
+   "category": "写作与方法",
+   "note": "把「提笔就怕」诊断为流程问题而非能力问题：写作不是流水线，是六个可以任选起点的格子——目标、读者、头脑风暴、组织、写初稿、修改；六个都要做一遍，但顺序自由，只有修改不宜作起点。第三部分按场合铺开一百多个文体，每个条目固定四层（目的与读者、示范提纲、这样做／不要做、改前改后），用模板卸载记忆负担、防漏、传规、立标。它的边界同样清楚：保证写得对，不保证写得好；句子层面几乎不谈。与《卡片笔记写作法》管论点生长、《如何有效阅读一本书》管输入留存相对，这本管末端交付成文。",
+   "tags": [
+    "写作转盘",
+    "目标与读者",
+    "反向提纲",
+    "示范提纲",
+    "刊登测试",
+    "模板的边界"
+   ],
+   "href": "../how-to-write-anything/index.html"
+  },
+  {
+   "slug": "mit-deep-thinking",
+   "title": "麻省理工深度思考法：从模型及动力机制来思考现象",
+   "author": "平井孝志",
+   "category": "思维与认知",
+   "note": "把「深度思考」从形容词拆成四步动作：先用一张纸画出构成要素与因果回路（输入源、输出点、竞争关系、合作关系、影响者），再把图放到时间轴上解读动力机制（成长、趋近目标、S 形生命周期，以及存量与流量之分），然后找那个以小力撬动整张图的支点，最后用行动和预期去驳回自己的假设。全书最硬的一句是「本质＝模型×动力机制」：只改现象治不了根，改模型才有回路级别的效果。它的案例几乎都是事后讲述的成功故事，支点环节尤其缺对照组；模型选哪一层、放哪五个要素，也全靠判断力——这套方法给的是提问顺序，不是结论保证。",
+   "tags": [
+    "本质思考",
+    "模型与动力机制",
+    "因果循环",
+    "存量与流量",
+    "支点",
+    "假说验证"
+   ],
+   "href": "../mit-deep-thinking/index.html"
+  },
+  {
+   "slug": "roberto-harvard-decision-course",
+   "title": "哈佛决策课",
+   "author": "迈克尔·罗伯托",
+   "category": "思维与学习",
+   "note": "决策不是一个瞬间，而是一段可以被设计的过程：让坦率、认知冲突与公平程序在会议室里真正发生，比一次英明的判断更决定结局。",
+   "tags": [
+    "决策过程",
+    "认知冲突",
+    "异议机制",
+    "领导力"
+   ],
+   "href": "../roberto-harvard-decision-course/index.html"
+  },
+  {
+   "slug": "the-power-of-now",
+   "title": "当下的力量（白金版）",
+   "author": "埃克哈特·托利",
+   "category": "哲学与人生",
+   "note": "全书只做一件事：把「我是谁」从思维里挪出来。痛苦之身靠反复咀嚼过去的情绪记忆维持，小我靠心理时间（回忆与预期）维持体积，当下于是永远只是通往下一个目标的通道。托利不改造思维，而是让注意力成为思维的观察者：钟表时间照用，心理时间放下；情绪起来时先感受内在身体，再决定要不要行动。末章把「臣服」定义为不与既成事实争辩，而非消极不动。它的证据多是个人顿悟与转述，缺可复核的对照；但作为一条把注意力从叙事拉回感官的操作顺序，它足够清楚——先觉察，再选择，不先解释。",
+   "tags": [
+    "临在",
+    "痛苦之身",
+    "小我",
+    "心理时间",
+    "内在身体",
+    "臣服"
+   ],
+   "href": "../the-power-of-now/index.html"
+  },
+  {
+   "slug": "what-life-could-mean",
+   "title": "自卑与超越",
+   "author": "阿弗雷德·阿德勒（李青霞 译）",
+   "publisher": "沈阳出版社",
+   "category": "心理与人际",
+   "note": "阿德勒把自卑还原为一种普遍处境：身体与能力有限，人总感到不足，于是用补偿去争优越；补偿方向错了就变成支配与自我证明，方向对了才通向合作。全书借早期记忆、家庭排行、梦与学校案例说明「生活风格」如何在童年成形，再落回职业、社会与爱三项任务——判断一个人是否健康，看的是社会兴趣的剂量。心理学在这里不是诊室标签，而是一套理解儿童与自己的用法。",
+   "tags": [
+    "自卑与补偿",
+    "生活风格",
+    "社会兴趣",
+    "早期记忆",
+    "三大任务"
+   ],
+   "href": "../what-life-could-mean/index.html"
+  },
+  {
+   "slug": "gray-rhino",
+   "title": "灰犀牛：如何应对大概率危机",
+   "author": "米歇尔·渥克（王丽云 译）",
+   "publisher": "中信出版社",
+   "category": "风险与不确定性",
+   "note": "渥克把「概率不低、冲击巨大，却被系统性忽视」的危机命名为灰犀牛：它站在远处、看得见、来得及，人却因否认、拖延与相互推诿，一直等到它冲过来。全书用发生概率与影响程度两维坐标区分真犀牛、假犀牛与黑天鹅，说明群体如何把「从没发生过」当成安全证明，再把否认拆成五个阶段，最后给出从承认、量化、建立早期预警到把危机转成机会的处置路径——风险管理不是算命，而是承认不确定性并提前支付小成本。",
+   "tags": [
+    "灰犀牛",
+    "大概率危机",
+    "否认五阶段",
+    "早期预警",
+    "风险管理"
+   ],
+   "href": "../gray-rhino/index.html"
+  },
+  {
+   "slug": "finite-infinite-game",
+   "title": "有限与无限的游戏：一个哲学家眼中的竞技世界",
+   "author": "詹姆斯·卡斯（马小悟、余倩 译）",
+   "publisher": "东西文库（字节社电子版）",
+   "category": "哲学与人生",
+   "note": "卡斯用一组区分重述全部人类活动：有限游戏以取胜为目的，有明确终点、固定规则与外部界定的成员，赢家拿到指向过去的永恒头衔；无限游戏以延续游戏为目的，边界随参与者能做什么而移动，规则可经共识改变。他再拿这把刀逐层扫过社会与文化、财产与剧本、敌人与诗人、天才与看见、痊愈与性、观众与时间、自然的沉默与解释、机器与花园，最后收在神话与共鸣上——世上只有一种无限游戏，严肃地演戏的人，是在为它续航。",
+   "tags": [
+    "有限游戏",
+    "无限游戏",
+    "社会与文化",
+    "头衔与权力",
+    "神话与共鸣"
+   ],
+   "href": "../finite-infinite-game/index.html"
+  }
+ ]
 }

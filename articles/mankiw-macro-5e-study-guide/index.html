@@ -114,6 +114,139 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
   .wrap{padding:0 18px 96px}
 }
 </style>
+<style id="lab-fig-style" data-lab="R1">
+/* ===== 书库精读 · 四类原生可视化组件（R1 产物级注入，零依赖） ===== */
+.lab-fig{
+  --lab-ink:var(--ra-color-text, var(--ink, #1b1b1a));
+  --lab-soft:var(--ra-color-muted, var(--ink-soft, #5c5550));
+  --lab-rule:var(--ra-color-border, var(--rule, #d8d2c2));
+  --lab-accent:var(--ra-color-accent, var(--accent, #3e4a5c));
+  --lab-surface:var(--ra-color-surface, var(--card, #f7f6f3));
+  --lab-head:var(--ra-color-heading, var(--ink, #111110));
+  --lab-serif:var(--ra-font-body, "Source Han Serif SC", "Songti SC", Georgia, serif);
+  --lab-sans:var(--ra-font-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif);
+  margin:2.6rem 0 2.2rem;
+  padding:1.1rem 0 0;
+  border-top:1px solid var(--lab-rule);
+  font-family:var(--lab-serif);
+  color:var(--lab-ink);
+  max-width:100%;
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+}
+.lab-fig *{box-sizing:border-box}
+.lab-fig button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;max-width:100%}
+.lab-fig button:focus-visible{outline:2px solid var(--lab-accent);outline-offset:3px}
+.lab-fig__tag{display:inline-block;font-family:var(--lab-sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lab-accent);border:1px solid var(--lab-accent);border-radius:999px;padding:.1rem .5rem;line-height:1.5}
+.lab-fig__title{font-family:var(--lab-serif);font-size:1.06rem;line-height:1.4;font-weight:700;color:var(--lab-head);margin:.55rem 0 .35rem}
+.lab-fig__intro{font-size:.92rem;line-height:1.7;color:var(--lab-soft);margin:0 0 .9rem;max-width:44em}
+.lab-fig__cap{font-size:.84rem;line-height:1.7;color:var(--lab-ink);border-left:2px solid var(--lab-accent);padding:.1rem 0 .1rem .7rem;margin:1rem 0 .3rem;max-width:46em}
+.lab-fig__foot{font-size:.76rem;line-height:1.6;color:var(--lab-soft);margin:0;max-width:48em}
+.lab-fig__hint{font-size:.76rem;color:var(--lab-soft);margin:.5rem 0 0}
+
+/* ---------- MindMap ---------- */
+.lab-mm{max-width:100%}
+.lab-mm__list{list-style:none;margin:0;padding:0 0 0 .95rem;border-left:1px solid var(--lab-rule)}
+.lab-mm__list--root{padding-left:0;border-left:0}
+.lab-mm__node{margin:0;padding:.12rem 0}
+.lab-mm__row{display:flex;align-items:flex-start;gap:.4rem;flex-wrap:wrap;min-width:0}
+.lab-mm__tw{flex:0 0 auto;width:1.15rem;height:1.15rem;line-height:1.05rem;text-align:center;font-family:var(--lab-sans);font-size:.85rem;border:1px solid var(--lab-rule);border-radius:50%;color:var(--lab-accent);margin-top:.12rem}
+.lab-mm__tw:hover{border-color:var(--lab-accent)}
+.lab-mm__dot{flex:0 0 auto;width:.42rem;height:.42rem;border-radius:50%;background:var(--lab-accent);opacity:.55;margin:.55rem 0 0 .38rem}
+.lab-mm__label{font-size:.95rem;line-height:1.55;font-weight:700;color:var(--lab-head);min-width:0}
+.lab-mm__note{font-size:.82rem;line-height:1.6;color:var(--lab-soft);min-width:0;flex:1 1 12rem}
+.lab-mm__list:not(.lab-mm__list--root)>.lab-mm__node>.lab-mm__row>.lab-mm__label{font-weight:600;font-size:.9rem}
+
+/* ---------- Fishbone ---------- */
+.lab-fb{max-width:100%;overflow:hidden;padding:.2rem 0}
+.lab-fb__row{display:flex;gap:.9rem;align-items:stretch}
+.lab-fb__row--up{padding-bottom:1.1rem}
+.lab-fb__row--down{padding-top:1.1rem}
+.lab-fb__bone{position:relative;flex:1 1 8rem;min-width:0}
+.lab-fb__hit{display:block;width:100%;border:1px solid var(--lab-rule);background:var(--lab-surface);padding:.5rem .6rem;border-radius:2px;transition:border-color .18s}
+.lab-fb__hit:hover{border-color:var(--lab-accent)}
+.lab-fb__bone.is-open .lab-fb__hit{border-color:var(--lab-accent)}
+.lab-fb__kind{display:block;font-family:var(--lab-sans);font-size:.68rem;letter-spacing:.1em;color:var(--lab-accent);margin-bottom:.18rem}
+.lab-fb__cause{display:block;font-size:.86rem;line-height:1.5;color:var(--lab-head);font-weight:600}
+.lab-fb__ask{display:block;font-size:.74rem;line-height:1.5;color:var(--lab-soft);margin-top:.22rem}
+.lab-fb__detail{margin-top:.4rem;padding:.45rem .6rem;border-left:2px solid var(--lab-accent);background:var(--lab-surface)}
+.lab-fb__det{margin:0;font-size:.78rem;line-height:1.65;color:var(--lab-ink)}
+.lab-fb__row--up .lab-fb__bone::after{content:"";position:absolute;left:0;bottom:-1.1rem;width:100%;height:1px;background:var(--lab-rule);transform-origin:left bottom;transform:rotate(-6deg)}
+.lab-fb__row--down .lab-fb__bone::after{content:"";position:absolute;left:0;top:-1.1rem;width:100%;height:1px;background:var(--lab-rule);transform-origin:left top;transform:rotate(6deg)}
+.lab-fb__spine{display:flex;align-items:center;gap:.7rem}
+.lab-fb__spine::before{content:"";flex:1 1 auto;height:1px;background:var(--lab-accent);opacity:.65}
+.lab-fb__effect{flex:0 1 auto;border:1px solid var(--lab-accent);background:var(--lab-surface);padding:.45rem .7rem;max-width:62%}
+.lab-fb__effect b{display:block;font-size:.9rem;line-height:1.45;color:var(--lab-head)}
+.lab-fb__effect span{display:block;font-size:.74rem;line-height:1.5;color:var(--lab-soft);margin-top:.15rem}
+
+/* ---------- FlowSteps ---------- */
+.lab-flow{list-style:none;margin:0;padding:0;max-width:100%}
+.lab-flow__step{position:relative;padding:0 0 .75rem 0}
+.lab-flow__hit{display:flex;align-items:flex-start;gap:.6rem;width:100%;border:1px solid var(--lab-rule);padding:.55rem .65rem;background:var(--lab-surface);transition:border-color .18s}
+.lab-flow__hit:hover{border-color:var(--lab-accent)}
+.lab-flow__step.is-open .lab-flow__hit{border-color:var(--lab-accent)}
+.lab-flow__n{flex:0 0 auto;width:1.5rem;height:1.5rem;line-height:1.4rem;text-align:center;border-radius:50%;border:1px solid var(--lab-accent);color:var(--lab-accent);font-family:var(--lab-sans);font-size:.76rem}
+.lab-flow__body{min-width:0;flex:1 1 auto}
+.lab-flow__t{display:block;font-size:.92rem;font-weight:700;line-height:1.5;color:var(--lab-head)}
+.lab-flow__q{display:block;font-size:.78rem;line-height:1.6;color:var(--lab-soft);margin-top:.15rem}
+.lab-flow__det{padding:.5rem .6rem .1rem 2.75rem}
+.lab-flow__det .lab-flow__p{margin:0;font-size:.8rem;line-height:1.7;color:var(--lab-ink)}
+.lab-flow__step::after{content:"↓";position:absolute;left:.62rem;bottom:.02rem;font-family:var(--lab-sans);font-size:.72rem;color:var(--lab-soft);opacity:.6}
+.lab-flow__step:last-child::after{display:none}
+
+/* ---------- Quiz ---------- */
+.lab-quiz{max-width:100%}
+.lab-quiz__bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;border-bottom:1px dashed var(--lab-rule);padding-bottom:.45rem;margin-bottom:.7rem}
+.lab-quiz__score{font-family:var(--lab-sans);font-size:.78rem;color:var(--lab-soft);letter-spacing:.02em}
+.lab-quiz__reset{font-family:var(--lab-sans);font-size:.74rem;border:1px solid var(--lab-rule);padding:.12rem .5rem;color:var(--lab-accent)}
+.lab-quiz__reset:hover{border-color:var(--lab-accent)}
+.lab-quiz__item{border-top:1px solid var(--lab-rule);padding:.75rem 0 .55rem}
+.lab-quiz__item:first-of-type{border-top:0}
+.lab-quiz__q{display:flex;gap:.5rem;font-size:.9rem;line-height:1.65;color:var(--lab-head);font-weight:600;margin:0 0 .5rem}
+.lab-quiz__qn{flex:0 0 auto;font-family:var(--lab-sans);font-size:.72rem;color:var(--lab-accent);border:1px solid var(--lab-accent);border-radius:50%;width:1.25rem;height:1.25rem;line-height:1.15rem;text-align:center;margin-top:.18rem}
+.lab-quiz__opts{display:grid;gap:.32rem;margin:0 0 0 1.75rem}
+.lab-quiz__opt{border:1px solid var(--lab-rule);padding:.4rem .55rem;font-size:.84rem;line-height:1.6;color:var(--lab-ink);background:transparent;max-width:100%}
+.lab-quiz__opt:hover:not(:disabled){border-color:var(--lab-accent)}
+.lab-quiz__opt:disabled{cursor:default;opacity:.9}
+.lab-quiz__opt.is-right{border-color:#2f6b4f;background:rgba(47,107,79,.08)}
+.lab-quiz__opt.is-wrong{border-color:#9a4a3c;background:rgba(154,74,60,.07)}
+.lab-quiz__opt b{font-family:var(--lab-sans);font-weight:600;margin-right:.4rem;color:var(--lab-accent)}
+.lab-quiz__exp{margin:.5rem 0 0 1.75rem;font-size:.79rem;line-height:1.7;color:var(--lab-ink);border-left:2px solid var(--lab-accent);padding:.1rem 0 .1rem .6rem}
+.lab-quiz__exp em{font-style:normal;font-family:var(--lab-sans);font-size:.72rem;color:var(--lab-soft);display:block;margin-top:.15rem}
+
+/* ---------- 移动端适配（375×667 无横向滚动） ---------- */
+@media (max-width:700px){
+  .lab-fig{margin:2rem 0 1.6rem;padding-top:.9rem}
+  .lab-fig__title{font-size:1rem}
+  .lab-fig__intro{font-size:.88rem}
+  .lab-mm__note{flex:1 1 100%}
+  .lab-fb__row{flex-direction:column;gap:.55rem}
+  .lab-fb__row--up{padding-bottom:.3rem}
+  .lab-fb__row--down{padding-top:.3rem}
+  .lab-fb__bone::after{display:none!important}
+  .lab-fb__spine{flex-direction:column;align-items:stretch;gap:.4rem;margin:.35rem 0}
+  .lab-fb__spine::before{display:none}
+  .lab-fb__effect{max-width:100%}
+  .lab-fb__row--up .lab-fb__bone{padding-bottom:0}
+  .lab-flow__det{padding-left:0}
+  .lab-quiz__opts{margin-left:0}
+  .lab-quiz__exp{margin-left:0}
+}
+
+/* ---------- 打印：展开被折叠的内容，避免破版 ---------- */
+@media print{
+  .lab-fig{break-inside:avoid;page-break-inside:avoid}
+  .lab-fig [hidden]{display:block!important}
+  .lab-mm__tw,.lab-quiz__reset{display:none!important}
+  .lab-fb__hit,.lab-flow__hit,.lab-quiz__opt{background:none!important;border:0!important;border-radius:0!important;padding:0!important;cursor:auto!important;color:inherit!important;text-align:left!important;width:100%!important;display:block!important}
+  .lab-fb__hit::before,.lab-flow__hit::before{content:none!important}
+  .lab-mm__list{padding-left:.8rem}
+  .lab-fb__row{flex-direction:column}
+  .lab-fb__bone{width:100%!important}
+  .lab-fb__bone::after{display:none!important}
+}
+
+</style>
 </head>
 <body>
 <div class="progress" id="pg"></div>
@@ -255,6 +388,293 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
   document.getElementById('toTop').addEventListener('click',function(){
     window.scrollTo({top:0,behavior:'smooth'});});
 })();
+</script>
+<script id="lab-fig-run" data-lab="R1">
+/* 书库精读 · 四类原生可视化组件运行器（零依赖 / 独立 IIFE / 不写全局变量） */
+(function () {
+  'use strict';
+  var CFG = {"book":"mankiw-macro-5e-study-guide","figs":[{"kind":"mindmap","anchorId":"design","tag":"看骨架","title":"这本辅导书怎么搭的：三段结构 + 两套星级","intro":"前言把这本书的用法讲得很清楚：每章三段，每段接不同的动作；外加两套星级，用来决定「哪些题必须全对、哪些可以暂时放弃」。先看骨架，再决定怎么读。","data":{"defaultDepth":1,"hint":"点 + 展开：三段的用法、重要级别怎么定、难度三级各指什么。","root":{"label":"结构：三段 + 两套星级","note":"定位是辅导书，兼学习精要与习题集","children":[{"label":"第一段 · 学习精要","note":"作用是先搭一个十分钟能过一遍的骨架","children":[{"label":"读法：先看骨架，再回教材补肉"}]},{"label":"第二段 · 习题解析","note":"作用是把知识点接到题型上","children":[{"label":"读法：按题型归类，别一题一题硬啃"}]},{"label":"第三段 · 补充训练","note":"作用是后期补漏","children":[{"label":"读法：一轮之后再用，用来找还漏哪块"}]},{"label":"星级一 · 重要级别","note":"由历年考研频率 + 对后续知识点的协助价值决定","children":[{"label":"高重要：不能跳"},{"label":"低重要：可以只扫一遍"}]},{"label":"星级二 · 难度级别","note":"☆记忆 · ☆☆运用 · ☆☆☆复杂综合","children":[{"label":"☆ 记住就会"},{"label":"☆☆ 要会用"},{"label":"☆☆☆ 多知识点综合"}]}]}},"caption":"两套星级要分开看：重要级别说「值不值得花时间」，难度级别说「要花多少时间」。混在一起看，就会把「难但不重要」的题当成重点。","footnote":"三段结构与两套星级均取自前言（设计）与总览两节原文。"},{"kind":"flow","anchorId":"template","tag":"看步骤","title":"从第 23 章反推出来的五步模板","intro":"这一节做的是「从一章成品反推方法」：把一个完整的知识点，倒推成五步可复用的动作。注意它是整理者的归纳，不是原书明写的模板。","data":{"hint":"点每一步展开；第五步是回头验证，不能省。","steps":[{"k":"一","title":"给定义，并标出限定词排除了什么","ask":"这个定义的每个词在排除什么","detail":"以 GDP 为例：某一既定时期（排除存量）、一个国家内（按地理边界）、生产（排除二手转手）、所有（排除中间品）、最终物品与劳务（按市场价值）。定义题真正的考点常在括号里。"},{"k":"二","title":"拆组成与边界项","ask":"哪项算进来，哪项不算，为什么","detail":"GDP 四组成：消费、投资、政府购买、净出口。买房算投资不算消费；政府购买不含转移支付，因为转移支付没有创造最终产品。"},{"k":"三","title":"建恒等式，换数字算一遍","ask":"把变量换成具体数字还成立吗","detail":"名义 GDP 按现期价格、真实 GDP 按不变价格、平减指数 = 名义 ÷ 真实 × 100。面包例题：2011 名义 600、真实 400，平减 150——产量翻倍、价格涨 50%。"},{"k":"四","title":"连到福利：这个变量高了好不好","ask":"什么时候高反而是坏事","detail":"GDP 是经济福利的良好但不完美指标：它没衡量清洁环境、公平、收入分配；治理污染花的钱、甚至增加污染都可能把它推高。"},{"k":"五","title":"用习题找错点","ask":"错在哪一步：定义、边界、算法还是判断","detail":"把错题按步骤归位，才知道该回教材补哪一块。这一步做不做，决定这本书是「刷过」还是「用过」。"}]},"caption":"五步的顺序有依赖：定义没划清，组成一定拆错；组成错了，恒等式算出来的数字只是运气。","footnote":"模板系整理者依据第 23 章成品反推，属自建推演，非原书明写精要；第 24–36 章正文缺失，本页不据此虚构内容。"},{"kind":"fishbone","anchorId":"howto","tag":"看归因","title":"13 章正文缺着，先决定怎么补，再谈怎么用","intro":"本地文件的第 24–36 章没有正文。这不是「读不懂」，是「源文缺」。这一节把可走的路和不该走的路分开了，点鱼骨看每条路的代价。","data":{"effect":{"label":"结果：第 24–36 章共 13 章正文缺失，附录只有标题","note":"缺的是本地 EPUB 抽取，不代表原书没有这些内容"},"hint":"点鱼骨展开：前三条可行但各有代价，第四条看似省事，实际会让整本书的星级体系失效。","bones":[{"dir":"up","kind":"可行一","cause":"只补正文","ask":"能不能只把缺的章节文字补回来","detail":"能，但要保证补进来的文字与原书同版同章，否则知识点切分对不上；补完仍需重核学习精要与习题是否配套。"},{"dir":"up","kind":"可行二","cause":"换一个完整版本","ask":"有没有内容完整的同版文件","detail":"最干净的一条路：换到完整版再重建索引，之前基于残缺内容做的判断（比如某一章「只有标题」）要一并作废。"},{"dir":"down","kind":"可行三","cause":"直接用曼昆原教材","ask":"不补辅导书，直接读教材行不行","detail":"行，代价是丢掉辅导书的增量：星级、考查要点、题型归类这些「二手加工」需要自己重建。"},{"dir":"down","kind":"不可行","cause":"拿别的书的笔记混填","ask":"看起来最省事，为什么不行","detail":"不同辅导书的知识点切分与星级体系不同，混用会让「重要级别」这个信号整体失效——你以为在补缺，实际在污染判断依据。"}]},"caption":"四条路的分水岭是「信号还能不能信」：前三条各自丢掉一些东西但信号还在，第四条把信号本身弄坏了。","footnote":"缺口清单与三条可行路径均取自这一节原文；本页不据章名臆造任何第 24–36 章的知识点。"},{"kind":"quiz","anchorId":"gdp","tag":"自测","title":"GDP 五问：定义、组成、算法、福利","intro":"GDP 这一节是全篇内容最完整的一节，也最适合拿来练手。五题分别踩定义限定词、组成归属、指数计算、福利判断四个坑。","data":{"questions":[{"q":"GDP 定义里的「最终物品与劳务」，主要是为了排除什么？","options":[{"t":"排除二手货的交易","ok":false},{"t":"排除中间品，避免重复计算","ok":true},{"t":"排除政府购买的部分","ok":false},{"t":"排除进口的商品","ok":false}],"explain":"中间品价值已包含在最终品价格里，重复计入会把 GDP 算大。二手货则是由「某一既定时期生产」这个限定词排除的——排除二手货靠的是时间限定，不是「最终」二字。","src":"「GDP 的定义与限定词」节"},{"q":"家庭购买一套新建住房，在 GDP 的支出组成里算哪一项？","options":[{"t":"消费","ok":false},{"t":"投资","ok":true},{"t":"政府购买","ok":false},{"t":"净出口","ok":false}],"explain":"新房算投资，不算消费。判据是它被视为一笔会持续产生服务的资产，而不是当期被消耗掉的消费品。","src":"「GDP 的四个组成部分」节"},{"q":"政府购买为什么不包含转移支付？","options":[{"t":"因为转移支付金额太小，可以忽略","ok":false},{"t":"因为转移支付没有创造最终产品，只是购买力的转移","ok":true},{"t":"因为转移支付属于净出口的一部分","ok":false},{"t":"因为转移支付不计入任何统计口径","ok":false}],"explain":"政府购买对应的是「政府买走了东西或服务」；转移支付（养老金、失业救济）只是把钱从一方转到另一方，不新增最终产品，所以不计入。","src":"「GDP 的四个组成部分」节"},{"q":"面包经济例题：2011 年名义 GDP 600、真实 GDP 400，则当年 GDP 平减指数是多少？","options":[{"t":"100","ok":false},{"t":"150","ok":true},{"t":"66.7","ok":false},{"t":"200","ok":false}],"explain":"平减指数 = 名义 ÷ 真实 × 100 = 600 ÷ 400 × 100 = 150。同一组数字读三层：产量翻倍（真实从 200 到 400）、价格涨 50%（平减从 100 到 150）、名义涨 200%。","src":"「名义 GDP 与真实 GDP」节的面包例题"},{"q":"关于 GDP 作为福利指标，下列说法符合本节的是？","options":[{"t":"GDP 越高，社会福利一定越好","ok":false},{"t":"GDP 是良好但不完美的指标，它没衡量环境、公平与收入分配","ok":true},{"t":"治理污染花的钱会降低 GDP，所以环保总是减分项","ok":false},{"t":"GDP 已经完全替代了其他福利指标","ok":false}],"explain":"它是「良好但不完美」的指标：清洁环境、公平、分配都没算进去；治理污染花出去的钱反而计入 GDP，所以「GDP 涨」未必等于「更好过」。","src":"「GDP 与福利」节"}]},"caption":"五题四个坑：限定词排除什么、组成怎么归属、指数怎么算、指标管不管福利。","footnote":"题目与解析均基于第 23 章正文；第 24–36 章正文缺失，未纳入出题范围。"}]};
+  if (document.documentElement.getAttribute('data-lab-boot') === CFG.book) { return; }
+  document.documentElement.setAttribute('data-lab-boot', CFG.book);
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (txt !== undefined && txt !== null) { n.textContent = txt; }
+    return n;
+  }
+
+  /* ---------------- MindMap ---------------- */
+  function mmNode(n, depth, maxDepth) {
+    var li = el('li', 'lab-mm__node');
+    var row = el('div', 'lab-mm__row');
+    var kids = n.children || [];
+    var tw = null, sub = null;
+    if (kids.length) {
+      tw = el('button', 'lab-mm__tw');
+      tw.type = 'button';
+      tw.setAttribute('aria-expanded', 'false');
+      tw.appendChild(el('span', null, '+'));
+      row.appendChild(tw);
+    } else {
+      row.appendChild(el('span', 'lab-mm__dot'));
+    }
+    row.appendChild(el('span', 'lab-mm__label', n.label));
+    if (n.note) { row.appendChild(el('span', 'lab-mm__note', n.note)); }
+    li.appendChild(row);
+    if (kids.length) {
+      sub = el('ul', 'lab-mm__list');
+      for (var i = 0; i < kids.length; i++) { sub.appendChild(mmNode(kids[i], depth + 1, maxDepth)); }
+      li.appendChild(sub);
+      (function (tw, sub) {
+        function setOpen(open) {
+          sub.hidden = !open;
+          tw.setAttribute('aria-expanded', open ? 'true' : 'false');
+          tw.firstChild.textContent = open ? '\u2212' : '+';
+        }
+        if (depth < maxDepth) { setOpen(true); } else { sub.hidden = true; }
+        tw.addEventListener('click', function () { setOpen(sub.hidden); });
+      })(tw, sub);
+    }
+    return li;
+  }
+  function buildMindMap(d) {
+    var wrap = el('div', 'lab-mm');
+    var ul = el('ul', 'lab-mm__list lab-mm__list--root');
+    ul.appendChild(mmNode(d.root, 0, d.defaultDepth || 1));
+    wrap.appendChild(ul);
+    if (d.hint) { wrap.appendChild(el('p', 'lab-fig__hint', d.hint)); }
+    return wrap;
+  }
+
+  /* ---------------- Fishbone ---------------- */
+  function fbRow(list, dir) {
+    var row = el('div', 'lab-fb__row lab-fb__row--' + dir);
+    for (var i = 0; i < list.length; i++) {
+      (function (b) {
+        var bone = el('div', 'lab-fb__bone');
+        var btn = el('button', 'lab-fb__hit');
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.appendChild(el('span', 'lab-fb__kind', b.kind));
+        btn.appendChild(el('span', 'lab-fb__cause', b.cause));
+        if (b.ask) { btn.appendChild(el('span', 'lab-fb__ask', b.ask)); }
+        var det = el('div', 'lab-fb__detail');
+        det.hidden = true;
+        det.appendChild(el('p', 'lab-fb__det', b.detail));
+        btn.addEventListener('click', function () {
+          det.hidden = !det.hidden;
+          btn.setAttribute('aria-expanded', det.hidden ? 'false' : 'true');
+          if (det.hidden) { bone.classList.remove('is-open'); } else { bone.classList.add('is-open'); }
+        });
+        bone.appendChild(btn);
+        bone.appendChild(det);
+        row.appendChild(bone);
+      })(list[i]);
+    }
+    return row;
+  }
+  function buildFishbone(d) {
+    var wrap = el('div', 'lab-fb');
+    var ups = [], downs = [];
+    for (var i = 0; i < d.bones.length; i++) {
+      if (d.bones[i].dir === 'down') { downs.push(d.bones[i]); } else { ups.push(d.bones[i]); }
+    }
+    wrap.appendChild(fbRow(ups, 'up'));
+    var spine = el('div', 'lab-fb__spine');
+    var eff = el('div', 'lab-fb__effect');
+    eff.appendChild(el('b', null, d.effect.label));
+    if (d.effect.note) { eff.appendChild(el('span', null, d.effect.note)); }
+    spine.appendChild(eff);
+    wrap.appendChild(spine);
+    wrap.appendChild(fbRow(downs, 'down'));
+    if (d.hint) { wrap.appendChild(el('p', 'lab-fig__hint', d.hint)); }
+    return wrap;
+  }
+
+  /* ---------------- FlowSteps ---------------- */
+  function buildFlow(d) {
+    var ol = el('ol', 'lab-flow');
+    for (var i = 0; i < d.steps.length; i++) {
+      (function (s, idx) {
+        var li = el('li', 'lab-flow__step');
+        var btn = el('button', 'lab-flow__hit');
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.appendChild(el('span', 'lab-flow__n', s.k || String(idx + 1)));
+        var body = el('span', 'lab-flow__body');
+        body.appendChild(el('span', 'lab-flow__t', s.title));
+        if (s.ask) { body.appendChild(el('span', 'lab-flow__q', s.ask)); }
+        btn.appendChild(body);
+        var det = el('div', 'lab-flow__det');
+        det.hidden = true;
+        det.appendChild(el('p', 'lab-flow__p', s.detail));
+        btn.addEventListener('click', function () {
+          det.hidden = !det.hidden;
+          btn.setAttribute('aria-expanded', det.hidden ? 'false' : 'true');
+          if (det.hidden) { li.classList.remove('is-open'); } else { li.classList.add('is-open'); }
+        });
+        li.appendChild(btn);
+        li.appendChild(det);
+        ol.appendChild(li);
+      })(d.steps[i], i);
+    }
+    if (d.hint) { ol.appendChild(el('li', 'lab-fig__hint', d.hint)); }
+    return ol;
+  }
+
+  /* ---------------- Quiz ---------------- */
+  function buildQuiz(d) {
+    var wrap = el('div', 'lab-quiz');
+    var bar = el('div', 'lab-quiz__bar');
+    var score = el('span', 'lab-quiz__score', '答对 0 / ' + d.questions.length);
+    bar.appendChild(score);
+    var reset = el('button', 'lab-quiz__reset', '重做');
+    reset.type = 'button';
+    bar.appendChild(reset);
+    wrap.appendChild(bar);
+
+    var groups = [];
+    for (var i = 0; i < d.questions.length; i++) {
+      (function (q, idx) {
+        var item = el('div', 'lab-quiz__item');
+        var qt = el('p', 'lab-quiz__q');
+        qt.appendChild(el('span', 'lab-quiz__qn', String(idx + 1)));
+        qt.appendChild(el('span', null, q.q));
+        item.appendChild(qt);
+        var opts = el('div', 'lab-quiz__opts');
+        var exp = el('div', 'lab-quiz__exp');
+        exp.hidden = true;
+        var btns = [];
+        var done = false;
+        for (var j = 0; j < q.options.length; j++) {
+          (function (o, k) {
+            var b = el('button', 'lab-quiz__opt');
+            b.type = 'button';
+            b.appendChild(el('b', null, String.fromCharCode(65 + k)));
+            b.appendChild(el('span', null, o.t));
+            b.addEventListener('click', function () {
+              if (done) { return; }
+              done = true;
+              for (var m = 0; m < btns.length; m++) {
+                btns[m].disabled = true;
+                btns[m].classList.remove('is-right', 'is-wrong');
+              }
+              b.classList.add(o.ok ? 'is-right' : 'is-wrong');
+              if (!o.ok) {
+                for (var n = 0; n < q.options.length; n++) {
+                  if (q.options[n].ok) { btns[n].classList.add('is-right'); }
+                }
+              }
+              exp.hidden = false;
+              wrap.__right = (wrap.__right || 0) + (o.ok ? 1 : 0);
+              wrap.__done = (wrap.__done || 0) + 1;
+              score.textContent = '答对 ' + wrap.__right + ' / ' + d.questions.length;
+            });
+            btns.push(b);
+            opts.appendChild(b);
+          })(q.options[j], j);
+        }
+        item.appendChild(opts);
+        var p = el('p', null, q.explain);
+        exp.appendChild(p);
+        if (q.src) { exp.appendChild(el('em', null, '原文依据：' + q.src)); }
+        item.appendChild(exp);
+        groups.push({ btns: btns, exp: exp, reset: function () { done = false; exp.hidden = true; for (var m = 0; m < btns.length; m++) { btns[m].disabled = false; btns[m].classList.remove('is-right', 'is-wrong'); } } });
+        wrap.appendChild(item);
+      })(d.questions[i], i);
+    }
+    reset.addEventListener('click', function () {
+      for (var i = 0; i < groups.length; i++) { groups[i].reset(); }
+      wrap.__right = 0; wrap.__done = 0;
+      score.textContent = '答对 0 / ' + d.questions.length;
+    });
+    return wrap;
+  }
+
+  var BUILD = { mindmap: buildMindMap, fishbone: buildFishbone, flow: buildFlow, quiz: buildQuiz };
+
+  function mkFigure(id, p, node) {
+    var fig = el('figure', 'lab-fig');
+    fig.setAttribute('data-lab-fig', id);
+    fig.appendChild(el('span', 'lab-fig__tag', p.tag));
+    fig.appendChild(el('h3', 'lab-fig__title', p.title));
+    if (p.intro) { fig.appendChild(el('p', 'lab-fig__intro', p.intro)); }
+    fig.appendChild(node);
+    if (p.caption) { fig.appendChild(el('figcaption', 'lab-fig__cap', p.caption)); }
+    if (p.footnote) { fig.appendChild(el('p', 'lab-fig__foot', p.footnote)); }
+    return fig;
+  }
+
+  function norm(s) { return (s || '').replace(/\s+/g, ''); }
+
+  function findAnchor(p) {
+    // 强校验：锚点必须唯一命中 1 个宿主，否则报错并放弃挂载
+    if (p.anchorId) {
+      var byId = document.querySelectorAll('[id="' + p.anchorId + '"]');
+      if (byId.length === 1) { return byId[0]; }
+      if (byId.length === 0) { return null; }  // 宿主尚未渲染，等 MutationObserver 重挂
+      console.error('[lab-fig] anchorId 匹配数=' + byId.length + '（要求 1）: ' + p.anchorId);
+      return null;
+    }
+    var list = document.querySelectorAll(p.anchorSel || '[data-ra-title]');
+    if (!list.length) { return null; }  // 宿主尚未渲染，等 MutationObserver 重挂
+    var target = norm(p.match);
+    if (!target) {
+      console.error('[lab-fig] 缺少 anchorId / match 配置: ' + p.kind);
+      return null;
+    }
+    var hit = [];
+    for (var i = 0; i < list.length; i++) {
+      var t = norm(list[i].getAttribute('data-ra-title'));
+      if (t.indexOf(target) !== -1) { hit.push(list[i]); }
+    }
+    if (hit.length === 1) { return hit[0]; }
+    console.error('[lab-fig] match 匹配数=' + hit.length + '（要求 1）: ' + target);
+    return null;
+  }
+
+  function hostOf(sec) {
+    return sec.querySelector('.ra-section__body') || sec.querySelector('.sec__body') || sec;
+  }
+
+  function mount() {
+    var added = 0;
+    for (var i = 0; i < CFG.figs.length; i++) {
+      var p = CFG.figs[i];
+      var id = CFG.book + '-' + p.kind + '-' + (i + 1);
+      if (document.querySelector('[data-lab-fig="' + id + '"]')) { continue; }
+      var sec = findAnchor(p);
+      if (!sec) { continue; }
+      var host = hostOf(sec);
+      var node = BUILD[p.kind](p.data);
+      host.appendChild(mkFigure(id, p, node));
+      added++;
+    }
+    return added;
+  }
+
+  var queued = false;
+  function schedule() {
+    if (queued) { return; }
+    queued = true;
+    var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+    raf(function () {
+      queued = false;
+      try { mount(); } catch (e) { /* 静默：注入失败不影响正文 */ }
+    });
+  }
+
+  try { mount(); } catch (e) {}
+  if (document.body) {
+    if (window.MutationObserver) {
+      new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    }
+    document.addEventListener('DOMContentLoaded', schedule);
+    window.addEventListener('load', schedule);
+  }
+})();
+
 </script>
 </body>
 </html>

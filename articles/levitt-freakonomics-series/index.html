@@ -114,6 +114,139 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
   .wrap{padding:0 18px 96px}
 }
 </style>
+<style id="lab-fig-style" data-lab="R1">
+/* ===== 书库精读 · 四类原生可视化组件（R1 产物级注入，零依赖） ===== */
+.lab-fig{
+  --lab-ink:var(--ra-color-text, var(--ink, #1b1b1a));
+  --lab-soft:var(--ra-color-muted, var(--ink-soft, #5c5550));
+  --lab-rule:var(--ra-color-border, var(--rule, #d8d2c2));
+  --lab-accent:var(--ra-color-accent, var(--accent, #3e4a5c));
+  --lab-surface:var(--ra-color-surface, var(--card, #f7f6f3));
+  --lab-head:var(--ra-color-heading, var(--ink, #111110));
+  --lab-serif:var(--ra-font-body, "Source Han Serif SC", "Songti SC", Georgia, serif);
+  --lab-sans:var(--ra-font-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif);
+  margin:2.6rem 0 2.2rem;
+  padding:1.1rem 0 0;
+  border-top:1px solid var(--lab-rule);
+  font-family:var(--lab-serif);
+  color:var(--lab-ink);
+  max-width:100%;
+  box-sizing:border-box;
+  overflow-wrap:anywhere;
+}
+.lab-fig *{box-sizing:border-box}
+.lab-fig button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;max-width:100%}
+.lab-fig button:focus-visible{outline:2px solid var(--lab-accent);outline-offset:3px}
+.lab-fig__tag{display:inline-block;font-family:var(--lab-sans);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lab-accent);border:1px solid var(--lab-accent);border-radius:999px;padding:.1rem .5rem;line-height:1.5}
+.lab-fig__title{font-family:var(--lab-serif);font-size:1.06rem;line-height:1.4;font-weight:700;color:var(--lab-head);margin:.55rem 0 .35rem}
+.lab-fig__intro{font-size:.92rem;line-height:1.7;color:var(--lab-soft);margin:0 0 .9rem;max-width:44em}
+.lab-fig__cap{font-size:.84rem;line-height:1.7;color:var(--lab-ink);border-left:2px solid var(--lab-accent);padding:.1rem 0 .1rem .7rem;margin:1rem 0 .3rem;max-width:46em}
+.lab-fig__foot{font-size:.76rem;line-height:1.6;color:var(--lab-soft);margin:0;max-width:48em}
+.lab-fig__hint{font-size:.76rem;color:var(--lab-soft);margin:.5rem 0 0}
+
+/* ---------- MindMap ---------- */
+.lab-mm{max-width:100%}
+.lab-mm__list{list-style:none;margin:0;padding:0 0 0 .95rem;border-left:1px solid var(--lab-rule)}
+.lab-mm__list--root{padding-left:0;border-left:0}
+.lab-mm__node{margin:0;padding:.12rem 0}
+.lab-mm__row{display:flex;align-items:flex-start;gap:.4rem;flex-wrap:wrap;min-width:0}
+.lab-mm__tw{flex:0 0 auto;width:1.15rem;height:1.15rem;line-height:1.05rem;text-align:center;font-family:var(--lab-sans);font-size:.85rem;border:1px solid var(--lab-rule);border-radius:50%;color:var(--lab-accent);margin-top:.12rem}
+.lab-mm__tw:hover{border-color:var(--lab-accent)}
+.lab-mm__dot{flex:0 0 auto;width:.42rem;height:.42rem;border-radius:50%;background:var(--lab-accent);opacity:.55;margin:.55rem 0 0 .38rem}
+.lab-mm__label{font-size:.95rem;line-height:1.55;font-weight:700;color:var(--lab-head);min-width:0}
+.lab-mm__note{font-size:.82rem;line-height:1.6;color:var(--lab-soft);min-width:0;flex:1 1 12rem}
+.lab-mm__list:not(.lab-mm__list--root)>.lab-mm__node>.lab-mm__row>.lab-mm__label{font-weight:600;font-size:.9rem}
+
+/* ---------- Fishbone ---------- */
+.lab-fb{max-width:100%;overflow:hidden;padding:.2rem 0}
+.lab-fb__row{display:flex;gap:.9rem;align-items:stretch}
+.lab-fb__row--up{padding-bottom:1.1rem}
+.lab-fb__row--down{padding-top:1.1rem}
+.lab-fb__bone{position:relative;flex:1 1 8rem;min-width:0}
+.lab-fb__hit{display:block;width:100%;border:1px solid var(--lab-rule);background:var(--lab-surface);padding:.5rem .6rem;border-radius:2px;transition:border-color .18s}
+.lab-fb__hit:hover{border-color:var(--lab-accent)}
+.lab-fb__bone.is-open .lab-fb__hit{border-color:var(--lab-accent)}
+.lab-fb__kind{display:block;font-family:var(--lab-sans);font-size:.68rem;letter-spacing:.1em;color:var(--lab-accent);margin-bottom:.18rem}
+.lab-fb__cause{display:block;font-size:.86rem;line-height:1.5;color:var(--lab-head);font-weight:600}
+.lab-fb__ask{display:block;font-size:.74rem;line-height:1.5;color:var(--lab-soft);margin-top:.22rem}
+.lab-fb__detail{margin-top:.4rem;padding:.45rem .6rem;border-left:2px solid var(--lab-accent);background:var(--lab-surface)}
+.lab-fb__det{margin:0;font-size:.78rem;line-height:1.65;color:var(--lab-ink)}
+.lab-fb__row--up .lab-fb__bone::after{content:"";position:absolute;left:0;bottom:-1.1rem;width:100%;height:1px;background:var(--lab-rule);transform-origin:left bottom;transform:rotate(-6deg)}
+.lab-fb__row--down .lab-fb__bone::after{content:"";position:absolute;left:0;top:-1.1rem;width:100%;height:1px;background:var(--lab-rule);transform-origin:left top;transform:rotate(6deg)}
+.lab-fb__spine{display:flex;align-items:center;gap:.7rem}
+.lab-fb__spine::before{content:"";flex:1 1 auto;height:1px;background:var(--lab-accent);opacity:.65}
+.lab-fb__effect{flex:0 1 auto;border:1px solid var(--lab-accent);background:var(--lab-surface);padding:.45rem .7rem;max-width:62%}
+.lab-fb__effect b{display:block;font-size:.9rem;line-height:1.45;color:var(--lab-head)}
+.lab-fb__effect span{display:block;font-size:.74rem;line-height:1.5;color:var(--lab-soft);margin-top:.15rem}
+
+/* ---------- FlowSteps ---------- */
+.lab-flow{list-style:none;margin:0;padding:0;max-width:100%}
+.lab-flow__step{position:relative;padding:0 0 .75rem 0}
+.lab-flow__hit{display:flex;align-items:flex-start;gap:.6rem;width:100%;border:1px solid var(--lab-rule);padding:.55rem .65rem;background:var(--lab-surface);transition:border-color .18s}
+.lab-flow__hit:hover{border-color:var(--lab-accent)}
+.lab-flow__step.is-open .lab-flow__hit{border-color:var(--lab-accent)}
+.lab-flow__n{flex:0 0 auto;width:1.5rem;height:1.5rem;line-height:1.4rem;text-align:center;border-radius:50%;border:1px solid var(--lab-accent);color:var(--lab-accent);font-family:var(--lab-sans);font-size:.76rem}
+.lab-flow__body{min-width:0;flex:1 1 auto}
+.lab-flow__t{display:block;font-size:.92rem;font-weight:700;line-height:1.5;color:var(--lab-head)}
+.lab-flow__q{display:block;font-size:.78rem;line-height:1.6;color:var(--lab-soft);margin-top:.15rem}
+.lab-flow__det{padding:.5rem .6rem .1rem 2.75rem}
+.lab-flow__det .lab-flow__p{margin:0;font-size:.8rem;line-height:1.7;color:var(--lab-ink)}
+.lab-flow__step::after{content:"↓";position:absolute;left:.62rem;bottom:.02rem;font-family:var(--lab-sans);font-size:.72rem;color:var(--lab-soft);opacity:.6}
+.lab-flow__step:last-child::after{display:none}
+
+/* ---------- Quiz ---------- */
+.lab-quiz{max-width:100%}
+.lab-quiz__bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;border-bottom:1px dashed var(--lab-rule);padding-bottom:.45rem;margin-bottom:.7rem}
+.lab-quiz__score{font-family:var(--lab-sans);font-size:.78rem;color:var(--lab-soft);letter-spacing:.02em}
+.lab-quiz__reset{font-family:var(--lab-sans);font-size:.74rem;border:1px solid var(--lab-rule);padding:.12rem .5rem;color:var(--lab-accent)}
+.lab-quiz__reset:hover{border-color:var(--lab-accent)}
+.lab-quiz__item{border-top:1px solid var(--lab-rule);padding:.75rem 0 .55rem}
+.lab-quiz__item:first-of-type{border-top:0}
+.lab-quiz__q{display:flex;gap:.5rem;font-size:.9rem;line-height:1.65;color:var(--lab-head);font-weight:600;margin:0 0 .5rem}
+.lab-quiz__qn{flex:0 0 auto;font-family:var(--lab-sans);font-size:.72rem;color:var(--lab-accent);border:1px solid var(--lab-accent);border-radius:50%;width:1.25rem;height:1.25rem;line-height:1.15rem;text-align:center;margin-top:.18rem}
+.lab-quiz__opts{display:grid;gap:.32rem;margin:0 0 0 1.75rem}
+.lab-quiz__opt{border:1px solid var(--lab-rule);padding:.4rem .55rem;font-size:.84rem;line-height:1.6;color:var(--lab-ink);background:transparent;max-width:100%}
+.lab-quiz__opt:hover:not(:disabled){border-color:var(--lab-accent)}
+.lab-quiz__opt:disabled{cursor:default;opacity:.9}
+.lab-quiz__opt.is-right{border-color:#2f6b4f;background:rgba(47,107,79,.08)}
+.lab-quiz__opt.is-wrong{border-color:#9a4a3c;background:rgba(154,74,60,.07)}
+.lab-quiz__opt b{font-family:var(--lab-sans);font-weight:600;margin-right:.4rem;color:var(--lab-accent)}
+.lab-quiz__exp{margin:.5rem 0 0 1.75rem;font-size:.79rem;line-height:1.7;color:var(--lab-ink);border-left:2px solid var(--lab-accent);padding:.1rem 0 .1rem .6rem}
+.lab-quiz__exp em{font-style:normal;font-family:var(--lab-sans);font-size:.72rem;color:var(--lab-soft);display:block;margin-top:.15rem}
+
+/* ---------- 移动端适配（375×667 无横向滚动） ---------- */
+@media (max-width:700px){
+  .lab-fig{margin:2rem 0 1.6rem;padding-top:.9rem}
+  .lab-fig__title{font-size:1rem}
+  .lab-fig__intro{font-size:.88rem}
+  .lab-mm__note{flex:1 1 100%}
+  .lab-fb__row{flex-direction:column;gap:.55rem}
+  .lab-fb__row--up{padding-bottom:.3rem}
+  .lab-fb__row--down{padding-top:.3rem}
+  .lab-fb__bone::after{display:none!important}
+  .lab-fb__spine{flex-direction:column;align-items:stretch;gap:.4rem;margin:.35rem 0}
+  .lab-fb__spine::before{display:none}
+  .lab-fb__effect{max-width:100%}
+  .lab-fb__row--up .lab-fb__bone{padding-bottom:0}
+  .lab-flow__det{padding-left:0}
+  .lab-quiz__opts{margin-left:0}
+  .lab-quiz__exp{margin-left:0}
+}
+
+/* ---------- 打印：展开被折叠的内容，避免破版 ---------- */
+@media print{
+  .lab-fig{break-inside:avoid;page-break-inside:avoid}
+  .lab-fig [hidden]{display:block!important}
+  .lab-mm__tw,.lab-quiz__reset{display:none!important}
+  .lab-fb__hit,.lab-flow__hit,.lab-quiz__opt{background:none!important;border:0!important;border-radius:0!important;padding:0!important;cursor:auto!important;color:inherit!important;text-align:left!important;width:100%!important;display:block!important}
+  .lab-fb__hit::before,.lab-flow__hit::before{content:none!important}
+  .lab-mm__list{padding-left:.8rem}
+  .lab-fb__row{flex-direction:column}
+  .lab-fb__bone{width:100%!important}
+  .lab-fb__bone::after{display:none!important}
+}
+
+</style>
 </head>
 <body>
 <div class="progress" id="pg"></div>
@@ -363,6 +496,293 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
   document.getElementById('toTop').addEventListener('click',function(){
     window.scrollTo({top:0,behavior:'smooth'});});
 })();
+</script>
+<script id="lab-fig-run" data-lab="R1">
+/* 书库精读 · 四类原生可视化组件运行器（零依赖 / 独立 IIFE / 不写全局变量） */
+(function () {
+  'use strict';
+  var CFG = {"book":"levitt-freakonomics-series","figs":[{"kind":"mindmap","anchorId":"bk1-close","tag":"看骨架","title":"第一册收束：三件工具，一套动作","intro":"第一册从托儿所罚款一路讲到名字社会学，场景换了很多次，练的其实是同样三件工具。点加号展开，每一件下面挂着它最典型的那个例子。","data":{"defaultDepth":1,"hint":"点 + 展开：默认只展开到工具层，工具下的例子与判据折叠着。","root":{"label":"《魔鬼经济学》第一册：三件工具","note":"动机定生死 · 信息即权力 · 因果要往远处找","children":[{"label":"工具一 · 动机定生死","note":"经济动机、社会动机、道德动机，三层要一起算","children":[{"label":"罚款把道德义务重新标价"},{"label":"价格一贴上去，内疚就被挤出去了"},{"label":"预测行为先问：他到底图什么"}]},{"label":"工具二 · 信息即权力","note":"信息差就是租金","children":[{"label":"三 K 党：神秘感一破，权力归零"},{"label":"房产中介：多卖 1 万，自己只多拿 600"},{"label":"互联网把信息租金压平"}]},{"label":"工具三 · 因果要往远处找","note":"相关不等于因果，答案常在几十年前","children":[{"label":"1990 年代犯罪率下降：候选解释逐一清点"},{"label":"罗诉韦德案：把时间轴往前拉二十年"},{"label":"父母「是谁」比「做了什么」更能解释成绩"}]}]}},"caption":"三件工具里，只有第三件需要耐心：动机和信息当场就能看，因果必须把时间轴拉长才看得见。","footnote":"依据第一册收束一节与全册各章结论归纳；每个例子都可回查对应章节原文。"},{"kind":"flow","anchorId":"drug","tag":"看步骤","title":"四步：从一个反常识现象，走到一个能站住的解释","intro":"毒品帮派与麦当劳加盟体系同构，是这一节最出名的判断。但真正值得抄走的是它得出这个判断的四个动作，顺序不能乱。","data":{"hint":"点每一步展开：这一步在干什么、缺了它会卡在哪。","steps":[{"k":"一","title":"先找到一个反常识现象","ask":"哪件事的结果和你预期相反","detail":"底层毒贩冒着被杀的风险，收入却低于最低工资——听上去不该这样。作者把它当入口，而不是当谈资：反常识只说明你的常识少算了一项。"},{"k":"二","title":"拿到微观数据","ask":"账本、价格、真实流水在哪","detail":"中层帮派留下的账本显示：顶端拿走大部分收入，底层拿得最少、死得最多。没有这本账本，前面那个反常识只能停在猜测。"},{"k":"三","title":"还原激励结构","ask":"谁在为什么付出代价","detail":"底层接受低薪高风险不是被强迫，是在买一张「晋升门票」——把当事人眼里合理的事，翻译成外人看不懂的代价。这一步做完，现象就不再反常识了。"},{"k":"四","title":"结论和直觉冲突时，先怀疑直觉","ask":"是数据错了，还是我的常识只算了一层","detail":"作者反复回到这一条：常识通常只算钱、只算眼前；把身份、道德、晋升一起算进来，那些「不合理」当事人行为就都合理了。"}]},"caption":"四步不是流程装饰：第一步负责选题，第二步负责证伪，第三步负责解释，第四步负责别把解释讲成道德判断。","footnote":"依据毒品帮派一节原文的四步方法归纳，例子与收入结构均取自该节。"},{"kind":"fishbone","anchorId":"crime","tag":"看归因","title":"犯罪率为什么会在九十年代突然掉下来：六条候选解释","intro":"这一节是全书的因果示范。六条解释听上去都对，作者一条条过筛子——筛的判据不是「谁更有道理」，而是「谁的时间轴对得上」。点鱼骨看每一条为什么被排除。","data":{"effect":{"label":"结果：1990 年代美国犯罪率大幅下降，早于几乎所有主流预测","note":"六条候选解释同期都在变好，但都解释不了「为什么是这个时候」"},"hint":"点鱼骨展开这条解释为什么被排除；真正的可疑变量，在时间轴上比犯罪率早了约二十年。","bones":[{"dir":"up","kind":"候选一","cause":"枪支管制","ask":"枪少了，暴力就少了吗","detail":"管制讨论持续多年，但持枪存量与暴力犯罪的下降并不同步；把它当主因，解释不了下降的突然性。"},{"dir":"up","kind":"候选二","cause":"警察规模扩大","ask":"警力增加能解释降幅吗","detail":"警力确实在增，但增量与犯罪率的转折点对不上；而且同一时期其他地区警力没怎么增，犯罪率也在降。"},{"dir":"up","kind":"候选三","cause":"监狱关人更多","ask":"关起来的人多了，街头就安全了吗","detail":"监禁率上升能解释一部分，但它的效果是渐进的，给不出一个突然拐弯的形状。"},{"dir":"down","kind":"候选四","cause":"人口老龄化","ask":"犯罪年龄结构变了吗","detail":"年龄结构确实影响犯罪率，但九十年代的人口变化太平缓，不足以支撑那么陡的下降。"},{"dir":"down","kind":"候选五","cause":"死刑的威慑","ask":"死刑执行数能对上吗","detail":"同期死刑执行数很低且波动小，作为主因分量太轻；作者把它列为被高估的解释。"},{"dir":"down","kind":"候选六","cause":"经济繁荣","ask":"经济好就一定犯罪少吗","detail":"九十年代经济确实好，但历史上经济繁荣与犯罪率并不同向；这条解释在时间序列上站不稳。"}]},"caption":"六条解释都「有道理」，但只有把时间轴往前推二十年、看那一代人的成长环境，才解释得了「为什么正好是九十年代」。","footnote":"候选解释清单取自该节原文；该因果结论在学界仍有大量争议，此处只转述原书论证，不作为定论。"},{"kind":"quiz","anchorId":"method","tag":"自测","title":"总纲五问：这套方法怎么用，边界在哪","intro":"读完总纲再回来做这五题。每题背后都对应一处原文，答错时解析会指出该回查哪一节。","data":{"questions":[{"q":"托儿所罚款实验里，罚款正式生效之后，迟到人数发生了什么变化？","options":[{"t":"迟到人数明显减少，罚款起到了威慑作用","ok":false},{"t":"迟到人数反而上升，从每周约 8 人次增至约 20 人次","ok":true},{"t":"迟到人数基本不变，家长对金额不敏感","ok":false},{"t":"先短暂下降，随后回到罚款前的水平","ok":false}],"explain":"罚款把「迟到要麻烦老师」这件道德义务，重新定价成「每次 3 美元可以买的服务」。3 美元相对每月约 380 美元的托管费太便宜，内疚被挤出，迟到反而翻倍。","src":"「托儿所罚款实验」节：前 4 周约 8 位/周，第 5 周起迟到 10 分钟以上每次罚 3 美元"},{"q":"按书里的佣金算术，一套 30 万美元的房子、佣金 6%，中介为什么更愿意尽快成交而不是死磕高价？","options":[{"t":"因为佣金有上限，抬价对中介没有意义","ok":false},{"t":"因为佣金 1.8 万美元，多卖 1 万美元中介只多拿 600 美元，多耗的时间不划算","ok":true},{"t":"因为中介必须按评估价成交，不能抬价","ok":false},{"t":"因为卖家会拒绝高于评估价的报价","ok":false}],"explain":"佣金总额 1.8 万美元，多卖 1 万只多拿 600 美元。激励结构决定了中介的真实目标是把交易做成，而不是把价格顶到最高——这就是「信息即权力」那一节的算法版本。","src":"「信息不对称」节：30 万美元 × 6% = 1.8 万美元，多卖 1 万美元中介多得 600 美元"},{"q":"书里把动机拆成哪三层？","options":[{"t":"短期动机、长期动机、隐性动机","ok":false},{"t":"经济动机、社会动机、道德动机","ok":true},{"t":"物质动机、情感动机、认知动机","ok":false},{"t":"内在动机、外在动机、制度动机","ok":false}],"explain":"三层动机一起算，才能解释「为什么加了钱反而更糟」：经济动机被满足了，社会动机和道德动机却被挤掉了。","src":"「托儿所罚款实验」节的三类动机表述"},{"q":"关于父母对孩子成绩的影响，书中转述的结论是？","options":[{"t":"父母「做了什么」（陪读、选学区、早教）几乎决定成绩","ok":false},{"t":"父母「是谁」（学历、社会经济地位、生育年龄、家庭构成）更能解释成绩差异","ok":true},{"t":"父母的影响在数据上完全看不出来","ok":false},{"t":"孩子的名字决定了成年后的收入水平","ok":false}],"explain":"「是谁」比「做了什么」更有解释力；名字几乎不影响成年收入与教育，更多反映的是父母的阶层与文化偏好。注意这是原书论证，不是本文的独立结论。","src":"「父母效应」节关于「是谁 / 做了什么」与名字的结论"},{"q":"作者在总纲里给这套方法划了边界，下列哪一条不属于他划的边界？","options":[{"t":"讲清机制，不等于做了价值取舍","ok":false},{"t":"一个替代解释成立，原结论就可能被推翻","ok":false},{"t":"反直觉的结论不等于正确的结论","ok":false},{"t":"只要拿到了微观数据，因果结论就一定成立","ok":true}],"explain":"前三条都是原文的自我限制；第四条恰恰是作者反对的——数据只允许你说到它能说的那一步，微观数据也不能自动兑现因果。","src":"「方法总纲」节的三条边界"}]},"caption":"五题分别盯：激励的反向效果、佣金算术、动机三层、父母效应的方向、方法自身的边界。","footnote":"解析里的数字与判断均可回查对应章节；第三、四节涉及学术争议处已按原文保留限定。"}]};
+  if (document.documentElement.getAttribute('data-lab-boot') === CFG.book) { return; }
+  document.documentElement.setAttribute('data-lab-boot', CFG.book);
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) { n.className = cls; }
+    if (txt !== undefined && txt !== null) { n.textContent = txt; }
+    return n;
+  }
+
+  /* ---------------- MindMap ---------------- */
+  function mmNode(n, depth, maxDepth) {
+    var li = el('li', 'lab-mm__node');
+    var row = el('div', 'lab-mm__row');
+    var kids = n.children || [];
+    var tw = null, sub = null;
+    if (kids.length) {
+      tw = el('button', 'lab-mm__tw');
+      tw.type = 'button';
+      tw.setAttribute('aria-expanded', 'false');
+      tw.appendChild(el('span', null, '+'));
+      row.appendChild(tw);
+    } else {
+      row.appendChild(el('span', 'lab-mm__dot'));
+    }
+    row.appendChild(el('span', 'lab-mm__label', n.label));
+    if (n.note) { row.appendChild(el('span', 'lab-mm__note', n.note)); }
+    li.appendChild(row);
+    if (kids.length) {
+      sub = el('ul', 'lab-mm__list');
+      for (var i = 0; i < kids.length; i++) { sub.appendChild(mmNode(kids[i], depth + 1, maxDepth)); }
+      li.appendChild(sub);
+      (function (tw, sub) {
+        function setOpen(open) {
+          sub.hidden = !open;
+          tw.setAttribute('aria-expanded', open ? 'true' : 'false');
+          tw.firstChild.textContent = open ? '\u2212' : '+';
+        }
+        if (depth < maxDepth) { setOpen(true); } else { sub.hidden = true; }
+        tw.addEventListener('click', function () { setOpen(sub.hidden); });
+      })(tw, sub);
+    }
+    return li;
+  }
+  function buildMindMap(d) {
+    var wrap = el('div', 'lab-mm');
+    var ul = el('ul', 'lab-mm__list lab-mm__list--root');
+    ul.appendChild(mmNode(d.root, 0, d.defaultDepth || 1));
+    wrap.appendChild(ul);
+    if (d.hint) { wrap.appendChild(el('p', 'lab-fig__hint', d.hint)); }
+    return wrap;
+  }
+
+  /* ---------------- Fishbone ---------------- */
+  function fbRow(list, dir) {
+    var row = el('div', 'lab-fb__row lab-fb__row--' + dir);
+    for (var i = 0; i < list.length; i++) {
+      (function (b) {
+        var bone = el('div', 'lab-fb__bone');
+        var btn = el('button', 'lab-fb__hit');
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.appendChild(el('span', 'lab-fb__kind', b.kind));
+        btn.appendChild(el('span', 'lab-fb__cause', b.cause));
+        if (b.ask) { btn.appendChild(el('span', 'lab-fb__ask', b.ask)); }
+        var det = el('div', 'lab-fb__detail');
+        det.hidden = true;
+        det.appendChild(el('p', 'lab-fb__det', b.detail));
+        btn.addEventListener('click', function () {
+          det.hidden = !det.hidden;
+          btn.setAttribute('aria-expanded', det.hidden ? 'false' : 'true');
+          if (det.hidden) { bone.classList.remove('is-open'); } else { bone.classList.add('is-open'); }
+        });
+        bone.appendChild(btn);
+        bone.appendChild(det);
+        row.appendChild(bone);
+      })(list[i]);
+    }
+    return row;
+  }
+  function buildFishbone(d) {
+    var wrap = el('div', 'lab-fb');
+    var ups = [], downs = [];
+    for (var i = 0; i < d.bones.length; i++) {
+      if (d.bones[i].dir === 'down') { downs.push(d.bones[i]); } else { ups.push(d.bones[i]); }
+    }
+    wrap.appendChild(fbRow(ups, 'up'));
+    var spine = el('div', 'lab-fb__spine');
+    var eff = el('div', 'lab-fb__effect');
+    eff.appendChild(el('b', null, d.effect.label));
+    if (d.effect.note) { eff.appendChild(el('span', null, d.effect.note)); }
+    spine.appendChild(eff);
+    wrap.appendChild(spine);
+    wrap.appendChild(fbRow(downs, 'down'));
+    if (d.hint) { wrap.appendChild(el('p', 'lab-fig__hint', d.hint)); }
+    return wrap;
+  }
+
+  /* ---------------- FlowSteps ---------------- */
+  function buildFlow(d) {
+    var ol = el('ol', 'lab-flow');
+    for (var i = 0; i < d.steps.length; i++) {
+      (function (s, idx) {
+        var li = el('li', 'lab-flow__step');
+        var btn = el('button', 'lab-flow__hit');
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.appendChild(el('span', 'lab-flow__n', s.k || String(idx + 1)));
+        var body = el('span', 'lab-flow__body');
+        body.appendChild(el('span', 'lab-flow__t', s.title));
+        if (s.ask) { body.appendChild(el('span', 'lab-flow__q', s.ask)); }
+        btn.appendChild(body);
+        var det = el('div', 'lab-flow__det');
+        det.hidden = true;
+        det.appendChild(el('p', 'lab-flow__p', s.detail));
+        btn.addEventListener('click', function () {
+          det.hidden = !det.hidden;
+          btn.setAttribute('aria-expanded', det.hidden ? 'false' : 'true');
+          if (det.hidden) { li.classList.remove('is-open'); } else { li.classList.add('is-open'); }
+        });
+        li.appendChild(btn);
+        li.appendChild(det);
+        ol.appendChild(li);
+      })(d.steps[i], i);
+    }
+    if (d.hint) { ol.appendChild(el('li', 'lab-fig__hint', d.hint)); }
+    return ol;
+  }
+
+  /* ---------------- Quiz ---------------- */
+  function buildQuiz(d) {
+    var wrap = el('div', 'lab-quiz');
+    var bar = el('div', 'lab-quiz__bar');
+    var score = el('span', 'lab-quiz__score', '答对 0 / ' + d.questions.length);
+    bar.appendChild(score);
+    var reset = el('button', 'lab-quiz__reset', '重做');
+    reset.type = 'button';
+    bar.appendChild(reset);
+    wrap.appendChild(bar);
+
+    var groups = [];
+    for (var i = 0; i < d.questions.length; i++) {
+      (function (q, idx) {
+        var item = el('div', 'lab-quiz__item');
+        var qt = el('p', 'lab-quiz__q');
+        qt.appendChild(el('span', 'lab-quiz__qn', String(idx + 1)));
+        qt.appendChild(el('span', null, q.q));
+        item.appendChild(qt);
+        var opts = el('div', 'lab-quiz__opts');
+        var exp = el('div', 'lab-quiz__exp');
+        exp.hidden = true;
+        var btns = [];
+        var done = false;
+        for (var j = 0; j < q.options.length; j++) {
+          (function (o, k) {
+            var b = el('button', 'lab-quiz__opt');
+            b.type = 'button';
+            b.appendChild(el('b', null, String.fromCharCode(65 + k)));
+            b.appendChild(el('span', null, o.t));
+            b.addEventListener('click', function () {
+              if (done) { return; }
+              done = true;
+              for (var m = 0; m < btns.length; m++) {
+                btns[m].disabled = true;
+                btns[m].classList.remove('is-right', 'is-wrong');
+              }
+              b.classList.add(o.ok ? 'is-right' : 'is-wrong');
+              if (!o.ok) {
+                for (var n = 0; n < q.options.length; n++) {
+                  if (q.options[n].ok) { btns[n].classList.add('is-right'); }
+                }
+              }
+              exp.hidden = false;
+              wrap.__right = (wrap.__right || 0) + (o.ok ? 1 : 0);
+              wrap.__done = (wrap.__done || 0) + 1;
+              score.textContent = '答对 ' + wrap.__right + ' / ' + d.questions.length;
+            });
+            btns.push(b);
+            opts.appendChild(b);
+          })(q.options[j], j);
+        }
+        item.appendChild(opts);
+        var p = el('p', null, q.explain);
+        exp.appendChild(p);
+        if (q.src) { exp.appendChild(el('em', null, '原文依据：' + q.src)); }
+        item.appendChild(exp);
+        groups.push({ btns: btns, exp: exp, reset: function () { done = false; exp.hidden = true; for (var m = 0; m < btns.length; m++) { btns[m].disabled = false; btns[m].classList.remove('is-right', 'is-wrong'); } } });
+        wrap.appendChild(item);
+      })(d.questions[i], i);
+    }
+    reset.addEventListener('click', function () {
+      for (var i = 0; i < groups.length; i++) { groups[i].reset(); }
+      wrap.__right = 0; wrap.__done = 0;
+      score.textContent = '答对 0 / ' + d.questions.length;
+    });
+    return wrap;
+  }
+
+  var BUILD = { mindmap: buildMindMap, fishbone: buildFishbone, flow: buildFlow, quiz: buildQuiz };
+
+  function mkFigure(id, p, node) {
+    var fig = el('figure', 'lab-fig');
+    fig.setAttribute('data-lab-fig', id);
+    fig.appendChild(el('span', 'lab-fig__tag', p.tag));
+    fig.appendChild(el('h3', 'lab-fig__title', p.title));
+    if (p.intro) { fig.appendChild(el('p', 'lab-fig__intro', p.intro)); }
+    fig.appendChild(node);
+    if (p.caption) { fig.appendChild(el('figcaption', 'lab-fig__cap', p.caption)); }
+    if (p.footnote) { fig.appendChild(el('p', 'lab-fig__foot', p.footnote)); }
+    return fig;
+  }
+
+  function norm(s) { return (s || '').replace(/\s+/g, ''); }
+
+  function findAnchor(p) {
+    // 强校验：锚点必须唯一命中 1 个宿主，否则报错并放弃挂载
+    if (p.anchorId) {
+      var byId = document.querySelectorAll('[id="' + p.anchorId + '"]');
+      if (byId.length === 1) { return byId[0]; }
+      if (byId.length === 0) { return null; }  // 宿主尚未渲染，等 MutationObserver 重挂
+      console.error('[lab-fig] anchorId 匹配数=' + byId.length + '（要求 1）: ' + p.anchorId);
+      return null;
+    }
+    var list = document.querySelectorAll(p.anchorSel || '[data-ra-title]');
+    if (!list.length) { return null; }  // 宿主尚未渲染，等 MutationObserver 重挂
+    var target = norm(p.match);
+    if (!target) {
+      console.error('[lab-fig] 缺少 anchorId / match 配置: ' + p.kind);
+      return null;
+    }
+    var hit = [];
+    for (var i = 0; i < list.length; i++) {
+      var t = norm(list[i].getAttribute('data-ra-title'));
+      if (t.indexOf(target) !== -1) { hit.push(list[i]); }
+    }
+    if (hit.length === 1) { return hit[0]; }
+    console.error('[lab-fig] match 匹配数=' + hit.length + '（要求 1）: ' + target);
+    return null;
+  }
+
+  function hostOf(sec) {
+    return sec.querySelector('.ra-section__body') || sec.querySelector('.sec__body') || sec;
+  }
+
+  function mount() {
+    var added = 0;
+    for (var i = 0; i < CFG.figs.length; i++) {
+      var p = CFG.figs[i];
+      var id = CFG.book + '-' + p.kind + '-' + (i + 1);
+      if (document.querySelector('[data-lab-fig="' + id + '"]')) { continue; }
+      var sec = findAnchor(p);
+      if (!sec) { continue; }
+      var host = hostOf(sec);
+      var node = BUILD[p.kind](p.data);
+      host.appendChild(mkFigure(id, p, node));
+      added++;
+    }
+    return added;
+  }
+
+  var queued = false;
+  function schedule() {
+    if (queued) { return; }
+    queued = true;
+    var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
+    raf(function () {
+      queued = false;
+      try { mount(); } catch (e) { /* 静默：注入失败不影响正文 */ }
+    });
+  }
+
+  try { mount(); } catch (e) {}
+  if (document.body) {
+    if (window.MutationObserver) {
+      new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+    }
+    document.addEventListener('DOMContentLoaded', schedule);
+    window.addEventListener('load', schedule);
+  }
+})();
+
 </script>
 </body>
 </html>
